@@ -134,6 +134,9 @@ export const useAuthActions = () => {
     setCompany(null);
     localStorage.removeItem('user');
     localStorage.removeItem('company');
+    
+    // Redirecionar para landing page
+    window.location.href = '/landing';
   };
 
   return {
