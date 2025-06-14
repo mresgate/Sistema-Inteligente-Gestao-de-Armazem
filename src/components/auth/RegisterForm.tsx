@@ -5,7 +5,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Checkbox } from "@/components/ui/checkbox";
-import { Eye, EyeOff, Building2, User, Mail, Lock, Loader2, CheckCircle } from "lucide-react";
+import { Eye, EyeOff, Building2, User, Mail, Lock, Loader2, CheckCircle, FileText } from "lucide-react";
 import { useAuth } from "@/contexts/AuthContext";
 import { useToast } from "@/hooks/use-toast";
 
@@ -17,6 +17,7 @@ interface RegisterFormProps {
 const RegisterForm: React.FC<RegisterFormProps> = ({ onSwitchToLogin, onRegistrationSuccess }) => {
   const [formData, setFormData] = useState({
     companyName: '',
+    nif: '',
     adminName: '',
     email: '',
     password: '',
@@ -67,6 +68,15 @@ const RegisterForm: React.FC<RegisterFormProps> = ({ onSwitchToLogin, onRegistra
       toast({
         title: "Campo obrigatório",
         description: "Nome da empresa é obrigatório.",
+        variant: "destructive",
+      });
+      return false;
+    }
+
+    if (!formData.nif.trim()) {
+      toast({
+        title: "Campo obrigatório",
+        description: "NIF da empresa é obrigatório.",
         variant: "destructive",
       });
       return false;
@@ -137,6 +147,7 @@ const RegisterForm: React.FC<RegisterFormProps> = ({ onSwitchToLogin, onRegistra
     try {
       await register({
         companyName: formData.companyName,
+        nif: formData.nif,
         adminName: formData.adminName,
         email: formData.email,
         password: formData.password,
@@ -188,6 +199,23 @@ const RegisterForm: React.FC<RegisterFormProps> = ({ onSwitchToLogin, onRegistra
                     placeholder="Sua Empresa Lda."
                     value={formData.companyName}
                     onChange={(e) => handleInputChange('companyName', e.target.value)}
+                    className="pl-10 h-12"
+                    disabled={isLoading}
+                  />
+                </div>
+              </div>
+
+              {/* NIF */}
+              <div className="space-y-2">
+                <Label htmlFor="nif" className="text-sm font-medium">NIF da Empresa</Label>
+                <div className="relative">
+                  <FileText className="absolute left-3 top-3 h-4 w-4 text-gray-400" />
+                  <Input
+                    id="nif"
+                    type="text"
+                    placeholder="123456789"
+                    value={formData.nif}
+                    onChange={(e) => handleInputChange('nif', e.target.value)}
                     className="pl-10 h-12"
                     disabled={isLoading}
                   />

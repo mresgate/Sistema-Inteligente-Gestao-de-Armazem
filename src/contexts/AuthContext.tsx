@@ -1,4 +1,3 @@
-
 import React, { createContext, useContext, useState, useEffect, ReactNode } from 'react';
 
 interface User {
@@ -34,6 +33,7 @@ interface AuthContextType {
 
 interface RegisterData {
   companyName: string;
+  nif: string;
   adminName: string;
   email: string;
   password: string;
@@ -152,6 +152,8 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
     
     localStorage.setItem('user', JSON.stringify(newUser));
     localStorage.setItem('company', JSON.stringify(newCompany));
+    
+    console.log('Company registered with NIF:', data.nif);
     
     setIsLoading(false);
   };
