@@ -2,10 +2,11 @@
 import { useState } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { ArrowUp, ArrowDown, Package, Truck, Box, Calendar } from "lucide-react";
+import { ArrowUp, ArrowDown, Package, Truck, Box, Calendar, LogOut, Settings, User, Moon, Sun } from "lucide-react";
+import { useAuth } from "@/contexts/AuthContext";
+import { useTheme } from "@/contexts/ThemeContext";
 import ProductManagement from "@/components/ProductManagement";
 import InventoryManager from "@/components/InventoryManager";
 import SupplierManagement from "@/components/SupplierManagement";
@@ -14,6 +15,8 @@ import BarcodeScanner from "@/components/BarcodeScanner";
 
 const Index = () => {
   const [activeTab, setActiveTab] = useState("dashboard");
+  const { user, company, logout } = useAuth();
+  const { theme, toggleTheme } = useTheme();
 
   // Mock data para demonstração
   const stats = {
@@ -31,18 +34,73 @@ const Index = () => {
   ];
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-50 to-blue-50">
+    <div className="min-h-screen bg-gradient-to-br from-slate-50 to-blue-50 dark:from-gray-900 dark:to-gray-800">
+      {/* Header */}
+      <header className="bg-white/80 dark:bg-gray-800/80 backdrop-blur-sm border-b border-gray-200 dark:border-gray-700">
+        <div className="container mx-auto px-6 py-4">
+          <div className="flex items-center justify-between">
+            <div className="flex items-center space-x-4">
+              <div className="w-10 h-10 bg-gradient-to-r from-blue-600 to-green-600 rounded-lg flex items-center justify-center">
+                <Box className="h-6 w-6 text-white" />
+              </div>
+              <div>
+                <h1 className="text-xl font-bold text-gray-900 dark:text-white">
+                  {company?.name}
+                </h1>
+                <p className="text-sm text-gray-600 dark:text-gray-300">
+                  Sistema de Gestão de Armazém
+                </p>
+              </div>
+            </div>
+            
+            <div className="flex items-center space-x-3">
+              <Button
+                variant="ghost"
+                size="icon"
+                onClick={toggleTheme}
+                className="rounded-full"
+              >
+                {theme === 'light' ? <Moon className="h-5 w-5" /> : <Sun className="h-5 w-5" />}
+              </Button>
+              
+              <div className="flex items-center space-x-2 px-3 py-2 bg-gray-100 dark:bg-gray-700 rounded-lg">
+                <User className="h-4 w-4 text-gray-600 dark:text-gray-300" />
+                <span className="text-sm font-medium text-gray-900 dark:text-white">
+                  {user?.name}
+                </span>
+                <Badge variant="outline" className="text-xs">
+                  {user?.role}
+                </Badge>
+              </div>
+              
+              <Button variant="ghost" size="icon">
+                <Settings className="h-5 w-5" />
+              </Button>
+              
+              <Button 
+                variant="ghost" 
+                size="icon"
+                onClick={logout}
+                className="text-red-600 hover:text-red-700 hover:bg-red-50 dark:text-red-400 dark:hover:bg-red-900/20"
+              >
+                <LogOut className="h-5 w-5" />
+              </Button>
+            </div>
+          </div>
+        </div>
+      </header>
+
       <div className="container mx-auto p-6">
-        {/* Header */}
+        {/* Welcome Message */}
         <div className="mb-8">
-          <h1 className="text-4xl font-bold bg-gradient-to-r from-blue-700 to-green-600 bg-clip-text text-transparent mb-2">
-            Sistema de Gestão de Armazém
-          </h1>
-          <p className="text-slate-600">Controle completo do seu inventário e operações</p>
+          <h2 className="text-3xl font-bold bg-gradient-to-r from-blue-700 to-green-600 bg-clip-text text-transparent mb-2">
+            Bem-vindo, {user?.name}
+          </h2>
+          <p className="text-slate-600 dark:text-slate-300">Controle completo do seu inventário e operações</p>
         </div>
 
         <Tabs value={activeTab} onValueChange={setActiveTab} className="space-y-6">
-          <TabsList className="grid w-full grid-cols-6 bg-white/80 backdrop-blur-sm border border-slate-200">
+          <TabsList className="grid w-full grid-cols-6 bg-white/80 backdrop-blur-sm border border-slate-200 dark:bg-gray-800/80 dark:border-gray-700">
             <TabsTrigger value="dashboard" className="data-[state=active]:bg-gradient-to-r data-[state=active]:from-blue-500 data-[state=active]:to-green-500 data-[state=active]:text-white">
               Dashboard
             </TabsTrigger>
@@ -112,24 +170,24 @@ const Index = () => {
             </div>
 
             {/* Recent Movements */}
-            <Card className="bg-white/80 backdrop-blur-sm border-slate-200 shadow-lg">
+            <Card className="bg-white/80 backdrop-blur-sm border-slate-200 shadow-lg dark:bg-gray-800/80 dark:border-gray-700">
               <CardHeader>
-                <CardTitle className="text-xl font-semibold text-slate-800">Movimentações Recentes</CardTitle>
+                <CardTitle className="text-xl font-semibold text-slate-800 dark:text-slate-200">Movimentações Recentes</CardTitle>
               </CardHeader>
               <CardContent>
                 <div className="space-y-4">
                   {recentMovements.map((movement) => (
-                    <div key={movement.id} className="flex items-center justify-between p-4 bg-white rounded-lg border border-slate-100 hover:shadow-md transition-all duration-200">
+                    <div key={movement.id} className="flex items-center justify-between p-4 bg-white dark:bg-gray-700 rounded-lg border border-slate-100 dark:border-gray-600 hover:shadow-md transition-all duration-200">
                       <div className="flex items-center space-x-4">
-                        <div className={`p-2 rounded-full ${movement.type === 'entrada' ? 'bg-green-100' : 'bg-blue-100'}`}>
+                        <div className={`p-2 rounded-full ${movement.type === 'entrada' ? 'bg-green-100 dark:bg-green-900/20' : 'bg-blue-100 dark:bg-blue-900/20'}`}>
                           {movement.type === 'entrada' ? 
-                            <ArrowUp className="h-4 w-4 text-green-600" /> : 
-                            <ArrowDown className="h-4 w-4 text-blue-600" />
+                            <ArrowUp className="h-4 w-4 text-green-600 dark:text-green-400" /> : 
+                            <ArrowDown className="h-4 w-4 text-blue-600 dark:text-blue-400" />
                           }
                         </div>
                         <div>
-                          <p className="font-medium text-slate-800">{movement.product}</p>
-                          <p className="text-sm text-slate-500">
+                          <p className="font-medium text-slate-800 dark:text-slate-200">{movement.product}</p>
+                          <p className="text-sm text-slate-500 dark:text-slate-400">
                             {movement.supplier ? `Fornecedor: ${movement.supplier}` : `Local: ${movement.location}`}
                           </p>
                         </div>
@@ -138,7 +196,7 @@ const Index = () => {
                         <Badge variant={movement.type === 'entrada' ? 'default' : 'secondary'} className="mb-1">
                           {movement.type === 'entrada' ? '+' : '-'}{movement.quantity}
                         </Badge>
-                        <p className="text-sm text-slate-500">{movement.date}</p>
+                        <p className="text-sm text-slate-500 dark:text-slate-400">{movement.date}</p>
                       </div>
                     </div>
                   ))}
