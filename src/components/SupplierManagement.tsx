@@ -7,7 +7,7 @@ import { Label } from "@/components/ui/label";
 import { Badge } from "@/components/ui/badge";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
-import { Truck, Package, Calendar } from "lucide-react";
+import { Truck, Package, Calendar, Box } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 
 interface Supplier {
