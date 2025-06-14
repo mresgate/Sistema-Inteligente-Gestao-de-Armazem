@@ -1,4 +1,3 @@
-
 import { useState } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -12,6 +11,7 @@ import InventoryManager from "@/components/InventoryManager";
 import SupplierManagement from "@/components/SupplierManagement";
 import LocationManager from "@/components/LocationManager";
 import BarcodeScanner from "@/components/BarcodeScanner";
+import FiscalReports from "@/components/FiscalReports";
 
 const Index = () => {
   const [activeTab, setActiveTab] = useState("dashboard");
@@ -100,7 +100,7 @@ const Index = () => {
         </div>
 
         <Tabs value={activeTab} onValueChange={setActiveTab} className="space-y-6">
-          <TabsList className="grid w-full grid-cols-6 bg-white/80 backdrop-blur-sm border border-slate-200 dark:bg-gray-800/80 dark:border-gray-700">
+          <TabsList className="grid w-full grid-cols-7 bg-white/80 backdrop-blur-sm border border-slate-200 dark:bg-gray-800/80 dark:border-gray-700">
             <TabsTrigger value="dashboard" className="data-[state=active]:bg-gradient-to-r data-[state=active]:from-blue-500 data-[state=active]:to-green-500 data-[state=active]:text-white">
               Dashboard
             </TabsTrigger>
@@ -118,6 +118,9 @@ const Index = () => {
             </TabsTrigger>
             <TabsTrigger value="scanner" className="data-[state=active]:bg-gradient-to-r data-[state=active]:from-blue-500 data-[state=active]:to-green-500 data-[state=active]:text-white">
               Scanner
+            </TabsTrigger>
+            <TabsTrigger value="fiscal" className="data-[state=active]:bg-gradient-to-r data-[state=active]:from-blue-500 data-[state=active]:to-green-500 data-[state=active]:text-white">
+              Relatórios Fiscais
             </TabsTrigger>
           </TabsList>
 
@@ -223,6 +226,10 @@ const Index = () => {
 
           <TabsContent value="scanner">
             <BarcodeScanner />
+          </TabsContent>
+
+          <TabsContent value="fiscal">
+            <FiscalReports />
           </TabsContent>
         </Tabs>
       </div>
