@@ -5,14 +5,21 @@ import LoginForm from './LoginForm';
 import RegisterForm from './RegisterForm';
 import OnboardingWizard from './OnboardingWizard';
 import ForgotPasswordForm from './ForgotPasswordForm';
+import MasterLoginForm from './MasterLoginForm';
+import MasterAdminPanel from '../admin/MasterAdminPanel';
 
-type AuthStep = 'login' | 'register' | 'onboarding' | 'forgot-password';
+type AuthStep = 'login' | 'register' | 'onboarding' | 'forgot-password' | 'master-login';
 
 const AuthFlow: React.FC = () => {
   const [currentStep, setCurrentStep] = useState<AuthStep>('login');
   const [showOnboarding, setShowOnboarding] = useState(false);
   
-  const { isAuthenticated, user } = useAuth();
+  const { isAuthenticated, isSuperAdmin } = useAuth();
+
+  // Se o usuário é super admin, mostra o painel master
+  if (isAuthenticated && isSuperAdmin) {
+    return <MasterAdminPanel />;
+  }
 
   // Se o usuário está autenticado e o onboarding foi concluído, não mostra nada
   if (isAuthenticated && !showOnboarding) {
@@ -31,6 +38,7 @@ const AuthFlow: React.FC = () => {
   const handleSwitchToRegister = () => setCurrentStep('register');
   const handleSwitchToLogin = () => setCurrentStep('login');
   const handleForgotPassword = () => setCurrentStep('forgot-password');
+  const handleMasterLogin = () => setCurrentStep('master-login');
   const handleRegistrationSuccess = () => setShowOnboarding(true);
   const handleBackToLogin = () => setCurrentStep('login');
 
@@ -40,6 +48,7 @@ const AuthFlow: React.FC = () => {
         <LoginForm
           onSwitchToRegister={handleSwitchToRegister}
           onForgotPassword={handleForgotPassword}
+          onMasterLogin={handleMasterLogin}
         />
       );
     
@@ -54,6 +63,13 @@ const AuthFlow: React.FC = () => {
     case 'forgot-password':
       return (
         <ForgotPasswordForm
+          onBackToLogin={handleBackToLogin}
+        />
+      );
+
+    case 'master-login':
+      return (
+        <MasterLoginForm
           onBackToLogin={handleBackToLogin}
         />
       );
