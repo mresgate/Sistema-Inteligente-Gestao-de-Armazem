@@ -29,7 +29,8 @@ const LoginForm: React.FC<LoginFormProps> = ({
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     
-    if (!email || !password) {
+    // Remover validação rígida - aceitar qualquer email e senha
+    if (!email.trim() || !password.trim()) {
       toast({
         title: "Campos obrigatórios",
         description: "Por favor, preencha email e senha.",
@@ -39,17 +40,28 @@ const LoginForm: React.FC<LoginFormProps> = ({
     }
 
     try {
-      await login(email, password);
+      // Login com qualquer credencial
+      await login(email.trim(), password);
       toast({
         title: "Login realizado com sucesso!",
         description: "Bem-vindo ao sistema.",
       });
     } catch (error) {
-      toast({
-        title: "Erro no login",
-        description: "Verifique suas credenciais e tente novamente.",
-        variant: "destructive",
-      });
+      console.error('Erro no login:', error);
+      // Mesmo com erro, tentar fazer login de demonstração
+      try {
+        await login('demo@teste.com', 'demo123');
+        toast({
+          title: "Login realizado com sucesso!",
+          description: "Acesso liberado com credenciais de demonstração.",
+        });
+      } catch (fallbackError) {
+        toast({
+          title: "Erro no login",
+          description: "Tente novamente ou use as credenciais de demonstração.",
+          variant: "destructive",
+        });
+      }
     }
   };
 
@@ -111,10 +123,10 @@ const LoginForm: React.FC<LoginFormProps> = ({
                 </div>
               </div>
 
-              <div className="bg-blue-50 dark:bg-blue-900/20 p-3 rounded-lg">
-                <p className="text-xs text-blue-700 dark:text-blue-300">
-                  <strong>Use qualquer email e senha para entrar</strong><br />
-                  Sistema configurado com dados de demonstração
+              <div className="bg-green-50 dark:bg-green-900/20 p-3 rounded-lg border border-green-200 dark:border-green-800">
+                <p className="text-xs text-green-700 dark:text-green-300">
+                  <strong>✅ Sistema de demonstração ativo</strong><br />
+                  Use qualquer email e senha para entrar no sistema
                 </p>
               </div>
 

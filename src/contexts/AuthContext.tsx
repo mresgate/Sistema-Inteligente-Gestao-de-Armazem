@@ -1,4 +1,3 @@
-
 import React, { createContext, useContext, useState, useEffect, ReactNode } from 'react';
 
 interface User {
@@ -145,7 +144,7 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
       };
       
       setUser(superAdmin);
-      setCompany(null); // Super admin não pertence a uma empresa específica
+      setCompany(null);
       
       localStorage.setItem('user', JSON.stringify(superAdmin));
       localStorage.removeItem('company');
@@ -159,27 +158,35 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
   const login = async (email: string, password: string, companySlug?: string) => {
     setIsLoading(true);
     
-    // Simular API call
-    await new Promise(resolve => setTimeout(resolve, 1000));
-    
-    // Mock authentication
-    const mockUser: User = {
-      id: '1',
-      name: 'João Silva',
-      email: email,
-      role: 'admin',
-      companyId: '1',
-    };
-    
-    const selectedCompany = mockCompanies.find(c => c.slug === companySlug) || mockCompanies[0];
-    
-    setUser(mockUser);
-    setCompany(selectedCompany);
-    
-    localStorage.setItem('user', JSON.stringify(mockUser));
-    localStorage.setItem('company', JSON.stringify(selectedCompany));
-    
-    setIsLoading(false);
+    try {
+      // Simular API call
+      await new Promise(resolve => setTimeout(resolve, 800));
+      
+      // Sistema de demonstração - sempre permite login
+      const mockUser: User = {
+        id: Date.now().toString(),
+        name: email.includes('@') ? email.split('@')[0] : 'Usuário Demo',
+        email: email,
+        role: 'admin',
+        companyId: '1',
+      };
+      
+      const selectedCompany = mockCompanies.find(c => c.slug === companySlug) || mockCompanies[0];
+      
+      setUser(mockUser);
+      setCompany(selectedCompany);
+      
+      localStorage.setItem('user', JSON.stringify(mockUser));
+      localStorage.setItem('company', JSON.stringify(selectedCompany));
+      
+      console.log('Login bem-sucedido:', { user: mockUser, company: selectedCompany });
+      
+    } catch (error) {
+      console.error('Erro no login:', error);
+      throw error;
+    } finally {
+      setIsLoading(false);
+    }
   };
 
   const register = async (data: RegisterData) => {
