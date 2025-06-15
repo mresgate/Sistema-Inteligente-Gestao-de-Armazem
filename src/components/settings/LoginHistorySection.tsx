@@ -2,7 +2,7 @@
 import React from "react";
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from "@/components/ui/card";
 import { Table, TableHeader, TableRow, TableHead, TableBody, TableCell } from "@/components/ui/table";
-import { history, logIn, logOut } from "lucide-react";
+import { History, LogIn, LogOut } from "lucide-react"; // Corrigido o import
 import { useAuth } from "@/contexts/AuthContext";
 
 // Mock de histórico de logins
@@ -31,8 +31,8 @@ const mockLoginHistory = [
 ];
 
 const statusIcons = {
-  success: <logIn className="text-green-600 h-5 w-5" />,
-  failed: <logOut className="text-red-500 h-5 w-5" />,
+  success: <LogIn className="text-green-600 h-5 w-5" />,
+  failed: <LogOut className="text-red-500 h-5 w-5" />,
 };
 
 const statusLabels = {
@@ -52,7 +52,7 @@ export default function LoginHistorySection() {
     <Card>
       <CardHeader className="flex flex-row items-center gap-3 pb-3 border-b">
         <span className="w-10 h-10 flex items-center justify-center rounded-lg bg-gradient-to-r from-slate-400 to-slate-600">
-          <history className="text-white w-6 h-6" />
+          <History className="text-white w-6 h-6" />
         </span>
         <div>
           <CardTitle className="text-lg">Histórico de Logins</CardTitle>
