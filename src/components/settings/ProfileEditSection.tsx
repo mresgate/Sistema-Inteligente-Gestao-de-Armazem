@@ -3,7 +3,7 @@ import { useState } from "react";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
-import { Card, CardTitle, CardDescription } from "@/components/ui/card";
+import { CardTitle, CardDescription } from "@/components/ui/card";
 import { toast } from "@/components/ui/use-toast";
 
 type User = {
@@ -21,7 +21,6 @@ const ProfileEditSection: React.FC<ProfileEditSectionProps> = ({ user }) => {
 
   function handleSave() {
     setEditing(false);
-    // Aqui você faria chamada à API para salvar (moqueado)
     toast({
       title: "Perfil atualizado com sucesso!",
       description: `Seu nome foi alterado para "${name}".`,
@@ -52,15 +51,26 @@ const ProfileEditSection: React.FC<ProfileEditSectionProps> = ({ user }) => {
       </div>
       <div className="flex gap-2 mt-4">
         {!editing ? (
-          <Button variant="outline" onClick={() => setEditing(true)}>
+          <Button
+            variant="secondary"
+            className="font-bold px-5 bg-gradient-to-r from-blue-600 to-green-500 text-white border-0 shadow hover:from-blue-700 hover:to-green-600"
+            onClick={() => setEditing(true)}
+          >
             Editar
           </Button>
         ) : (
           <>
-            <Button variant="default" onClick={handleSave}>
+            <Button
+              variant="secondary"
+              className="font-bold px-5 bg-gradient-to-r from-blue-600 to-green-500 text-white border-0 shadow hover:from-blue-700 hover:to-green-600"
+              onClick={handleSave}
+            >
               Salvar
             </Button>
-            <Button variant="ghost" onClick={() => { setName(user?.name ?? ""); setEditing(false); }}>
+            <Button
+              variant="ghost"
+              onClick={() => { setName(user?.name ?? ""); setEditing(false); }}
+            >
               Cancelar
             </Button>
           </>
