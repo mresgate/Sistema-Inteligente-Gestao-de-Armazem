@@ -1,3 +1,4 @@
+
 import { useAuth } from "@/contexts/AuthContext";
 import { Card, CardHeader, CardTitle, CardContent, CardDescription, CardFooter } from "@/components/ui/card";
 import { Settings } from "lucide-react";
@@ -6,7 +7,6 @@ import ChangePasswordSection from "@/components/settings/ChangePasswordSection";
 import PreferencesSection from "@/components/settings/PreferencesSection";
 import LoginHistorySection from "@/components/settings/LoginHistorySection";
 import { Button } from "@/components/ui/button";
-import { toast } from "@/components/ui/use-toast";
 import { useNavigate } from "react-router-dom";
 
 const SettingsPage = () => {
@@ -14,18 +14,26 @@ const SettingsPage = () => {
   const navigate = useNavigate();
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-50 to-blue-50 dark:from-gray-900 dark:to-gray-800 flex flex-col items-center pt-12 px-2">
-      <Card className="w-full max-w-2xl border-0 shadow-2xl bg-white/80 dark:bg-gray-800/80 backdrop-blur-sm animate-fade-in">
-        <CardHeader className="flex flex-row gap-4 items-center border-b pb-4">
+    <div className="min-h-screen w-full bg-gradient-to-br from-[#181f2c] to-[#16232f] flex flex-col items-center pt-10 px-2">
+      {/* Título principal */}
+      <h1 className="text-3xl md:text-4xl font-black mb-2 bg-gradient-to-r from-blue-600 to-green-500 bg-clip-text text-transparent text-left w-full max-w-2xl">
+        Configurações da Conta
+      </h1>
+      <p className="text-base text-slate-400 mb-8 text-left font-medium w-full max-w-2xl">
+        Gerencie suas informações pessoais, preferências e segurança.
+      </p>
+
+      <Card className="w-full max-w-2xl border border-[#24344d]/80 shadow-2xl bg-white/10 backdrop-blur-md dark:bg-slate-900/80 dark:border-slate-700/80 animate-fade-in">
+        <CardHeader className="flex flex-row gap-4 items-center border-b pb-4 border-slate-700/60 bg-gradient-to-r from-blue-900/40 to-green-900/20 rounded-t-lg">
           <div className="w-12 h-12 bg-gradient-to-r from-blue-600 to-green-500 rounded-lg flex items-center justify-center shadow">
             <Settings className="h-7 w-7 text-white" />
           </div>
           <div>
-            <CardTitle className="text-2xl font-bold bg-gradient-to-r from-blue-600 to-green-600 bg-clip-text text-transparent">
-              Configurações da Conta
+            <CardTitle className="text-2xl font-bold text-blue-100">
+              Perfil do Usuário
             </CardTitle>
-            <CardDescription className="text-base mt-1 text-slate-600 dark:text-slate-300">
-              Gerencie suas informações pessoais, preferências e segurança.
+            <CardDescription className="text-slate-400 text-base mt-1">
+              Ajuste ou visualize seus dados e configurações abaixo.
             </CardDescription>
           </div>
         </CardHeader>
@@ -35,14 +43,15 @@ const SettingsPage = () => {
           <PreferencesSection />
           <LoginHistorySection />
         </CardContent>
-        <CardFooter className="justify-between bg-transparent pt-6">
+        <CardFooter className="justify-between bg-transparent pt-6 border-t border-slate-700/50">
           <Button
             variant="secondary"
             onClick={() => navigate('/dashboard')}
+            className="font-bold px-5 bg-gradient-to-r from-blue-600 to-green-500 text-white border-0 shadow hover:from-blue-700 hover:to-green-600"
           >
             Voltar para o Dashboard
           </Button>
-          <span className="text-xs text-muted-foreground">© {new Date().getFullYear()} Sistema de Inventário</span>
+          <span className="text-xs text-slate-500">© {new Date().getFullYear()} Sistema de Inventário</span>
         </CardFooter>
       </Card>
     </div>
@@ -50,3 +59,4 @@ const SettingsPage = () => {
 };
 
 export default SettingsPage;
+
