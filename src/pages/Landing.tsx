@@ -8,21 +8,32 @@ import TestimonialsSection from '@/components/landing/TestimonialsSection';
 import CTASection from '@/components/landing/CTASection';
 import LandingFooter from '@/components/landing/LandingFooter';
 
+// Declaração de tipos para o Tawk.to
+declare global {
+  interface Window {
+    Tawk_API?: any;
+    Tawk_LoadStart?: Date;
+  }
+}
+
 const Landing = () => {
   useEffect(() => {
-    // Adicionar script Tawk.to
+    // Inicializar Tawk_API
+    window.Tawk_API = window.Tawk_API || {};
+    window.Tawk_LoadStart = new Date();
+    
+    // Criar script Tawk.to
     const script = document.createElement('script');
-    script.type = 'text/javascript';
+    const firstScript = document.getElementsByTagName('script')[0];
+    
     script.async = true;
     script.src = 'https://embed.tawk.to/684dbe8c4aea20190b635856/1itnr0lo4';
     script.charset = 'UTF-8';
     script.setAttribute('crossorigin', '*');
     
-    // Inicializar Tawk_API
-    window.Tawk_API = window.Tawk_API || {};
-    window.Tawk_LoadStart = new Date();
-    
-    document.head.appendChild(script);
+    if (firstScript && firstScript.parentNode) {
+      firstScript.parentNode.insertBefore(script, firstScript);
+    }
 
     // Cleanup: remover script quando o componente for desmontado
     return () => {
