@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useRef, useEffect } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -6,9 +6,9 @@ import { Label } from "@/components/ui/label";
 import { Badge } from "@/components/ui/badge";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
-import { Package, ArrowUp, ArrowDown, Box } from "lucide-react";
+import { Package, ArrowUp, ArrowDown, Box, ScanBarcode } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
-import { useEffect } from "react";
+import ScanConfirmModal from "./ScanConfirmModal";
 
 interface ScannedItem {
   id: string;
@@ -62,6 +62,9 @@ const BarcodeScanner = () => {
       operator: "Usuário"
     }
   ]);
+  const [modalOpen, setModalOpen] = useState(false);
+  const [pendingScan, setPendingScan] = useState<string | null>(null);
+  const inputRef = useRef<HTMLInputElement>(null);
 
   // Mock database of products
   const productDatabase = {
@@ -87,6 +90,20 @@ const BarcodeScanner = () => {
 
   const locations = ["A-1-01", "A-1-02", "B-2-03", "B-2-04", "C-1-02", "C-1-05"];
 
+  // Foco automático para inputs
+  useEffect(() => {
+    if (inputRef.current) {
+      inputRef.current.focus();
+    }
+  }, [modalOpen]);
+
+  // Para leitores que enviam "Enter" ao final: processar ao detectar Enter
+  const handleInputKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
+    if (e.key === "Enter" && scannedCode.trim()) {
+      triggerModalOrProcess(scannedCode);
+    }
+  };
+
   // Função para acionar o escaneamento pelo plugin
   const handleMobileBarcodeScan = async () => {
     if (!BarcodeScannerPlugin) {
@@ -101,13 +118,13 @@ const BarcodeScanner = () => {
       const result = await BarcodeScannerPlugin.scanBarcode();
       if (result.barcodes && result.barcodes.length > 0) {
         const scannedBarcode = result.barcodes[0].rawValue;
-        setScannedCode(scannedBarcode ?? "");
-        // Opcional: Processa automaticamente (só descomentar se quiser processar direto)
-        // handleBarcodeScan();
-        toast({
-          title: "Código escaneado",
-          description: `Código ${scannedBarcode} capturado com sucesso!`,
-        });
+        if (scannedBarcode) {
+          triggerModalOrProcess(scannedBarcode);
+          toast({
+            title: "Código escaneado",
+            description: `Código ${scannedBarcode} capturado com sucesso!`,
+          });
+        }
       } else {
         toast({
           title: "Nenhum código detectado",
@@ -124,8 +141,23 @@ const BarcodeScanner = () => {
     }
   };
 
-  const handleBarcodeScan = () => {
-    if (!scannedCode.trim()) {
+  // Lógica para confirmar antes de processar
+  const triggerModalOrProcess = (barcode: string) => {
+    setPendingScan(barcode);
+    setModalOpen(true);
+  };
+
+  // Quando usuário confirma no modal: processa de fato
+  const handleConfirmProcess = () => {
+    if (!pendingScan) return;
+    processBarcodeScan(pendingScan);
+    setModalOpen(false);
+    setPendingScan(null);
+  };
+
+  // Processamento
+  const processBarcodeScan = (code: string) => {
+    if (!code.trim()) {
       toast({
         title: "Erro",
         description: "Digite ou escaneie um código de barras",
@@ -134,7 +166,7 @@ const BarcodeScanner = () => {
       return;
     }
 
-    const product = productDatabase[scannedCode as keyof typeof productDatabase];
+    const product = productDatabase[code as keyof typeof productDatabase];
     
     if (!product) {
       toast({
@@ -156,7 +188,7 @@ const BarcodeScanner = () => {
 
     const newScan: ScannedItem = {
       id: Date.now().toString(),
-      barcode: scannedCode,
+      barcode: code,
       productName: product.name,
       action: selectedAction,
       quantity: selectedAction === "consulta" ? 1 : quantity,
@@ -187,14 +219,18 @@ const BarcodeScanner = () => {
       });
     }
 
-    // Limpar formulário
+    // Limpar formulário e devolver foco ao input
     setScannedCode("");
     setQuantity(1);
     setSelectedLocation("");
+    setTimeout(() => {
+      if (inputRef.current) inputRef.current.focus();
+    }, 200);
   };
 
+  // Demo para botões de código
   const simulateBarcodeScan = (barcode: string) => {
-    setScannedCode(barcode);
+    triggerModalOrProcess(barcode);
     toast({
       title: "Código escaneado",
       description: `Código ${barcode} capturado com sucesso!`,
@@ -227,6 +263,14 @@ const BarcodeScanner = () => {
     }
   };
 
+  // Helper para recuperar dados do produto do modal
+  const modalProduct = pendingScan && productDatabase[pendingScan as keyof typeof productDatabase]
+    ? {
+        barcode: pendingScan,
+        ...productDatabase[pendingScan as keyof typeof productDatabase]
+      }
+    : null;
+
   return (
     <div className="space-y-8">
       <div className="flex flex-col md:flex-row md:justify-between md:items-center gap-5 mb-2">
@@ -239,11 +283,12 @@ const BarcodeScanner = () => {
           </p>
         </div>
         {/* Só mostra o botão se for ambiente mobile/Capacitor */}
-        {isCapacitor && BarcodeScannerPlugin && (
+        {(isCapacitor && BarcodeScannerPlugin) && (
           <Button
             onClick={handleMobileBarcodeScan}
-            className="bg-gradient-to-r from-green-700 to-blue-700 text-white shadow font-semibold"
+            className="bg-gradient-to-r from-green-700 to-blue-700 text-white shadow font-semibold flex items-center gap-2"
           >
+            <ScanBarcode className="h-5 w-5" />
             Usar câmera para escanear
           </Button>
         )}
@@ -262,13 +307,16 @@ const BarcodeScanner = () => {
               <Label className="text-slate-700 dark:text-slate-300">Código de Barras</Label>
               <div className="flex gap-2">
                 <Input
+                  ref={inputRef}
                   value={scannedCode}
                   onChange={(e) => setScannedCode(e.target.value)}
+                  onKeyDown={handleInputKeyDown}
                   placeholder="Digite ou escaneie o código..."
                   className="font-mono bg-background border border-border text-foreground dark:bg-gray-900 dark:border-gray-700"
+                  autoFocus
                 />
                 <Button 
-                  onClick={handleBarcodeScan}
+                  onClick={() => scannedCode.trim() && triggerModalOrProcess(scannedCode)}
                   className="bg-gradient-to-r from-blue-700 to-green-600 text-white font-semibold shadow hover:from-blue-800 hover:to-green-700"
                 >
                   Processar
@@ -417,6 +465,16 @@ const BarcodeScanner = () => {
           </Table>
         </CardContent>
       </Card>
+      {/* Modal de confirmação */}
+      <ScanConfirmModal
+        open={modalOpen}
+        onClose={() => { setModalOpen(false); setPendingScan(null); }}
+        onConfirm={handleConfirmProcess}
+        product={modalProduct}
+        action={selectedAction}
+        quantity={quantity}
+        location={selectedLocation}
+      />
     </div>
   );
 };
