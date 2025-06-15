@@ -12,11 +12,13 @@ import SupplierManagement from "@/components/SupplierManagement";
 import LocationManager from "@/components/LocationManager";
 import BarcodeScanner from "@/components/BarcodeScanner";
 import FiscalReports from "@/components/FiscalReports";
+import { useNavigate } from "react-router-dom";
 
 const Index = () => {
   const [activeTab, setActiveTab] = useState("dashboard");
   const { user, company, logout } = useAuth();
   const { theme, toggleTheme } = useTheme();
+  const navigate = useNavigate();
 
   // Mock data para demonstração
   const stats = {
