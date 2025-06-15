@@ -11,6 +11,8 @@ import NotFound from "./pages/NotFound";
 import AuthFlow from "./components/auth/AuthFlow";
 import ProtectedRoute from "./components/auth/ProtectedRoute";
 import SettingsPage from "./pages/Settings";
+import PoliticaCookies from "./pages/PoliticaCookies";
+import PoliticaPrivacidade from "./pages/PoliticaPrivacidade";
 
 const queryClient = new QueryClient();
 
@@ -43,6 +45,9 @@ const App = () => (
                 }
               />
               <Route path="/auth" element={<AuthFlow />} />
+              {/* Páginas de políticas */}
+              <Route path="/politica-cookies" element={<PoliticaCookies />} />
+              <Route path="/privacidade" element={<PoliticaPrivacidade />} />
               {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
               <Route path="*" element={<NotFound />} />
             </Routes>
