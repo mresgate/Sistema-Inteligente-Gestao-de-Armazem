@@ -1,12 +1,10 @@
+
 import { useState } from "react";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Button } from "@/components/ui/button";
+import SupplierFormDialog from "./supplier/SupplierFormDialog";
+import SupplierSummaryCards from "./supplier/SupplierSummaryCards";
+import SupplierTable from "./supplier/SupplierTable";
 import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
-import { Badge } from "@/components/ui/badge";
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
-import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
-import { Truck, Package, Calendar, Box } from "lucide-react";
+import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
 import { useToast } from "@/hooks/use-toast";
 
 interface Supplier {
@@ -50,12 +48,9 @@ const SupplierManagement = () => {
       totalOrders: 28
     }
   ]);
-
   const [newSupplier, setNewSupplier] = useState<Partial<Supplier>>({});
   const [searchTerm, setSearchTerm] = useState("");
-
   const categories = ["Ferragens", "Ferramentas", "Materiais", "Eletrônicos", "Segurança", "Limpeza"];
-
   const filteredSuppliers = suppliers.filter(supplier =>
     supplier.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
     supplier.email.toLowerCase().includes(searchTerm.toLowerCase())
@@ -70,7 +65,6 @@ const SupplierManagement = () => {
       });
       return;
     }
-
     const supplier: Supplier = {
       id: Date.now().toString(),
       name: newSupplier.name!,
@@ -83,10 +77,8 @@ const SupplierManagement = () => {
       lastDelivery: "-",
       totalOrders: 0
     };
-
     setSuppliers([...suppliers, supplier]);
     setNewSupplier({});
-    
     toast({
       title: "Sucesso",
       description: "Fornecedor adicionado com sucesso!"
@@ -100,21 +92,10 @@ const SupplierManagement = () => {
       }
       return supplier;
     }));
-
     toast({
       title: "Status atualizado",
       description: "Status do fornecedor alterado com sucesso!"
     });
-  };
-
-  const getStatusBadge = (status: string) => {
-    return (
-      <Badge 
-        className={status === "active" ? "bg-green-500" : "bg-gray-500"}
-      >
-        {status === "active" ? "Ativo" : "Inativo"}
-      </Badge>
-    );
   };
 
   const summaryStats = {
@@ -135,130 +116,14 @@ const SupplierManagement = () => {
             Cadastre, ative/desative e monitore seus principais fornecedores
           </p>
         </div>
-        <Dialog>
-          <DialogTrigger asChild>
-            <Button className="bg-gradient-to-r from-blue-600 to-green-500 hover:from-blue-700 hover:to-green-600 shadow text-white font-semibold">
-              <Truck className="mr-2 h-4 w-4" />
-              Novo Fornecedor
-            </Button>
-          </DialogTrigger>
-          <DialogContent className="sm:max-w-[525px] bg-white/90 dark:bg-gray-900/95 border-0 shadow-2xl">
-            <DialogHeader>
-              <DialogTitle className="bg-gradient-to-r from-blue-600 to-green-500 bg-clip-text text-transparent">
-                Adicionar Novo Fornecedor
-              </DialogTitle>
-              <DialogDescription className="text-slate-600 dark:text-slate-400">
-                Cadastre um novo fornecedor no sistema
-              </DialogDescription>
-            </DialogHeader>
-            <div className="grid gap-4 py-4">
-              <div className="grid grid-cols-4 items-center gap-4">
-                <Label htmlFor="name" className="text-right text-slate-700 dark:text-slate-300">Nome*</Label>
-                <Input
-                  id="name"
-                  className="col-span-3 bg-background border border-border text-foreground placeholder:text-muted-foreground dark:bg-gray-900 dark:border-gray-700"
-                  value={newSupplier.name || ""}
-                  onChange={(e) => setNewSupplier({...newSupplier, name: e.target.value})}
-                />
-              </div>
-              <div className="grid grid-cols-4 items-center gap-4">
-                <Label htmlFor="contact" className="text-right text-slate-700 dark:text-slate-300">Contato</Label>
-                <Input
-                  id="contact"
-                  className="col-span-3 bg-background border border-border text-foreground placeholder:text-muted-foreground dark:bg-gray-900 dark:border-gray-700"
-                  value={newSupplier.contact || ""}
-                  onChange={(e) => setNewSupplier({...newSupplier, contact: e.target.value})}
-                />
-              </div>
-              <div className="grid grid-cols-4 items-center gap-4">
-                <Label htmlFor="email" className="text-right text-slate-700 dark:text-slate-300">E-mail*</Label>
-                <Input
-                  id="email"
-                  type="email"
-                  className="col-span-3 bg-background border border-border text-foreground placeholder:text-muted-foreground dark:bg-gray-900 dark:border-gray-700"
-                  value={newSupplier.email || ""}
-                  onChange={(e) => setNewSupplier({...newSupplier, email: e.target.value})}
-                />
-              </div>
-              <div className="grid grid-cols-4 items-center gap-4">
-                <Label htmlFor="phone" className="text-right text-slate-700 dark:text-slate-300">Telefone*</Label>
-                <Input
-                  id="phone"
-                  className="col-span-3 bg-background border border-border text-foreground placeholder:text-muted-foreground dark:bg-gray-900 dark:border-gray-700"
-                  value={newSupplier.phone || ""}
-                  onChange={(e) => setNewSupplier({...newSupplier, phone: e.target.value})}
-                />
-              </div>
-              <div className="grid grid-cols-4 items-center gap-4">
-                <Label htmlFor="address" className="text-right text-slate-700 dark:text-slate-300">Endereço</Label>
-                <Input
-                  id="address"
-                  className="col-span-3 bg-background border border-border text-foreground placeholder:text-muted-foreground dark:bg-gray-900 dark:border-gray-700"
-                  value={newSupplier.address || ""}
-                  onChange={(e) => setNewSupplier({...newSupplier, address: e.target.value})}
-                />
-              </div>
-              <div className="grid grid-cols-4 items-center gap-4">
-                <Label htmlFor="category" className="text-right text-slate-700 dark:text-slate-300">Categoria</Label>
-                <select 
-                  className="col-span-3 flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background dark:bg-gray-900 dark:border-gray-700"
-                  value={newSupplier.category || ""}
-                  onChange={(e) => setNewSupplier({...newSupplier, category: e.target.value})}
-                >
-                  <option value="">Selecione...</option>
-                  {categories.map(cat => (
-                    <option key={cat} value={cat}>{cat}</option>
-                  ))}
-                </select>
-              </div>
-            </div>
-            <Button onClick={addSupplier} className="w-full bg-gradient-to-r from-blue-700 to-green-600 text-white font-semibold shadow hover:from-blue-800 hover:to-green-700">
-              Adicionar Fornecedor
-            </Button>
-          </DialogContent>
-        </Dialog>
+        <SupplierFormDialog
+          newSupplier={newSupplier}
+          setNewSupplier={setNewSupplier}
+          categories={categories}
+          addSupplier={addSupplier}
+        />
       </div>
-
-      {/* Summary Cards */}
-      <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
-        <Card className="bg-blue-900/60 dark:bg-blue-900/70 text-white border-0 shadow-2xl ring-1 ring-blue-300/10 dark:ring-blue-400/10">
-          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">Total Fornecedores</CardTitle>
-            <Truck className="h-4 w-4" />
-          </CardHeader>
-          <CardContent>
-            <div className="text-2xl font-bold">{summaryStats.total}</div>
-          </CardContent>
-        </Card>
-        <Card className="bg-emerald-700/70 dark:bg-emerald-800/60 text-white border-0 shadow-2xl">
-          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">Ativos</CardTitle>
-            <Package className="h-4 w-4" />
-          </CardHeader>
-          <CardContent>
-            <div className="text-2xl font-bold">{summaryStats.active}</div>
-          </CardContent>
-        </Card>
-        <Card className="bg-gradient-to-br from-purple-700/80 to-pink-700/80 text-white border-0 shadow-2xl">
-          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">Total Pedidos</CardTitle>
-            <Calendar className="h-4 w-4" />
-          </CardHeader>
-          <CardContent>
-            <div className="text-2xl font-bold">{summaryStats.totalOrders}</div>
-          </CardContent>
-        </Card>
-        <Card className="bg-gradient-to-br from-orange-600/80 to-red-700/80 text-white border-0 shadow-2xl">
-          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">Categorias</CardTitle>
-            <Box className="h-4 w-4" />
-          </CardHeader>
-          <CardContent>
-            <div className="text-2xl font-bold">{summaryStats.categories}</div>
-          </CardContent>
-        </Card>
-      </div>
-
+      <SupplierSummaryCards summaryStats={summaryStats} />
       <Card className="bg-white/10 dark:bg-gray-900/60 backdrop-blur-[3px] border-0 shadow-2xl ring-1 ring-blue-300/10 dark:ring-blue-400/10">
         <CardHeader>
           <div className="flex justify-between items-center">
@@ -274,43 +139,10 @@ const SupplierManagement = () => {
           </div>
         </CardHeader>
         <CardContent>
-          <Table>
-            <TableHeader>
-              <TableRow className="bg-blue-900/60">
-                <TableHead className="text-slate-50">Nome</TableHead>
-                <TableHead className="text-slate-50">Contato</TableHead>
-                <TableHead className="text-slate-50">E-mail</TableHead>
-                <TableHead className="text-slate-50">Telefone</TableHead>
-                <TableHead className="text-slate-50">Categoria</TableHead>
-                <TableHead className="text-slate-50">Status</TableHead>
-                <TableHead className="text-slate-50">Pedidos</TableHead>
-                <TableHead className="text-slate-50">Ações</TableHead>
-              </TableRow>
-            </TableHeader>
-            <TableBody>
-              {filteredSuppliers.map((supplier) => (
-                <TableRow key={supplier.id} className="hover:bg-blue-100/10 dark:hover:bg-blue-900/20 transition-colors">
-                  <TableCell className="font-medium text-slate-100 dark:text-slate-200">{supplier.name}</TableCell>
-                  <TableCell className="text-slate-100/80 dark:text-slate-300">{supplier.contact}</TableCell>
-                  <TableCell className="text-slate-100/80 dark:text-slate-300">{supplier.email}</TableCell>
-                  <TableCell className="text-slate-100/80 dark:text-slate-300">{supplier.phone}</TableCell>
-                  <TableCell className="text-slate-100/80 dark:text-slate-300">{supplier.category}</TableCell>
-                  <TableCell>{getStatusBadge(supplier.status)}</TableCell>
-                  <TableCell>{supplier.totalOrders}</TableCell>
-                  <TableCell>
-                    <Button
-                      variant="outline"
-                      size="sm"
-                      onClick={() => toggleSupplierStatus(supplier.id)}
-                      className={supplier.status === "active" ? "border-red-300 text-red-600" : "border-green-300 text-green-600"}
-                    >
-                      {supplier.status === "active" ? "Desativar" : "Ativar"}
-                    </Button>
-                  </TableCell>
-                </TableRow>
-              ))}
-            </TableBody>
-          </Table>
+          <SupplierTable
+            filteredSuppliers={filteredSuppliers}
+            toggleSupplierStatus={toggleSupplierStatus}
+          />
         </CardContent>
       </Card>
     </div>
