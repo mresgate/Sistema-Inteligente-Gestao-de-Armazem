@@ -1,4 +1,3 @@
-
 import React, { useEffect } from 'react';
 import LandingHeader from '@/components/landing/LandingHeader';
 import HeroSection from '@/components/landing/HeroSection';
@@ -7,6 +6,7 @@ import BenefitsSection from '@/components/landing/BenefitsSection';
 import TestimonialsSection from '@/components/landing/TestimonialsSection';
 import CTASection from '@/components/landing/CTASection';
 import LandingFooter from '@/components/landing/LandingFooter';
+import CookieConsentBanner from "@/components/CookieConsentBanner";
 
 // Declaração de tipos para o Tawk.to
 declare global {
@@ -52,6 +52,7 @@ const Landing = () => {
       <TestimonialsSection />
       <CTASection />
       <LandingFooter />
+      <CookieConsentBanner />
     </div>
   );
 };
