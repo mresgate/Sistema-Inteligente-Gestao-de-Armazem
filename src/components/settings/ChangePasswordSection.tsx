@@ -60,7 +60,10 @@ const ChangePasswordSection: React.FC<ChangePasswordSectionProps> = ({ email }) 
       </div>
       <div className="flex gap-2 mt-4">
         <Button
-          variant="default"
+          variant="outline"
+          className={`w-48 h-10 font-semibold bg-white/10 text-slate-100 border border-white/20 shadow-none hover:bg-white/20 transition-colors rounded-md
+            ${(!oldPassword || !newPassword || loading) ? "opacity-60 cursor-not-allowed" : ""}
+          `}
           onClick={handleChangePassword}
           disabled={!oldPassword || !newPassword || loading}
         >
