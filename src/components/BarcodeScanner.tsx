@@ -1,4 +1,3 @@
-
 import { useState } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -178,33 +177,39 @@ const BarcodeScanner = () => {
   };
 
   return (
-    <div className="space-y-6">
-      <div className="flex justify-between items-center">
-        <h2 className="text-2xl font-bold text-slate-800">Scanner de Código de Barras</h2>
+    <div className="space-y-8">
+      <div className="flex flex-col md:flex-row md:justify-between md:items-center gap-5 mb-2">
+        <div>
+          <h2 className="text-2xl md:text-3xl font-bold bg-gradient-to-r from-blue-600 to-green-500 bg-clip-text text-transparent mb-1">
+            Scanner de Código de Barras
+          </h2>
+          <p className="text-slate-600 dark:text-slate-300 text-base">
+            Gerencie entradas, saídas e consulte produtos pelo código de barras
+          </p>
+        </div>
       </div>
-
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         {/* Scanner Interface */}
-        <Card className="bg-gradient-to-br from-blue-50 to-green-50 border-2 border-blue-200">
+        <Card className="bg-white/10 dark:bg-gray-900/60 border-0 backdrop-blur-[3px] shadow-2xl ring-1 ring-blue-300/10 dark:ring-blue-400/10">
           <CardHeader>
-            <CardTitle className="flex items-center">
-              <Package className="mr-2 h-5 w-5 text-blue-600" />
+            <CardTitle className="text-lg font-bold bg-gradient-to-r from-blue-600 to-green-500 bg-clip-text text-transparent flex items-center">
+              <Package className="mr-2 h-5 w-5" />
               Interface de Scanner
             </CardTitle>
           </CardHeader>
           <CardContent className="space-y-4">
             <div>
-              <Label>Código de Barras</Label>
+              <Label className="text-slate-700 dark:text-slate-300">Código de Barras</Label>
               <div className="flex gap-2">
                 <Input
                   value={scannedCode}
                   onChange={(e) => setScannedCode(e.target.value)}
                   placeholder="Digite ou escaneie o código..."
-                  className="font-mono"
+                  className="font-mono bg-background border border-border text-foreground dark:bg-gray-900 dark:border-gray-700"
                 />
                 <Button 
                   onClick={handleBarcodeScan}
-                  className="bg-gradient-to-r from-blue-500 to-green-500"
+                  className="bg-gradient-to-r from-blue-700 to-green-600 text-white font-semibold shadow hover:from-blue-800 hover:to-green-700"
                 >
                   Processar
                 </Button>
@@ -212,38 +217,37 @@ const BarcodeScanner = () => {
             </div>
 
             <div>
-              <Label>Ação</Label>
+              <Label className="text-slate-700 dark:text-slate-300">Ação</Label>
               <Select value={selectedAction} onValueChange={(value: "entrada" | "saida" | "consulta") => setSelectedAction(value)}>
-                <SelectTrigger>
+                <SelectTrigger className="bg-background border border-border text-foreground dark:bg-gray-900 dark:border-gray-700">
                   <SelectValue />
                 </SelectTrigger>
-                <SelectContent>
+                <SelectContent className="bg-white dark:bg-gray-900">
                   <SelectItem value="consulta">Consultar Produto</SelectItem>
                   <SelectItem value="entrada">Entrada de Estoque</SelectItem>
                   <SelectItem value="saida">Saída de Estoque</SelectItem>
                 </SelectContent>
               </Select>
             </div>
-
             {selectedAction !== "consulta" && (
               <>
                 <div>
-                  <Label>Quantidade</Label>
+                  <Label className="text-slate-700 dark:text-slate-300">Quantidade</Label>
                   <Input
                     type="number"
                     min="1"
                     value={quantity}
                     onChange={(e) => setQuantity(parseInt(e.target.value) || 1)}
+                    className="bg-background border border-border text-foreground dark:bg-gray-900 dark:border-gray-700"
                   />
                 </div>
-
                 <div>
-                  <Label>Localização (opcional)</Label>
+                  <Label className="text-slate-700 dark:text-slate-300">Localização (opcional)</Label>
                   <Select value={selectedLocation} onValueChange={setSelectedLocation}>
-                    <SelectTrigger>
+                    <SelectTrigger className="bg-background border border-border text-foreground dark:bg-gray-900 dark:border-gray-700">
                       <SelectValue placeholder="Selecionar localização..." />
                     </SelectTrigger>
-                    <SelectContent>
+                    <SelectContent className="bg-white dark:bg-gray-900">
                       {locations.map(location => (
                         <SelectItem key={location} value={location}>{location}</SelectItem>
                       ))}
@@ -252,10 +256,8 @@ const BarcodeScanner = () => {
                 </div>
               </>
             )}
-
-            {/* Demo Buttons */}
-            <div className="pt-4 border-t">
-              <Label className="text-sm text-slate-600">Códigos de Demonstração:</Label>
+            <div className="pt-4 border-t border-border">
+              <Label className="text-sm text-slate-600 dark:text-slate-300">Códigos de Demonstração:</Label>
               <div className="flex flex-wrap gap-2 mt-2">
                 {Object.keys(productDatabase).map(barcode => (
                   <Button
@@ -263,7 +265,7 @@ const BarcodeScanner = () => {
                     variant="outline"
                     size="sm"
                     onClick={() => simulateBarcodeScan(barcode)}
-                    className="font-mono text-xs"
+                    className="font-mono text-xs border-blue-300 text-blue-600"
                   >
                     {barcode}
                   </Button>
@@ -272,42 +274,38 @@ const BarcodeScanner = () => {
             </div>
           </CardContent>
         </Card>
-
-        {/* Product Info Display */}
-        <Card className="bg-white/80 backdrop-blur-sm">
+        <Card className="bg-white/10 dark:bg-gray-900/60 border-0 backdrop-blur-[3px] shadow-2xl ring-1 ring-blue-300/10 dark:ring-blue-400/10">
           <CardHeader>
-            <CardTitle>Informações do Produto</CardTitle>
+            <CardTitle className="text-lg md:text-xl font-bold bg-gradient-to-r from-blue-600 to-green-500 bg-clip-text text-transparent">
+              Informações do Produto
+            </CardTitle>
           </CardHeader>
           <CardContent>
             {scannedCode && productDatabase[scannedCode as keyof typeof productDatabase] ? (
               <div className="space-y-4">
-                <div className="p-4 bg-gradient-to-r from-blue-500 to-green-500 text-white rounded-lg">
+                <div className="p-4 bg-gradient-to-r from-blue-600 to-green-700 text-white rounded-lg">
                   <h3 className="text-lg font-bold">
                     {productDatabase[scannedCode as keyof typeof productDatabase].name}
                   </h3>
                   <p className="text-sm opacity-90">Código: {scannedCode}</p>
                 </div>
-                
                 <div className="grid grid-cols-2 gap-4">
-                  <div className="p-3 bg-blue-50 rounded-lg">
-                    <p className="text-sm font-medium text-blue-800">Estoque Atual</p>
-                    <p className="text-2xl font-bold text-blue-600">
+                  <div className="p-3 bg-blue-950/80 rounded-lg">
+                    <p className="text-sm font-medium text-blue-300">Estoque Atual</p>
+                    <p className="text-2xl font-bold text-blue-200">
                       {productDatabase[scannedCode as keyof typeof productDatabase].stock}
                     </p>
                   </div>
-                  <div className="p-3 bg-green-50 rounded-lg">
-                    <p className="text-sm font-medium text-green-800">Localização</p>
-                    <p className="text-2xl font-bold text-green-600 font-mono">
+                  <div className="p-3 bg-emerald-950/80 rounded-lg">
+                    <p className="text-sm font-medium text-emerald-200">Localização</p>
+                    <p className="text-2xl font-bold text-emerald-100 font-mono">
                       {productDatabase[scannedCode as keyof typeof productDatabase].location}
                     </p>
                   </div>
                 </div>
-
-                <div className="p-3 bg-slate-50 rounded-lg">
-                  <p className="text-sm font-medium text-slate-800">Categoria</p>
-                  <Badge className="mt-1">
-                    {productDatabase[scannedCode as keyof typeof productDatabase].category}
-                  </Badge>
+                <div className="p-3 bg-slate-900/70 rounded-lg">
+                  <p className="text-sm font-medium text-slate-200">Categoria</p>
+                  <Badge className="mt-1 bg-blue-600">{productDatabase[scannedCode as keyof typeof productDatabase].category}</Badge>
                 </div>
               </div>
             ) : (
@@ -321,36 +319,38 @@ const BarcodeScanner = () => {
       </div>
 
       {/* Recent Scans */}
-      <Card className="bg-white/80 backdrop-blur-sm">
+      <Card className="bg-white/10 dark:bg-gray-900/60 border-0 backdrop-blur-[3px] shadow-2xl ring-1 ring-blue-300/10 dark:ring-blue-400/10">
         <CardHeader>
-          <CardTitle>Histórico de Escaneamentos</CardTitle>
+          <CardTitle className="text-xl md:text-2xl font-bold bg-gradient-to-r from-blue-600 to-green-500 bg-clip-text text-transparent">
+            Histórico de Escaneamentos
+          </CardTitle>
         </CardHeader>
         <CardContent>
           <Table>
             <TableHeader>
-              <TableRow>
-                <TableHead>Hora</TableHead>
-                <TableHead>Código</TableHead>
-                <TableHead>Produto</TableHead>
-                <TableHead>Ação</TableHead>
-                <TableHead>Quantidade</TableHead>
-                <TableHead>Localização</TableHead>
+              <TableRow className="bg-blue-900/60">
+                <TableHead className="text-slate-50">Hora</TableHead>
+                <TableHead className="text-slate-50">Código</TableHead>
+                <TableHead className="text-slate-50">Produto</TableHead>
+                <TableHead className="text-slate-50">Ação</TableHead>
+                <TableHead className="text-slate-50">Quantidade</TableHead>
+                <TableHead className="text-slate-50">Localização</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
               {recentScans.map((scan) => (
-                <TableRow key={scan.id} className="hover:bg-slate-50">
-                  <TableCell className="text-sm">{scan.timestamp}</TableCell>
-                  <TableCell className="font-mono text-sm">{scan.barcode}</TableCell>
-                  <TableCell className="font-medium">{scan.productName}</TableCell>
+                <TableRow key={scan.id} className="hover:bg-blue-100/10 dark:hover:bg-blue-900/20 transition-colors">
+                  <TableCell className="text-sm text-slate-100/80">{scan.timestamp}</TableCell>
+                  <TableCell className="font-mono text-sm text-blue-200">{scan.barcode}</TableCell>
+                  <TableCell className="font-medium text-slate-100/90">{scan.productName}</TableCell>
                   <TableCell>
                     <div className="flex items-center gap-2">
                       {getActionIcon(scan.action)}
                       {getActionBadge(scan.action)}
                     </div>
                   </TableCell>
-                  <TableCell>{scan.quantity}</TableCell>
-                  <TableCell className="font-mono">{scan.location}</TableCell>
+                  <TableCell className="text-slate-100/80">{scan.quantity}</TableCell>
+                  <TableCell className="font-mono text-slate-200">{scan.location}</TableCell>
                 </TableRow>
               ))}
             </TableBody>

@@ -162,28 +162,36 @@ const LocationManager = () => {
   };
 
   return (
-    <div className="space-y-6">
-      <div className="flex justify-between items-center">
-        <h2 className="text-2xl font-bold text-slate-800">Gestão de Localizações</h2>
+    <div className="space-y-8">
+      <div className="flex flex-col md:flex-row md:justify-between md:items-center gap-5 mb-2">
+        <div>
+          <h2 className="text-2xl md:text-3xl font-bold bg-gradient-to-r from-blue-600 to-green-500 bg-clip-text text-transparent mb-1">
+            Gestão de Localizações
+          </h2>
+          <p className="text-slate-600 dark:text-slate-300 text-base">Mapeie, organize e gerencie áreas de armazenamento</p>
+        </div>
         <Dialog>
           <DialogTrigger asChild>
-            <Button className="bg-gradient-to-r from-blue-500 to-green-500 hover:from-blue-600 hover:to-green-600">
+            <Button className="bg-gradient-to-r from-blue-600 to-green-500 hover:from-blue-700 hover:to-green-600 shadow text-white font-semibold">
               <Box className="mr-2 h-4 w-4" />
               Nova Localização
             </Button>
           </DialogTrigger>
-          <DialogContent className="sm:max-w-[425px]">
+          <DialogContent className="sm:max-w-[425px] bg-white/90 dark:bg-gray-900/95 border-0 shadow-2xl">
             <DialogHeader>
-              <DialogTitle>Adicionar Nova Localização</DialogTitle>
-              <DialogDescription>
+              <DialogTitle className="bg-gradient-to-r from-blue-600 to-green-500 bg-clip-text text-transparent">
+                Adicionar Nova Localização
+              </DialogTitle>
+              <DialogDescription className="text-slate-600 dark:text-slate-400">
                 Cadastre uma nova localização no armazém
               </DialogDescription>
             </DialogHeader>
             <div className="grid gap-4 py-4">
+              {/* Form fields: adicionar classes dark nos inputs/selects */}
               <div className="grid grid-cols-4 items-center gap-4">
-                <Label htmlFor="zone" className="text-right">Setor*</Label>
+                <Label htmlFor="zone" className="text-right text-slate-700 dark:text-slate-300">Setor*</Label>
                 <select 
-                  className="col-span-3 flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm"
+                  className="col-span-3 flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background dark:bg-gray-900 dark:border-gray-700"
                   value={newLocation.zone || ""}
                   onChange={(e) => setNewLocation({...newLocation, zone: e.target.value})}
                 >
@@ -193,58 +201,59 @@ const LocationManager = () => {
                   ))}
                 </select>
               </div>
+              {/* ...prateleira, posicao, descricao e capacidade mesma estilização dark... */}
               <div className="grid grid-cols-4 items-center gap-4">
-                <Label htmlFor="shelf" className="text-right">Prateleira*</Label>
+                <Label htmlFor="shelf" className="text-right text-slate-700 dark:text-slate-300">Prateleira*</Label>
                 <Input
                   id="shelf"
-                  className="col-span-3"
+                  className="col-span-3 bg-background border border-border text-foreground placeholder:text-muted-foreground dark:bg-gray-900 dark:border-gray-700"
                   value={newLocation.shelf || ""}
                   onChange={(e) => setNewLocation({...newLocation, shelf: e.target.value})}
                   placeholder="1, 2, 3..."
                 />
               </div>
               <div className="grid grid-cols-4 items-center gap-4">
-                <Label htmlFor="position" className="text-right">Posição*</Label>
+                <Label htmlFor="position" className="text-right text-slate-700 dark:text-slate-300">Posição*</Label>
                 <Input
                   id="position"
-                  className="col-span-3"
+                  className="col-span-3 bg-background border border-border text-foreground placeholder:text-muted-foreground dark:bg-gray-900 dark:border-gray-700"
                   value={newLocation.position || ""}
                   onChange={(e) => setNewLocation({...newLocation, position: e.target.value})}
                   placeholder="01, 02, 03..."
                 />
               </div>
               <div className="grid grid-cols-4 items-center gap-4">
-                <Label htmlFor="description" className="text-right">Descrição</Label>
+                <Label htmlFor="description" className="text-right text-slate-700 dark:text-slate-300">Descrição</Label>
                 <Input
                   id="description"
-                  className="col-span-3"
+                  className="col-span-3 bg-background border border-border text-foreground placeholder:text-muted-foreground dark:bg-gray-900 dark:border-gray-700"
                   value={newLocation.description || ""}
                   onChange={(e) => setNewLocation({...newLocation, description: e.target.value})}
                   placeholder="Descrição opcional..."
                 />
               </div>
               <div className="grid grid-cols-4 items-center gap-4">
-                <Label htmlFor="capacity" className="text-right">Capacidade</Label>
+                <Label htmlFor="capacity" className="text-right text-slate-700 dark:text-slate-300">Capacidade</Label>
                 <Input
                   id="capacity"
                   type="number"
-                  className="col-span-3"
+                  className="col-span-3 bg-background border border-border text-foreground placeholder:text-muted-foreground dark:bg-gray-900 dark:border-gray-700"
                   value={newLocation.capacity || ""}
                   onChange={(e) => setNewLocation({...newLocation, capacity: parseInt(e.target.value)})}
                   placeholder="Capacidade máxima..."
                 />
               </div>
             </div>
-            <Button onClick={addLocation} className="w-full bg-gradient-to-r from-blue-500 to-green-500">
+            <Button onClick={addLocation} className="w-full bg-gradient-to-r from-blue-700 to-green-600 text-white font-semibold shadow hover:from-blue-800 hover:to-green-700">
               Adicionar Localização
             </Button>
           </DialogContent>
         </Dialog>
       </div>
-
-      {/* Summary Cards */}
+      
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-        <Card className="bg-gradient-to-br from-blue-500 to-blue-600 text-white">
+        {/* Cards: mesmo padrão dos anteriores */}
+        <Card className="bg-blue-900/60 dark:bg-blue-900/70 text-white border-0 shadow-2xl ring-1 ring-blue-300/10 dark:ring-blue-400/10">
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">Total Localizações</CardTitle>
             <Box className="h-4 w-4" />
@@ -253,8 +262,7 @@ const LocationManager = () => {
             <div className="text-2xl font-bold">{summaryStats.total}</div>
           </CardContent>
         </Card>
-
-        <Card className="bg-gradient-to-br from-green-500 to-emerald-600 text-white">
+        <Card className="bg-emerald-700/70 dark:bg-emerald-800/60 text-white border-0 shadow-2xl">
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">Disponíveis</CardTitle>
             <Package className="h-4 w-4" />
@@ -263,8 +271,7 @@ const LocationManager = () => {
             <div className="text-2xl font-bold">{summaryStats.available}</div>
           </CardContent>
         </Card>
-
-        <Card className="bg-gradient-to-br from-orange-500 to-red-500 text-white">
+        <Card className="bg-gradient-to-br from-orange-600/80 to-red-700/90 text-white border-0 shadow-2xl">
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">Lotadas</CardTitle>
             <Calendar className="h-4 w-4" />
@@ -273,8 +280,7 @@ const LocationManager = () => {
             <div className="text-2xl font-bold">{summaryStats.full}</div>
           </CardContent>
         </Card>
-
-        <Card className="bg-gradient-to-br from-purple-500 to-pink-500 text-white">
+        <Card className="bg-gradient-to-br from-purple-700/80 to-blue-900/80 text-white border-0 shadow-2xl">
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">Ocupação</CardTitle>
             <Package className="h-4 w-4" />
@@ -287,38 +293,40 @@ const LocationManager = () => {
         </Card>
       </div>
 
-      <Card className="bg-white/80 backdrop-blur-sm">
+      <Card className="bg-white/10 dark:bg-gray-900/60 backdrop-blur-[3px] border-0 shadow-2xl ring-1 ring-blue-300/10 dark:ring-blue-400/10">
         <CardHeader>
           <div className="flex justify-between items-center">
-            <CardTitle>Mapa de Localizações</CardTitle>
+            <CardTitle className="text-xl md:text-2xl font-bold bg-gradient-to-r from-blue-600 to-green-500 bg-clip-text text-transparent">
+              Mapa de Localizações
+            </CardTitle>
             <Input
               placeholder="Buscar localizações..."
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
-              className="max-w-sm"
+              className="max-w-sm bg-background border border-border text-foreground placeholder:text-muted-foreground dark:bg-blue-950/80 dark:border-blue-900"
             />
           </div>
         </CardHeader>
         <CardContent>
           <Table>
             <TableHeader>
-              <TableRow>
-                <TableHead>Código</TableHead>
-                <TableHead>Descrição</TableHead>
-                <TableHead>Setor</TableHead>
-                <TableHead>Capacidade</TableHead>
-                <TableHead>Ocupação</TableHead>
-                <TableHead>Status</TableHead>
-                <TableHead>Ações</TableHead>
+              <TableRow className="bg-blue-900/60">
+                <TableHead className="text-slate-50">Código</TableHead>
+                <TableHead className="text-slate-50">Descrição</TableHead>
+                <TableHead className="text-slate-50">Setor</TableHead>
+                <TableHead className="text-slate-50">Capacidade</TableHead>
+                <TableHead className="text-slate-50">Ocupação</TableHead>
+                <TableHead className="text-slate-50">Status</TableHead>
+                <TableHead className="text-slate-50">Ações</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
               {filteredLocations.map((location) => (
-                <TableRow key={location.id} className="hover:bg-slate-50">
-                  <TableCell className="font-mono font-medium">{location.code}</TableCell>
-                  <TableCell>{location.description}</TableCell>
-                  <TableCell className="font-medium">{location.zone}</TableCell>
-                  <TableCell>{location.capacity}</TableCell>
+                <TableRow key={location.id} className="hover:bg-blue-100/10 dark:hover:bg-blue-900/20 transition-colors">
+                  <TableCell className="font-mono font-medium text-slate-100 dark:text-slate-200">{location.code}</TableCell>
+                  <TableCell className="text-slate-100/80 dark:text-slate-300">{location.description}</TableCell>
+                  <TableCell className="font-medium text-slate-100 dark:text-slate-200">{location.zone}</TableCell>
+                  <TableCell className="text-emerald-400 font-semibold">{location.capacity}</TableCell>
                   <TableCell>
                     <span className={getOccupancyColor(location.currentOccupancy, location.capacity)}>
                       {location.currentOccupancy}/{location.capacity} ({Math.round((location.currentOccupancy / location.capacity) * 100)}%)
@@ -360,3 +368,4 @@ const LocationManager = () => {
 };
 
 export default LocationManager;
+
