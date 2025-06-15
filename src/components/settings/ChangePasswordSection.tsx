@@ -63,9 +63,8 @@ const ChangePasswordSection: React.FC<ChangePasswordSectionProps> = ({ email }) 
           variant="default"
           onClick={handleChangePassword}
           disabled={!oldPassword || !newPassword || loading}
-          loading={loading ? "true" : undefined}
         >
-          Salvar nova senha
+          {loading ? "Salvando..." : "Salvar nova senha"}
         </Button>
       </div>
     </section>
