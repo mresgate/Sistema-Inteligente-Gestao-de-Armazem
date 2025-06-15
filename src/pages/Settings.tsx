@@ -1,8 +1,18 @@
 
+import { useAuth } from "@/contexts/AuthContext";
+import { useTheme } from "@/contexts/ThemeContext";
 import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
+import { Input } from "@/components/ui/input";
+import { Switch } from "@/components/ui/switch";
+import { Label } from "@/components/ui/label";
 import { Settings } from "lucide-react";
+import { useState } from "react";
 
 const SettingsPage = () => {
+  const { user } = useAuth();
+  const { theme, toggleTheme } = useTheme();
+  const [notifications, setNotifications] = useState(true);
+
   return (
     <div className="min-h-screen bg-gradient-to-br from-slate-50 to-blue-50 dark:from-gray-900 dark:to-gray-800 flex flex-col items-center pt-16 px-4">
       <Card className="w-full max-w-xl border-0 shadow-2xl bg-white/80 dark:bg-gray-800/80 backdrop-blur-sm">
@@ -14,13 +24,46 @@ const SettingsPage = () => {
             Configurações
           </CardTitle>
         </CardHeader>
-        <CardContent className="py-8">
-          <p className="text-slate-700 dark:text-slate-300 mb-8">
-            Em breve, opções para personalizar sua experiência estarão disponíveis.
-          </p>
-          <div className="flex gap-3">
-            {/* Espaço para futuros controles de configuração */}
-          </div>
+        <CardContent className="py-8 space-y-8">
+          <section>
+            <h2 className="text-lg font-semibold text-slate-800 dark:text-slate-200 mb-4">
+              Informações do Usuário
+            </h2>
+            <div className="flex flex-col gap-4 sm:flex-row">
+              <div className="flex-1">
+                <Label htmlFor="nome">Nome</Label>
+                <Input id="nome" disabled value={user?.name || ""} />
+              </div>
+              <div className="flex-1">
+                <Label htmlFor="email">E-mail</Label>
+                <Input id="email" disabled value={user?.email || ""} />
+              </div>
+            </div>
+          </section>
+          <section>
+            <h2 className="text-lg font-semibold text-slate-800 dark:text-slate-200 mb-4">
+              Preferências de Interface
+            </h2>
+            <div className="flex flex-col gap-6">
+              <div className="flex items-center justify-between">
+                <Label htmlFor="themeSwitch">Tema escuro</Label>
+                <Switch
+                  id="themeSwitch"
+                  checked={theme === "dark"}
+                  onCheckedChange={toggleTheme}
+                />
+              </div>
+              <div className="flex items-center justify-between">
+                <Label htmlFor="notifSwitch">Notificações</Label>
+                <Switch
+                  id="notifSwitch"
+                  checked={notifications}
+                  onCheckedChange={setNotifications}
+                />
+              </div>
+            </div>
+          </section>
+          {/* Espaço para futuras configurações */}
         </CardContent>
       </Card>
     </div>
@@ -28,3 +71,4 @@ const SettingsPage = () => {
 };
 
 export default SettingsPage;
+
