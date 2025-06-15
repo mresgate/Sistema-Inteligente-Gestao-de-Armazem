@@ -7,9 +7,11 @@ import ChangePasswordSection from "@/components/settings/ChangePasswordSection";
 import PreferencesSection from "@/components/settings/PreferencesSection";
 import { Button } from "@/components/ui/button";
 import { toast } from "@/components/ui/use-toast";
+import { useNavigate } from "react-router-dom";
 
 const SettingsPage = () => {
-  const { user, logout } = useAuth();
+  const { user } = useAuth();
+  const navigate = useNavigate();
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-slate-50 to-blue-50 dark:from-gray-900 dark:to-gray-800 flex flex-col items-center pt-12 px-2">
@@ -34,13 +36,10 @@ const SettingsPage = () => {
         </CardContent>
         <CardFooter className="justify-between bg-transparent pt-6">
           <Button
-            variant="destructive"
-            onClick={() => {
-              logout();
-              toast({ title: "Você saiu da conta.", description: "Logout realizado com sucesso." });
-            }}
+            variant="secondary"
+            onClick={() => navigate('/dashboard')}
           >
-            Sair
+            Voltar para o Dashboard
           </Button>
           <span className="text-xs text-muted-foreground">© {new Date().getFullYear()} Sistema de Inventário</span>
         </CardFooter>
@@ -50,3 +49,4 @@ const SettingsPage = () => {
 };
 
 export default SettingsPage;
+
