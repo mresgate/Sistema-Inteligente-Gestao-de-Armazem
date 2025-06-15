@@ -23,9 +23,11 @@ const App = () => (
           <Sonner />
           <BrowserRouter>
             <Routes>
-              <Route path="/landing" element={<Landing />} />
+              {/* Landing Page como página principal "/" */}
+              <Route path="/" element={<Landing />} />
+              {/* Dashboard protegido movido para "/dashboard" */}
               <Route 
-                path="/" 
+                path="/dashboard" 
                 element={
                   <ProtectedRoute>
                     <Index />
@@ -44,3 +46,4 @@ const App = () => (
 );
 
 export default App;
+
