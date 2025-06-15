@@ -3,7 +3,8 @@ import { ArrowUp, ArrowDown } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
 
-interface RecentMovement {
+// Export the RecentMovement type so it can be imported elsewhere
+export interface RecentMovement {
   id: number;
   product: string;
   type: "entrada" | "saida";
