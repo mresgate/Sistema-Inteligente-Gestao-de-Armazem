@@ -21,7 +21,8 @@ interface ScannedItem {
   operator: string;
 }
 
-const isCapacitor = !!window.Capacitor;
+// Fix: Cast window as any for Capacitor presence check
+const isCapacitor = !!(window as any).Capacitor;
 
 let BarcodeScannerPlugin: any = null;
 if (isCapacitor) {
