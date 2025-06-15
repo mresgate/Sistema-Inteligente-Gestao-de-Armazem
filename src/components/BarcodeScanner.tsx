@@ -8,6 +8,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Package, ArrowUp, ArrowDown, Box } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
+import { useEffect } from "react";
 
 interface ScannedItem {
   id: string;
@@ -18,6 +19,18 @@ interface ScannedItem {
   location: string;
   timestamp: string;
   operator: string;
+}
+
+const isCapacitor = !!window.Capacitor;
+
+let BarcodeScannerPlugin: any = null;
+if (isCapacitor) {
+  try {
+    // eslint-disable-next-line @typescript-eslint/no-var-requires
+    BarcodeScannerPlugin = require("@capacitor-mlkit/barcode-scanning").BarcodeScanning;
+  } catch (err) {
+    BarcodeScannerPlugin = null;
+  }
 }
 
 const BarcodeScanner = () => {
@@ -72,6 +85,43 @@ const BarcodeScanner = () => {
   };
 
   const locations = ["A-1-01", "A-1-02", "B-2-03", "B-2-04", "C-1-02", "C-1-05"];
+
+  // Função para acionar o escaneamento pelo plugin
+  const handleMobileBarcodeScan = async () => {
+    if (!BarcodeScannerPlugin) {
+      toast({
+        title: "Erro",
+        description: "Leitura de código de barras não está disponível neste dispositivo.",
+        variant: "destructive"
+      });
+      return;
+    }
+    try {
+      const result = await BarcodeScannerPlugin.scanBarcode();
+      if (result.barcodes && result.barcodes.length > 0) {
+        const scannedBarcode = result.barcodes[0].rawValue;
+        setScannedCode(scannedBarcode ?? "");
+        // Opcional: Processa automaticamente (só descomentar se quiser processar direto)
+        // handleBarcodeScan();
+        toast({
+          title: "Código escaneado",
+          description: `Código ${scannedBarcode} capturado com sucesso!`,
+        });
+      } else {
+        toast({
+          title: "Nenhum código detectado",
+          description: "Tente novamente.",
+          variant: "destructive"
+        });
+      }
+    } catch (err) {
+      toast({
+        title: "Erro no scan",
+        description: "Houve um problema ao tentar usar a câmera.",
+        variant: "destructive"
+      });
+    }
+  };
 
   const handleBarcodeScan = () => {
     if (!scannedCode.trim()) {
@@ -187,6 +237,15 @@ const BarcodeScanner = () => {
             Gerencie entradas, saídas e consulte produtos pelo código de barras
           </p>
         </div>
+        {/* Só mostra o botão se for ambiente mobile/Capacitor */}
+        {isCapacitor && BarcodeScannerPlugin && (
+          <Button
+            onClick={handleMobileBarcodeScan}
+            className="bg-gradient-to-r from-green-700 to-blue-700 text-white shadow font-semibold"
+          >
+            Usar câmera para escanear
+          </Button>
+        )}
       </div>
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         {/* Scanner Interface */}
