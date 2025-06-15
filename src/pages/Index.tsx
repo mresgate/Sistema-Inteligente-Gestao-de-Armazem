@@ -11,6 +11,9 @@ import DashboardHeader from "@/components/dashboard/DashboardHeader";
 import DashboardStats from "@/components/dashboard/DashboardStats";
 import RecentMovements from "@/components/dashboard/RecentMovements";
 
+// Tipagem para o array de movimentos recentes, combinado com o componente
+import type { RecentMovement } from "@/components/dashboard/RecentMovements";
+
 const Index = () => {
   const [activeTab, setActiveTab] = useState("dashboard");
 
@@ -22,7 +25,8 @@ const Index = () => {
     todayMovements: 45
   };
 
-  const recentMovements = [
+  // Garantir que o tipo é RecentMovement[] para ficar compatível com o componente
+  const recentMovements: RecentMovement[] = [
     { id: 1, product: "Parafusos M6", type: "entrada", quantity: 500, date: "2024-06-14", supplier: "Ferragens Silva" },
     { id: 2, product: "Chave Phillips", type: "saida", quantity: 12, date: "2024-06-14", location: "Setor A-2" },
     { id: 3, product: "Furadeira Bosch", type: "entrada", quantity: 5, date: "2024-06-13", supplier: "ToolMax" },
@@ -101,3 +105,4 @@ const Index = () => {
 };
 
 export default Index;
+
