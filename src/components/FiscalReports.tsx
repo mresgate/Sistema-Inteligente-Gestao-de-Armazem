@@ -1,4 +1,3 @@
-
 import { useState } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -6,6 +5,9 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Badge } from "@/components/ui/badge";
 import { Calendar, Download, FileText, Building2, Clock } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
+import FiscalYearSelect from "./fiscal/FiscalYearSelect";
+import FiscalReportTypeCard from "./fiscal/FiscalReportTypeCard";
+import FiscalReportsInfoCard from "./fiscal/FiscalReportsInfoCard";
 
 const FiscalReports = () => {
   const { toast } = useToast();
@@ -128,93 +130,25 @@ const FiscalReports = () => {
           <h2 className="text-2xl font-bold text-slate-800 dark:text-slate-200">Relatórios Fiscais</h2>
           <p className="text-slate-600 dark:text-slate-400">Exporte declarações para as Finanças</p>
         </div>
-        
+
         <div className="flex items-center space-x-3">
-          <Select value={selectedYear} onValueChange={setSelectedYear}>
-            <SelectTrigger className="w-32">
-              <SelectValue />
-            </SelectTrigger>
-            <SelectContent>
-              {years.map(year => (
-                <SelectItem key={year} value={year.toString()}>
-                  {year}
-                </SelectItem>
-              ))}
-            </SelectContent>
-          </Select>
+          <FiscalYearSelect years={years} selectedYear={selectedYear} onYearChange={setSelectedYear} />
         </div>
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         {reportTypes.map((report) => (
-          <Card key={report.id} className="bg-white/80 backdrop-blur-sm border-slate-200 dark:bg-gray-800/80 dark:border-gray-700">
-            <CardHeader>
-              <div className="flex justify-between items-start">
-                <div className="space-y-2">
-                  <CardTitle className="text-lg font-semibold text-slate-800 dark:text-slate-200">
-                    {report.name}
-                  </CardTitle>
-                  <p className="text-sm text-slate-600 dark:text-slate-400">
-                    {report.description}
-                  </p>
-                </div>
-                {report.required && (
-                  <Badge variant="destructive" className="text-xs">
-                    Obrigatório
-                  </Badge>
-                )}
-              </div>
-            </CardHeader>
-            <CardContent className="space-y-4">
-              <div className="flex items-center space-x-2 text-sm text-slate-600 dark:text-slate-400">
-                <Clock className="h-4 w-4" />
-                <span>Prazo: {report.deadline}</span>
-              </div>
-              
-              <div className="space-y-2">
-                <p className="text-xs text-slate-500 dark:text-slate-500">
-                  Ano fiscal: {selectedYear}
-                </p>
-                
-                <Button 
-                  onClick={() => generateFiscalReport(report.id)}
-                  disabled={isGenerating}
-                  className="w-full bg-gradient-to-r from-blue-500 to-green-500 hover:from-blue-600 hover:to-green-600"
-                >
-                  {isGenerating ? (
-                    <>
-                      <Clock className="mr-2 h-4 w-4 animate-spin" />
-                      Gerando...
-                    </>
-                  ) : (
-                    <>
-                      <Download className="mr-2 h-4 w-4" />
-                      Exportar XML
-                    </>
-                  )}
-                </Button>
-              </div>
-            </CardContent>
-          </Card>
+          <FiscalReportTypeCard
+            key={report.id}
+            report={report}
+            selectedYear={selectedYear}
+            isGenerating={isGenerating}
+            generateFiscalReport={generateFiscalReport}
+          />
         ))}
       </div>
 
-      <Card className="bg-gradient-to-r from-amber-50 to-orange-50 border-amber-200 dark:from-amber-900/20 dark:to-orange-900/20 dark:border-amber-700">
-        <CardHeader>
-          <div className="flex items-center space-x-2">
-            <FileText className="h-5 w-5 text-amber-600 dark:text-amber-400" />
-            <CardTitle className="text-amber-800 dark:text-amber-200">Informações Importantes</CardTitle>
-          </div>
-        </CardHeader>
-        <CardContent className="space-y-3 text-sm text-amber-700 dark:text-amber-300">
-          <div className="space-y-2">
-            <p>• Os ficheiros são gerados em formato XML compatível com o Portal das Finanças</p>
-            <p>• Verifique sempre os dados antes de submeter às Finanças</p>
-            <p>• Guarde uma cópia dos relatórios enviados para os seus registos</p>
-            <p>• Em caso de dúvidas, consulte o seu contabilista</p>
-          </div>
-        </CardContent>
-      </Card>
+      <FiscalReportsInfoCard />
     </div>
   );
 };
