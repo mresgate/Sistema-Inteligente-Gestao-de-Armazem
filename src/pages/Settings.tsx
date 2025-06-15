@@ -1,10 +1,10 @@
-
 import { useAuth } from "@/contexts/AuthContext";
 import { Card, CardHeader, CardTitle, CardContent, CardDescription, CardFooter } from "@/components/ui/card";
 import { Settings } from "lucide-react";
 import ProfileEditSection from "@/components/settings/ProfileEditSection";
 import ChangePasswordSection from "@/components/settings/ChangePasswordSection";
 import PreferencesSection from "@/components/settings/PreferencesSection";
+import LoginHistorySection from "@/components/settings/LoginHistorySection";
 import { Button } from "@/components/ui/button";
 import { toast } from "@/components/ui/use-toast";
 import { useNavigate } from "react-router-dom";
@@ -33,6 +33,7 @@ const SettingsPage = () => {
           <ProfileEditSection user={user} />
           <ChangePasswordSection email={user?.email ?? ""} />
           <PreferencesSection />
+          <LoginHistorySection />
         </CardContent>
         <CardFooter className="justify-between bg-transparent pt-6">
           <Button
@@ -49,4 +50,3 @@ const SettingsPage = () => {
 };
 
 export default SettingsPage;
-
