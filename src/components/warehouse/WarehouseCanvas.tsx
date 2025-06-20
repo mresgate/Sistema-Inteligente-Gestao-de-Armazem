@@ -1,7 +1,7 @@
 
 import React, { useRef, useCallback, useState } from 'react';
 import { motion, PanInfo } from 'framer-motion';
-import { DndProvider } from 'react-dnd-html5-backend';
+import { DndProvider } from 'react-dnd';
 import { HTML5Backend } from 'react-dnd-html5-backend';
 import { useWarehouseState } from '@/hooks/useWarehouseState';
 import WarehouseElement from './WarehouseElement';
