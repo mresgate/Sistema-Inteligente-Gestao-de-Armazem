@@ -48,7 +48,7 @@ const WarehouseElement: React.FC<WarehouseElementProps> = ({
       case 'pallet':
         return <Package className="w-4 h-4" />;
       case 'loading-zone':
-        return <Truck className="w-4 h-4" />;
+        return <Truck className="w-4 w-4" />;
       default:
         return <Package className="w-4 h-4" />;
     }
