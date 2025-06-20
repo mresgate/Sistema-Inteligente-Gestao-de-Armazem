@@ -1,4 +1,3 @@
-
 import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
@@ -12,7 +11,6 @@ import NotFound from "./pages/NotFound";
 import AuthFlow from "./components/auth/AuthFlow";
 import ProtectedRoute from "./components/auth/ProtectedRoute";
 import SettingsPage from "./pages/Settings";
-import Roadmap from "./pages/Roadmap";
 import PoliticaCookies from "./pages/PoliticaCookies";
 import PoliticaPrivacidade from "./pages/PoliticaPrivacidade";
 
