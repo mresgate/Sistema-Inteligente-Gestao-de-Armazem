@@ -15,6 +15,7 @@ interface LocationTabsProps {
   onEdit: (locationId: string) => void;
   onDelete: (locationId: string) => void;
   onCreateLocation: (type?: string) => void;
+  onDoubleClick: (location: Location) => void;
 }
 
 const LocationTabs: React.FC<LocationTabsProps> = ({
@@ -24,7 +25,8 @@ const LocationTabs: React.FC<LocationTabsProps> = ({
   zonas,
   onEdit,
   onDelete,
-  onCreateLocation
+  onCreateLocation,
+  onDoubleClick
 }) => {
   return (
     <Tabs defaultValue="all" className="space-y-4">
@@ -67,6 +69,7 @@ const LocationTabs: React.FC<LocationTabsProps> = ({
               locations={allLocations}
               onEdit={onEdit}
               onDelete={onDelete}
+              onDoubleClick={onDoubleClick}
             />
           </CardContent>
         </Card>
@@ -96,6 +99,7 @@ const LocationTabs: React.FC<LocationTabsProps> = ({
               locations={prateleiras}
               onEdit={onEdit}
               onDelete={onDelete}
+              onDoubleClick={onDoubleClick}
             />
           </CardContent>
         </Card>
@@ -125,6 +129,7 @@ const LocationTabs: React.FC<LocationTabsProps> = ({
               locations={pallets}
               onEdit={onEdit}
               onDelete={onDelete}
+              onDoubleClick={onDoubleClick}
             />
           </CardContent>
         </Card>
@@ -154,6 +159,7 @@ const LocationTabs: React.FC<LocationTabsProps> = ({
               locations={zonas}
               onEdit={onEdit}
               onDelete={onDelete}
+              onDoubleClick={onDoubleClick}
             />
           </CardContent>
         </Card>

@@ -9,12 +9,14 @@ interface LocationListProps {
   locations: Location[];
   onEdit: (locationId: string) => void;
   onDelete: (locationId: string) => void;
+  onDoubleClick: (location: Location) => void;
 }
 
 const LocationList: React.FC<LocationListProps> = ({
   locations,
   onEdit,
-  onDelete
+  onDelete,
+  onDoubleClick
 }) => {
   const getStatusColor = (status: string) => {
     switch (status) {
@@ -47,7 +49,9 @@ const LocationList: React.FC<LocationListProps> = ({
       {locations.map((location) => (
         <div
           key={location.id}
-          className="flex items-center justify-between p-4 border rounded-lg hover:bg-muted/50 transition-colors"
+          className="flex items-center justify-between p-4 border rounded-lg hover:bg-muted/50 transition-colors cursor-pointer"
+          onDoubleClick={() => onDoubleClick(location)}
+          title="Duplo clique para ver detalhes"
         >
           <div className="flex items-center space-x-4">
             <div className="flex items-center justify-center w-10 h-10 bg-blue-100 rounded-lg">

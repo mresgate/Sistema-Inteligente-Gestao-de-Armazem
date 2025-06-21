@@ -3,9 +3,13 @@ import React, { useState, useMemo } from 'react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Package, LayoutGrid } from 'lucide-react';
+import { toast } from "sonner";
 import WarehouseCanvas from './warehouse/WarehouseCanvas';
 import LocationFilters from './location/LocationFilters';
 import LocationTabs from './location/LocationTabs';
+import LocationFormDialog from './location/LocationFormDialog';
+import LocationDeleteDialog from './location/LocationDeleteDialog';
+import LocationDetailsDialog from './location/LocationDetailsDialog';
 import { Location, LocationFilters as LocationFiltersType } from './location/types';
 
 const LocationManager = () => {
@@ -16,8 +20,17 @@ const LocationManager = () => {
     selectedStatus: []
   });
 
+  // Modal states
+  const [formDialogOpen, setFormDialogOpen] = useState(false);
+  const [deleteDialogOpen, setDeleteDialogOpen] = useState(false);
+  const [detailsDialogOpen, setDetailsDialogOpen] = useState(false);
+  const [editingLocation, setEditingLocation] = useState<Location | null>(null);
+  const [deletingLocation, setDeletingLocation] = useState<Location | null>(null);
+  const [viewingLocation, setViewingLocation] = useState<Location | null>(null);
+  const [defaultType, setDefaultType] = useState<string>('');
+
   // Mock data for locations
-  const locations: Location[] = [
+  const [locations, setLocations] = useState<Location[]>([
     {
       id: 'A1-001',
       name: 'Setor A - Prateleira 1',
@@ -99,7 +112,7 @@ const LocationManager = () => {
       status: 'Inativo',
       zone: 'C'
     }
-  ];
+  ]);
 
   const zones = [...new Set(locations.map(loc => loc.zone))];
   const statuses = [...new Set(locations.map(loc => loc.status))];
@@ -117,10 +130,10 @@ const LocationManager = () => {
     });
   };
 
-  const filteredPrateleiras = useMemo(() => filterLocations('Prateleira'), [filters]);
-  const filteredPallets = useMemo(() => filterLocations('Pallet'), [filters]);
-  const filteredZonas = useMemo(() => filterLocations('Zona de Carga'), [filters]);
-  const allFilteredLocations = useMemo(() => filterLocations(), [filters]);
+  const filteredPrateleiras = useMemo(() => filterLocations('Prateleira'), [filters, locations]);
+  const filteredPallets = useMemo(() => filterLocations('Pallet'), [filters, locations]);
+  const filteredZonas = useMemo(() => filterLocations('Zona de Carga'), [filters, locations]);
+  const allFilteredLocations = useMemo(() => filterLocations(), [filters, locations]);
 
   // Handler functions
   const handleSearchChange = (value: string) => {
@@ -147,24 +160,67 @@ const LocationManager = () => {
     });
   };
 
-  // Função para editar localização
-  const handleEdit = (locationId: string) => {
-    console.log('Editando localização:', locationId);
-    alert(`Editar localização: ${locationId}`);
+  // Modal handlers
+  const handleCreateLocation = (type?: string) => {
+    setDefaultType(type || '');
+    setEditingLocation(null);
+    setFormDialogOpen(true);
   };
 
-  // Função para remover localização
-  const handleDelete = (locationId: string) => {
-    console.log('Removendo localização:', locationId);
-    if (confirm(`Tem certeza que deseja remover a localização ${locationId}?`)) {
-      alert(`Localização ${locationId} removida!`);
+  const handleEdit = (locationId: string) => {
+    const location = locations.find(loc => loc.id === locationId);
+    if (location) {
+      setEditingLocation(location);
+      setDefaultType('');
+      setFormDialogOpen(true);
     }
   };
 
-  // Função para criar nova localização
-  const handleCreateLocation = (type?: string) => {
-    console.log('Criando nova localização do tipo:', type || 'geral');
-    alert(`Criar nova ${type || 'localização'}`);
+  const handleDelete = (locationId: string) => {
+    const location = locations.find(loc => loc.id === locationId);
+    if (location) {
+      setDeletingLocation(location);
+      setDeleteDialogOpen(true);
+    }
+  };
+
+  const handleDoubleClick = (location: Location) => {
+    setViewingLocation(location);
+    setDetailsDialogOpen(true);
+  };
+
+  const handleSaveLocation = (locationData: Partial<Location>) => {
+    if (editingLocation) {
+      // Editar localização existente
+      setLocations(prev => prev.map(loc => 
+        loc.id === editingLocation.id 
+          ? { ...loc, ...locationData } as Location
+          : loc
+      ));
+      toast.success(`Localização ${locationData.name} foi atualizada com sucesso!`);
+    } else {
+      // Criar nova localização
+      const newLocation: Location = {
+        id: locationData.id!,
+        name: locationData.name!,
+        type: locationData.type as any,
+        capacity: locationData.capacity || 0,
+        occupied: locationData.occupied || 0,
+        status: locationData.status as any,
+        zone: locationData.zone!
+      };
+      setLocations(prev => [...prev, newLocation]);
+      toast.success(`Localização ${newLocation.name} foi criada com sucesso!`);
+    }
+  };
+
+  const handleConfirmDelete = () => {
+    if (deletingLocation) {
+      setLocations(prev => prev.filter(loc => loc.id !== deletingLocation.id));
+      toast.success(`Localização ${deletingLocation.name} foi removida com sucesso!`);
+      setDeleteDialogOpen(false);
+      setDeletingLocation(null);
+    }
   };
 
   return (
@@ -235,9 +291,32 @@ const LocationManager = () => {
             onEdit={handleEdit}
             onDelete={handleDelete}
             onCreateLocation={handleCreateLocation}
+            onDoubleClick={handleDoubleClick}
           />
         </div>
       )}
+
+      {/* Modals */}
+      <LocationFormDialog
+        open={formDialogOpen}
+        onClose={() => setFormDialogOpen(false)}
+        onSave={handleSaveLocation}
+        location={editingLocation}
+        defaultType={defaultType}
+      />
+
+      <LocationDeleteDialog
+        open={deleteDialogOpen}
+        onClose={() => setDeleteDialogOpen(false)}
+        onConfirm={handleConfirmDelete}
+        location={deletingLocation}
+      />
+
+      <LocationDetailsDialog
+        open={detailsDialogOpen}
+        onClose={() => setDetailsDialogOpen(false)}
+        location={viewingLocation}
+      />
     </div>
   );
 };
