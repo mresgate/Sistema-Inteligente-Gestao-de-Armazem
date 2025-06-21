@@ -1,3 +1,4 @@
+
 import { useState } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -8,6 +9,7 @@ import { useToast } from "@/hooks/use-toast";
 import FiscalYearSelect from "./fiscal/FiscalYearSelect";
 import FiscalReportTypeCard from "./fiscal/FiscalReportTypeCard";
 import FiscalReportsInfoCard from "./fiscal/FiscalReportsInfoCard";
+import { ExportOptions } from "./fiscal/ExportOptionsDialog";
 
 const FiscalReports = () => {
   const { toast } = useToast();
@@ -48,7 +50,7 @@ const FiscalReports = () => {
     }
   ];
 
-  const generateFiscalReport = async (reportType: string) => {
+  const generateFiscalReport = async (reportType: string, options: ExportOptions) => {
     setIsGenerating(true);
     
     try {
@@ -56,7 +58,7 @@ const FiscalReports = () => {
       await new Promise(resolve => setTimeout(resolve, 2000));
       
       const report = reportTypes.find(r => r.id === reportType);
-      const fileName = `${report?.name.replace(/\s+/g, '_')}_${selectedYear}.xml`;
+      const fileName = `${report?.name.replace(/\s+/g, '_')}_${selectedYear}.${options.format}`;
       
       // Dados simulados para o relatório fiscal
       const fiscalData = {
@@ -75,30 +77,81 @@ const FiscalReports = () => {
         }
       };
 
-      // Criar arquivo XML simulado
-      const xmlContent = `<?xml version="1.0" encoding="UTF-8"?>
+      // Filtrar dados baseado nas colunas selecionadas
+      const filteredData: any = {};
+      options.columns.forEach(column => {
+        switch (column) {
+          case 'companyName':
+            filteredData.companyName = fiscalData.companyName;
+            break;
+          case 'nif':
+            filteredData.nif = fiscalData.nif;
+            break;
+          case 'year':
+            filteredData.year = fiscalData.year;
+            break;
+          case 'totalRevenue':
+            filteredData.totalRevenue = fiscalData.data.totalRevenue;
+            break;
+          case 'totalExpenses':
+            filteredData.totalExpenses = fiscalData.data.totalExpenses;
+            break;
+          case 'taxableIncome':
+            filteredData.taxableIncome = fiscalData.data.taxableIncome;
+            break;
+          case 'assets':
+            filteredData.assets = fiscalData.data.assets;
+            break;
+          case 'liabilities':
+            filteredData.liabilities = fiscalData.data.liabilities;
+            break;
+          case 'equity':
+            filteredData.equity = fiscalData.data.equity;
+            break;
+          case 'generatedDate':
+            filteredData.generatedDate = fiscalData.generatedDate;
+            break;
+        }
+      });
+
+      let content = '';
+      let mimeType = '';
+
+      // Gerar conteúdo baseado no formato
+      switch (options.format) {
+        case 'xlsx':
+        case 'csv':
+          const csvData = Object.entries(filteredData)
+            .map(([key, value]) => `${key},${value}`)
+            .join('\n');
+          content = `Campo,Valor\n${csvData}`;
+          mimeType = 'text/csv';
+          break;
+        
+        case 'pdf':
+          content = `Relatório Fiscal - ${report?.name}\n\n${Object.entries(filteredData)
+            .map(([key, value]) => `${key}: ${value}`)
+            .join('\n')}`;
+          mimeType = 'text/plain';
+          break;
+        
+        case 'xml':
+        default:
+          content = `<?xml version="1.0" encoding="UTF-8"?>
 <DeclaracaoFiscal>
   <Cabecalho>
-    <Ano>${fiscalData.year}</Ano>
     <TipoDeclaracao>${reportType}</TipoDeclaracao>
-    <DataGeracao>${fiscalData.generatedDate}</DataGeracao>
   </Cabecalho>
-  <Empresa>
-    <Nome>${fiscalData.companyName}</Nome>
-    <NIF>${fiscalData.nif}</NIF>
-  </Empresa>
-  <DadosFinanceiros>
-    <Proveitos>${fiscalData.data.totalRevenue}</Proveitos>
-    <Custos>${fiscalData.data.totalExpenses}</Custos>
-    <ResultadoLiquido>${fiscalData.data.taxableIncome}</ResultadoLiquido>
-    <Ativo>${fiscalData.data.assets}</Ativo>
-    <Passivo>${fiscalData.data.liabilities}</Passivo>
-    <CapitalProprio>${fiscalData.data.equity}</CapitalProprio>
-  </DadosFinanceiros>
+  ${Object.entries(filteredData)
+    .map(([key, value]) => `  <${key}>${value}</${key}>`)
+    .join('\n')}
 </DeclaracaoFiscal>`;
+          mimeType = 'application/xml';
+          break;
+      }
 
       // Criar e baixar o arquivo
-      const blob = new Blob([xmlContent], { type: 'application/xml' });
+      const blob = new Blob([content], { type: mimeType });
       const url = window.URL.createObjectURL(blob);
       const link = document.createElement('a');
       link.href = url;
@@ -110,7 +163,7 @@ const FiscalReports = () => {
 
       toast({
         title: "Relatório Gerado",
-        description: `${report?.name} para ${selectedYear} foi exportado com sucesso`
+        description: `${report?.name} exportado em formato ${options.format.toUpperCase()} para ${selectedYear}`
       });
     } catch (error) {
       toast({
@@ -128,7 +181,7 @@ const FiscalReports = () => {
       <div className="flex justify-between items-center">
         <div>
           <h2 className="text-2xl font-bold text-slate-800 dark:text-slate-200">Relatórios Fiscais</h2>
-          <p className="text-slate-600 dark:text-slate-400">Exporte declarações para as Finanças</p>
+          <p className="text-slate-600 dark:text-slate-400">Exporte declarações personalizadas para as Finanças</p>
         </div>
 
         <div className="flex items-center space-x-3">
