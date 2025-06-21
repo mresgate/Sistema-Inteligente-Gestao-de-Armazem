@@ -1,3 +1,4 @@
+
 import React, { useState, useMemo } from 'react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -145,6 +146,29 @@ const LocationManager = () => {
     setSelectedStatus([]);
   };
 
+  // Função para editar localização
+  const handleEdit = (locationId: string) => {
+    console.log('Editando localização:', locationId);
+    // Aqui você pode implementar a lógica de edição
+    alert(`Editar localização: ${locationId}`);
+  };
+
+  // Função para remover localização
+  const handleDelete = (locationId: string) => {
+    console.log('Removendo localização:', locationId);
+    // Aqui você pode implementar a lógica de remoção
+    if (confirm(`Tem certeza que deseja remover a localização ${locationId}?`)) {
+      alert(`Localização ${locationId} removida!`);
+    }
+  };
+
+  // Função para criar nova localização
+  const handleCreateLocation = (type?: string) => {
+    console.log('Criando nova localização do tipo:', type || 'geral');
+    // Aqui você pode implementar a lógica de criação
+    alert(`Criar nova ${type || 'localização'}`);
+  };
+
   const getStatusColor = (status: string) => {
     switch (status) {
       case 'Ativo': return 'bg-green-100 text-green-800';
@@ -210,10 +234,24 @@ const LocationManager = () => {
               </div>
 
               <div className="flex gap-2">
-                <Button variant="outline" size="icon">
+                <Button 
+                  variant="outline" 
+                  size="icon"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    handleEdit(location.id);
+                  }}
+                >
                   <Edit className="h-4 w-4" />
                 </Button>
-                <Button variant="outline" size="icon">
+                <Button 
+                  variant="outline" 
+                  size="icon"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    handleDelete(location.id);
+                  }}
+                >
                   <Trash2 className="h-4 w-4" />
                 </Button>
               </div>
@@ -368,7 +406,10 @@ const LocationManager = () => {
                         {allFilteredLocations.length} localizações encontradas
                       </CardDescription>
                     </div>
-                    <Button className="flex items-center gap-2">
+                    <Button 
+                      className="flex items-center gap-2"
+                      onClick={() => handleCreateLocation()}
+                    >
                       <Plus className="h-4 w-4" />
                       Nova Localização
                     </Button>
@@ -390,7 +431,10 @@ const LocationManager = () => {
                         {filteredPrateleiras.length} prateleiras encontradas
                       </CardDescription>
                     </div>
-                    <Button className="flex items-center gap-2">
+                    <Button 
+                      className="flex items-center gap-2"
+                      onClick={() => handleCreateLocation('Prateleira')}
+                    >
                       <Plus className="h-4 w-4" />
                       Nova Prateleira
                     </Button>
@@ -412,7 +456,10 @@ const LocationManager = () => {
                         {filteredPallets.length} pallets encontrados
                       </CardDescription>
                     </div>
-                    <Button className="flex items-center gap-2">
+                    <Button 
+                      className="flex items-center gap-2"
+                      onClick={() => handleCreateLocation('Pallet')}
+                    >
                       <Plus className="h-4 w-4" />
                       Novo Pallet
                     </Button>
@@ -434,7 +481,10 @@ const LocationManager = () => {
                         {filteredZonas.length} zonas de carga encontradas
                       </CardDescription>
                     </div>
-                    <Button className="flex items-center gap-2">
+                    <Button 
+                      className="flex items-center gap-2"
+                      onClick={() => handleCreateLocation('Zona de Carga')}
+                    >
                       <Plus className="h-4 w-4" />
                       Nova Zona de Carga
                     </Button>
