@@ -58,7 +58,13 @@ const LocationFormDialog: React.FC<LocationFormDialogProps> = ({
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    onSave(formData);
+    // Cast explicitly to the correct types
+    const locationData: Partial<Location> = {
+      ...formData,
+      type: formData.type as 'Prateleira' | 'Pallet' | 'Zona de Carga',
+      status: formData.status as 'Ativo' | 'Disponível' | 'Manutenção' | 'Inativo'
+    };
+    onSave(locationData);
     onClose();
   };
 
@@ -121,7 +127,7 @@ const LocationFormDialog: React.FC<LocationFormDialogProps> = ({
 
           <div className="space-y-2">
             <Label htmlFor="type">Tipo</Label>
-            <Select value={formData.type} onValueChange={(value) => setFormData(prev => ({ ...prev, type: value as any }))}>
+            <Select value={formData.type} onValueChange={(value) => setFormData(prev => ({ ...prev, type: value }))}>
               <SelectTrigger>
                 <SelectValue />
               </SelectTrigger>
@@ -159,7 +165,7 @@ const LocationFormDialog: React.FC<LocationFormDialogProps> = ({
 
           <div className="space-y-2">
             <Label htmlFor="status">Status</Label>
-            <Select value={formData.status} onValueChange={(value) => setFormData(prev => ({ ...prev, status: value as any }))}>
+            <Select value={formData.status} onValueChange={(value) => setFormData(prev => ({ ...prev, status: value }))}>
               <SelectTrigger>
                 <SelectValue />
               </SelectTrigger>
