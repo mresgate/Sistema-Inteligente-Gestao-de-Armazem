@@ -32,6 +32,9 @@ const LocationFormDialog: React.FC<LocationFormDialogProps> = ({
     zone: 'A'
   });
 
+  // Generate zones A-Z
+  const zones = Array.from({ length: 26 }, (_, i) => String.fromCharCode(65 + i));
+
   useEffect(() => {
     if (location) {
       setFormData({
@@ -104,11 +107,12 @@ const LocationFormDialog: React.FC<LocationFormDialogProps> = ({
                 <SelectTrigger>
                   <SelectValue />
                 </SelectTrigger>
-                <SelectContent>
-                  <SelectItem value="A">Zona A</SelectItem>
-                  <SelectItem value="B">Zona B</SelectItem>
-                  <SelectItem value="C">Zona C</SelectItem>
-                  <SelectItem value="D">Zona D</SelectItem>
+                <SelectContent className="max-h-60 overflow-y-auto">
+                  {zones.map((zone) => (
+                    <SelectItem key={zone} value={zone}>
+                      Zona {zone}
+                    </SelectItem>
+                  ))}
                 </SelectContent>
               </Select>
             </div>

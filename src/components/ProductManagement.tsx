@@ -1,3 +1,4 @@
+
 import { useState } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -11,7 +12,7 @@ import { Package, ArrowUp, ArrowDown } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import ProductFormDialog from "./product/ProductFormDialog";
 import ProductMovementDialog from "./product/ProductMovementDialog";
-import ProductTable from "./product/ProductTable";
+import PaginatedProductTable from "./product/PaginatedProductTable";
 
 interface Product {
   id: string;
@@ -173,13 +174,13 @@ const ProductManagement = () => {
         handleMovement={handleMovement}
       />
 
-      <ProductTable 
+      <PaginatedProductTable 
         products={products}
         searchTerm={searchTerm}
         setSearchTerm={setSearchTerm}
         filteredProducts={filteredProducts}
+        itemsPerPage={10}
       />
-
     </div>
   );
 };
