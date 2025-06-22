@@ -7,6 +7,8 @@ import SupplierDetailsModal from "./supplier/SupplierDetailsModal";
 import { Input } from "@/components/ui/input";
 import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
 import { useToast } from "@/hooks/use-toast";
+import { auditLog } from "./audit/AuditLogService";
+import { notificationService } from "./notifications/NotificationService";
 
 interface Supplier {
   id: string;
@@ -69,6 +71,7 @@ const SupplierManagement = () => {
       });
       return;
     }
+    
     const supplier: Supplier = {
       id: Date.now().toString(),
       name: newSupplier.name!,
@@ -81,8 +84,33 @@ const SupplierManagement = () => {
       lastDelivery: "-",
       totalOrders: 0
     };
+    
     setSuppliers([...suppliers, supplier]);
     setNewSupplier({});
+    
+    // Log de auditoria
+    auditLog.logAction({
+      userId: "user123", // Em produção, pegar do contexto de autenticação
+      userName: "Usuário Atual",
+      action: "Criar Fornecedor",
+      entityType: "supplier",
+      entityId: supplier.id,
+      entityName: supplier.name,
+      metadata: {
+        category: supplier.category,
+        email: supplier.email,
+        phone: supplier.phone
+      }
+    });
+
+    // Notificação
+    notificationService.addNotification({
+      title: "Fornecedor Adicionado",
+      message: `O fornecedor ${supplier.name} foi adicionado com sucesso`,
+      type: "success",
+      category: "supplier"
+    });
+    
     toast({
       title: "Sucesso",
       description: "Fornecedor adicionado com sucesso!"
@@ -90,12 +118,40 @@ const SupplierManagement = () => {
   };
 
   const toggleSupplierStatus = (id: string) => {
+    const supplier = suppliers.find(s => s.id === id);
+    if (!supplier) return;
+
+    const oldStatus = supplier.status;
+    const newStatus = supplier.status === "active" ? "inactive" as const : "active" as const;
+    
     setSuppliers(suppliers.map(supplier => {
       if (supplier.id === id) {
-        return { ...supplier, status: supplier.status === "active" ? "inactive" as const : "active" as const };
+        return { ...supplier, status: newStatus };
       }
       return supplier;
     }));
+
+    // Log de auditoria
+    auditLog.logAction({
+      userId: "user123",
+      userName: "Usuário Atual",
+      action: "Alterar Status do Fornecedor",
+      entityType: "supplier",
+      entityId: supplier.id,
+      entityName: supplier.name,
+      changes: {
+        status: { old: oldStatus, new: newStatus }
+      }
+    });
+
+    // Notificação
+    notificationService.addNotification({
+      title: "Status do Fornecedor Alterado",
+      message: `O fornecedor ${supplier.name} foi ${newStatus === 'active' ? 'ativado' : 'desativado'}`,
+      type: "info",
+      category: "supplier"
+    });
+    
     toast({
       title: "Status atualizado",
       description: "Status do fornecedor alterado com sucesso!"
@@ -105,6 +161,16 @@ const SupplierManagement = () => {
   const handleSupplierClick = (supplier: Supplier) => {
     setSelectedSupplier(supplier);
     setSupplierDetailsOpen(true);
+
+    // Log de auditoria para visualização
+    auditLog.logAction({
+      userId: "user123",
+      userName: "Usuário Atual",
+      action: "Visualizar Detalhes do Fornecedor",
+      entityType: "supplier",
+      entityId: supplier.id,
+      entityName: supplier.name
+    });
   };
 
   const summaryStats = {

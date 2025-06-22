@@ -4,6 +4,7 @@ import { Badge } from "@/components/ui/badge";
 import { Separator } from "@/components/ui/separator";
 import { Button } from "@/components/ui/button";
 import { User, Mail, Phone, MapPin, Calendar, Package, TrendingUp, Star } from "lucide-react";
+import { useToast } from "@/hooks/use-toast";
 
 interface Supplier {
   id: string;
@@ -25,6 +26,8 @@ interface SupplierDetailsModalProps {
 }
 
 const SupplierDetailsModal = ({ supplier, open, onOpenChange }: SupplierDetailsModalProps) => {
+  const { toast } = useToast();
+
   if (!supplier) return null;
 
   const getStatusInfo = () => {
@@ -50,6 +53,37 @@ const SupplierDetailsModal = ({ supplier, open, onOpenChange }: SupplierDetailsM
     { date: "2024-06-05", amount: "R$ 3.120,80", status: "Em Trânsito" },
     { date: "2024-05-28", amount: "R$ 1.560,30", status: "Entregue" },
   ];
+
+  const handleSendEmail = () => {
+    // Log da auditoria
+    console.log(`[AUDIT LOG] Tentativa de envio de email para fornecedor ${supplier.name} (${supplier.email})`);
+    
+    // Simular envio de email
+    const emailSubject = `Contato - ${supplier.name}`;
+    const emailBody = `Olá ${supplier.contact}, gostaríamos de entrar em contato sobre nossos pedidos.`;
+    
+    if (window.navigator && 'mailto' in window) {
+      window.location.href = `mailto:${supplier.email}?subject=${encodeURIComponent(emailSubject)}&body=${encodeURIComponent(emailBody)}`;
+    }
+    
+    toast({
+      title: "E-mail Iniciado",
+      description: `Abrindo cliente de e-mail para ${supplier.email}`,
+    });
+  };
+
+  const handleNewOrder = () => {
+    // Log da auditoria
+    console.log(`[AUDIT LOG] Novo pedido iniciado para fornecedor ${supplier.name} (ID: ${supplier.id})`);
+    
+    toast({
+      title: "Novo Pedido",
+      description: `Iniciando novo pedido para ${supplier.name}`,
+    });
+    
+    // Aqui você pode implementar a navegação para a tela de pedidos
+    // ou abrir um modal de novo pedido
+  };
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
@@ -207,11 +241,18 @@ const SupplierDetailsModal = ({ supplier, open, onOpenChange }: SupplierDetailsM
             {/* Ações */}
             <Separator />
             <div className="flex gap-3">
-              <Button className="flex-1 bg-blue-600 hover:bg-blue-700 text-white">
+              <Button 
+                className="flex-1 bg-blue-600 hover:bg-blue-700 text-white"
+                onClick={handleSendEmail}
+              >
                 <Mail className="mr-2 h-4 w-4" />
                 Enviar E-mail
               </Button>
-              <Button variant="outline" className="flex-1">
+              <Button 
+                variant="outline" 
+                className="flex-1"
+                onClick={handleNewOrder}
+              >
                 <Package className="mr-2 h-4 w-4" />
                 Novo Pedido
               </Button>

@@ -6,6 +6,8 @@ import SupplierManagement from "@/components/SupplierManagement";
 import LocationManager from "@/components/LocationManager";
 import BarcodeScanner from "@/components/BarcodeScanner";
 import FiscalReports from "@/components/FiscalReports";
+import NotificationPanel from "@/components/notifications/NotificationPanel";
+import EnhancedDashboard from "@/components/dashboard/EnhancedDashboard";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import DashboardHeader from "@/components/dashboard/DashboardHeader";
 import DashboardStats from "@/components/dashboard/DashboardStats";
@@ -46,9 +48,12 @@ const Index = () => {
         </div>
 
         <Tabs value={activeTab} onValueChange={setActiveTab} className="space-y-6">
-          <TabsList className="grid w-full grid-cols-7 bg-white/80 backdrop-blur-sm border border-slate-200 dark:bg-gray-800/80 dark:border-gray-700">
+          <TabsList className="grid w-full grid-cols-9 bg-white/80 backdrop-blur-sm border border-slate-200 dark:bg-gray-800/80 dark:border-gray-700">
             <TabsTrigger value="dashboard" className="data-[state=active]:bg-gradient-to-r data-[state=active]:from-blue-500 data-[state=active]:to-green-500 data-[state=active]:text-white">
               Dashboard
+            </TabsTrigger>
+            <TabsTrigger value="enhanced-dashboard" className="data-[state=active]:bg-gradient-to-r data-[state=active]:from-blue-500 data-[state=active]:to-green-500 data-[state=active]:text-white">
+              Dashboard Avançado
             </TabsTrigger>
             <TabsTrigger value="products" className="data-[state=active]:bg-gradient-to-r data-[state=active]:from-blue-500 data-[state=active]:to-green-500 data-[state=active]:text-white">
               Produtos
@@ -62,6 +67,9 @@ const Index = () => {
             <TabsTrigger value="locations" className="data-[state=active]:bg-gradient-to-r data-[state=active]:from-blue-500 data-[state=active]:to-green-500 data-[state=active]:text-white">
               Localizações
             </TabsTrigger>
+            <TabsTrigger value="notifications" className="data-[state=active]:bg-gradient-to-r data-[state=active]:from-blue-500 data-[state=active]:to-green-500 data-[state=active]:text-white">
+              Notificações
+            </TabsTrigger>
             <TabsTrigger value="scanner" className="data-[state=active]:bg-gradient-to-r data-[state=active]:from-blue-500 data-[state=active]:to-green-500 data-[state=active]:text-white">
               Scanner
             </TabsTrigger>
@@ -73,6 +81,10 @@ const Index = () => {
           <TabsContent value="dashboard" className="space-y-6">
             <DashboardStats stats={stats} />
             <RecentMovements recentMovements={recentMovements} />
+          </TabsContent>
+
+          <TabsContent value="enhanced-dashboard">
+            <EnhancedDashboard />
           </TabsContent>
 
           <TabsContent value="products">
@@ -91,6 +103,10 @@ const Index = () => {
             <LocationManager />
           </TabsContent>
 
+          <TabsContent value="notifications">
+            <NotificationPanel />
+          </TabsContent>
+
           <TabsContent value="scanner">
             <BarcodeScanner />
           </TabsContent>
@@ -105,4 +121,3 @@ const Index = () => {
 };
 
 export default Index;
-
