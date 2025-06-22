@@ -14,12 +14,14 @@ import DashboardHeader from "@/components/dashboard/DashboardHeader";
 import DashboardStats from "@/components/dashboard/DashboardStats";
 import RecentMovements from "@/components/dashboard/RecentMovements";
 import { Filter } from "lucide-react";
+import { useLanguage } from "@/contexts/LanguageContext";
 
 // Tipagem para o array de movimentos recentes, combinado com o componente
 import type { RecentMovement } from "@/components/dashboard/RecentMovements";
 
 const Index = () => {
   const [activeTab, setActiveTab] = useState("dashboard");
+  const { t } = useLanguage();
 
   // Mock data para demonstração
   const stats = {
@@ -44,39 +46,36 @@ const Index = () => {
         {/* Welcome Message */}
         <div className="mb-8">
           <h2 className="text-3xl font-bold bg-gradient-to-r from-blue-700 to-green-600 bg-clip-text text-transparent mb-2">
-            Bem-vindo
+            {t('welcome')}
           </h2>
-          <p className="text-slate-600 dark:text-slate-300">Controle completo do seu inventário e operações</p>
+          <p className="text-slate-600 dark:text-slate-300">{t('inventory_control')}</p>
         </div>
 
         <Tabs value={activeTab} onValueChange={setActiveTab} className="space-y-6">
-          <TabsList className="grid w-full grid-cols-9 bg-white/80 backdrop-blur-sm border border-slate-200 dark:bg-gray-800/80 dark:border-gray-700">
+          <TabsList className="grid w-full grid-cols-8 bg-white/80 backdrop-blur-sm border border-slate-200 dark:bg-gray-800/80 dark:border-gray-700">
             <TabsTrigger value="dashboard" className="data-[state=active]:bg-gradient-to-r data-[state=active]:from-blue-500 data-[state=active]:to-green-500 data-[state=active]:text-white">
-              Dashboard
-            </TabsTrigger>
-            <TabsTrigger value="enhanced-dashboard" className="data-[state=active]:bg-gradient-to-r data-[state=active]:from-blue-500 data-[state=active]:to-green-500 data-[state=active]:text-white">
-              Dashboard Avançado
+              {t('dashboard')}
             </TabsTrigger>
             <TabsTrigger value="products" className="data-[state=active]:bg-gradient-to-r data-[state=active]:from-blue-500 data-[state=active]:to-green-500 data-[state=active]:text-white">
-              Produtos
+              {t('products')}
             </TabsTrigger>
             <TabsTrigger value="inventory" className="data-[state=active]:bg-gradient-to-r data-[state=active]:from-blue-500 data-[state=active]:to-green-500 data-[state=active]:text-white">
-              Inventário
+              {t('inventory')}
             </TabsTrigger>
             <TabsTrigger value="suppliers" className="data-[state=active]:bg-gradient-to-r data-[state=active]:from-blue-500 data-[state=active]:to-green-500 data-[state=active]:text-white">
-              Fornecedores
+              {t('suppliers')}
             </TabsTrigger>
             <TabsTrigger value="locations" className="data-[state=active]:bg-gradient-to-r data-[state=active]:from-blue-500 data-[state=active]:to-green-500 data-[state=active]:text-white">
-              Localizações
+              {t('locations')}
             </TabsTrigger>
             <TabsTrigger value="notifications" className="data-[state=active]:bg-gradient-to-r data-[state=active]:from-blue-500 data-[state=active]:to-green-500 data-[state=active]:text-white">
-              Notificações
+              {t('notifications')}
             </TabsTrigger>
             <TabsTrigger value="scanner" className="data-[state=active]:bg-gradient-to-r data-[state=active]:from-blue-500 data-[state=active]:to-green-500 data-[state=active]:text-white">
-              Scanner
+              {t('scanner')}
             </TabsTrigger>
             <TabsTrigger value="fiscal" className="data-[state=active]:bg-gradient-to-r data-[state=active]:from-blue-500 data-[state=active]:to-green-500 data-[state=active]:text-white">
-              Relatórios Fiscais
+              {t('fiscal_reports')}
             </TabsTrigger>
           </TabsList>
 
@@ -88,7 +87,7 @@ const Index = () => {
                 className="bg-gradient-to-r from-blue-500 to-green-500 hover:from-blue-600 hover:to-green-600 text-white"
               >
                 <Filter className="h-4 w-4 mr-2" />
-                Filtros Avançados
+                {t('advanced_filters')}
               </Button>
             </div>
             <DashboardStats stats={stats} />

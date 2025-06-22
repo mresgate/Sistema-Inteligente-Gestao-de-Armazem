@@ -1,5 +1,6 @@
 
 import { useTheme } from "@/contexts/ThemeContext";
+import { useLanguage } from "@/contexts/LanguageContext";
 import { Switch } from "@/components/ui/switch";
 import { Label } from "@/components/ui/label";
 import { CardTitle, CardDescription } from "@/components/ui/card";
@@ -9,22 +10,23 @@ import { Button } from "@/components/ui/button";
 
 const LANGUAGES = [
   { code: "pt-BR", label: "Português (Brasil)" },
-  { code: "en", label: "English (English)" },
+  { code: "en", label: "English" },
   { code: "es", label: "Español" },
+  { code: "fr", label: "Français" },
 ];
 
 const PreferencesSection = () => {
   const { theme, toggleTheme } = useTheme();
+  const { language, setLanguage, t } = useLanguage();
   const [notifications, setNotifications] = useState(true);
-  const [language, setLanguage] = useState("pt-BR");
   const [saving, setSaving] = useState(false);
 
   function handleSavePreferences() {
     setSaving(true);
     setTimeout(() => {
       toast({
-        title: "Preferências salvas!",
-        description: `Tema: ${theme}, Notificações: ${notifications ? "ativadas" : "desativadas"}, Idioma: ${LANGUAGES.find(l => l.code === language)?.label}`,
+        title: t('preferences_saved'),
+        description: `${t('dark_theme')}: ${theme}, ${t('notifications')}: ${notifications ? "ativadas" : "desativadas"}, ${t('language')}: ${LANGUAGES.find(l => l.code === language)?.label}`,
       });
       setSaving(false);
     }, 1000);
@@ -33,12 +35,12 @@ const PreferencesSection = () => {
   return (
     <section>
       <div className="flex items-center mb-2 gap-2">
-        <CardTitle className="text-lg">Preferências</CardTitle>
-        <CardDescription>Personalize seu tema, idioma e notificações.</CardDescription>
+        <CardTitle className="text-lg">{t('preferences')}</CardTitle>
+        <CardDescription>{t('personalize_settings')}</CardDescription>
       </div>
       <div className="flex flex-col gap-5 max-w-md">
         <div className="flex items-center justify-between">
-          <Label htmlFor="themeSwitch">Tema escuro</Label>
+          <Label htmlFor="themeSwitch">{t('dark_theme')}</Label>
           <Switch
             id="themeSwitch"
             checked={theme === "dark"}
@@ -46,7 +48,7 @@ const PreferencesSection = () => {
           />
         </div>
         <div className="flex items-center justify-between">
-          <Label htmlFor="notifSwitch">Notificações</Label>
+          <Label htmlFor="notifSwitch">{t('notifications')}</Label>
           <Switch
             id="notifSwitch"
             checked={notifications}
@@ -54,11 +56,11 @@ const PreferencesSection = () => {
           />
         </div>
         <div className="flex items-center justify-between">
-          <Label htmlFor="langSelect">Idioma</Label>
+          <Label htmlFor="langSelect">{t('language')}</Label>
           <select
             id="langSelect"
             value={language}
-            onChange={e => setLanguage(e.target.value)}
+            onChange={e => setLanguage(e.target.value as any)}
             className="bg-background border border-input rounded px-2 py-1 outline-none focus:ring-2 focus:ring-primary focus:border-primary text-slate-200"
           >
             {LANGUAGES.map(lang => (
@@ -76,7 +78,7 @@ const PreferencesSection = () => {
             disabled={saving}
             type="button"
           >
-            {saving ? "Salvando..." : "Salvar preferências"}
+            {saving ? t('saving') : t('save_preferences')}
           </Button>
         </div>
       </div>

@@ -4,6 +4,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { useAuth } from "@/contexts/AuthContext";
 import { useTheme } from "@/contexts/ThemeContext";
+import { useLanguage } from "@/contexts/LanguageContext";
 import { useNavigate } from "react-router-dom";
 
 interface DashboardHeaderProps {}
@@ -11,6 +12,7 @@ interface DashboardHeaderProps {}
 const DashboardHeader: React.FC<DashboardHeaderProps> = () => {
   const { user, company, logout } = useAuth();
   const { theme, toggleTheme } = useTheme();
+  const { t } = useLanguage();
   const navigate = useNavigate();
 
   return (
@@ -26,7 +28,7 @@ const DashboardHeader: React.FC<DashboardHeaderProps> = () => {
                 {company?.name}
               </h1>
               <p className="text-sm text-gray-600 dark:text-gray-300">
-                Sistema de Gestão de Armazém
+                {t('warehouse_management')}
               </p>
             </div>
           </div>
