@@ -68,7 +68,11 @@ const RestockSuggestions = ({ products }: RestockSuggestionsProps) => {
             reason = "Reposição preventiva baseada no histórico";
           }
 
-          const trend = Math.random() > 0.6 ? "increasing" : Math.random() > 0.3 ? "stable" : "decreasing";
+          const trendRandom = Math.random();
+          const trend: "increasing" | "stable" | "decreasing" = 
+            trendRandom > 0.6 ? "increasing" : 
+            trendRandom > 0.3 ? "stable" : "decreasing";
+          
           const suggestedQuantity = Math.max(
             product.minStock * 2 - product.stock,
             Math.ceil(averageConsumption * 30) // 30 dias de consumo

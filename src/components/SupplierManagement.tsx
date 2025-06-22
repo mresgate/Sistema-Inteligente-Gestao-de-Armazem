@@ -1,7 +1,9 @@
+
 import { useState } from "react";
 import SupplierFormDialog from "./supplier/SupplierFormDialog";
 import SupplierSummaryCards from "./supplier/SupplierSummaryCards";
 import SupplierTable from "./supplier/SupplierTable";
+import SupplierDetailsModal from "./supplier/SupplierDetailsModal";
 import { Input } from "@/components/ui/input";
 import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
 import { useToast } from "@/hooks/use-toast";
