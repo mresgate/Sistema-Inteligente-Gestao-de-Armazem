@@ -45,9 +45,9 @@ const ProductFilters = ({
 
   const getActiveFiltersCount = () => {
     let count = 0;
-    if (filters.category) count++;
-    if (filters.supplier) count++;
-    if (filters.stockStatus) count++;
+    if (filters.category && filters.category !== "all") count++;
+    if (filters.supplier && filters.supplier !== "all") count++;
+    if (filters.stockStatus && filters.stockStatus !== "all") count++;
     if (filters.movementDateFrom) count++;
     if (filters.movementDateTo) count++;
     if (filters.priceMin) count++;
@@ -105,7 +105,7 @@ const ProductFilters = ({
                   <SelectValue placeholder="Todas as categorias" />
                 </SelectTrigger>
                 <SelectContent className="bg-white dark:bg-gray-900">
-                  <SelectItem value="">Todas as categorias</SelectItem>
+                  <SelectItem value="all">Todas as categorias</SelectItem>
                   {categories.map(category => (
                     <SelectItem key={category} value={category}>{category}</SelectItem>
                   ))}
@@ -121,7 +121,7 @@ const ProductFilters = ({
                   <SelectValue placeholder="Todos os fornecedores" />
                 </SelectTrigger>
                 <SelectContent className="bg-white dark:bg-gray-900">
-                  <SelectItem value="">Todos os fornecedores</SelectItem>
+                  <SelectItem value="all">Todos os fornecedores</SelectItem>
                   {suppliers.map(supplier => (
                     <SelectItem key={supplier} value={supplier}>{supplier}</SelectItem>
                   ))}
@@ -137,7 +137,7 @@ const ProductFilters = ({
                   <SelectValue placeholder="Todos os status" />
                 </SelectTrigger>
                 <SelectContent className="bg-white dark:bg-gray-900">
-                  <SelectItem value="">Todos os status</SelectItem>
+                  <SelectItem value="all">Todos os status</SelectItem>
                   <SelectItem value="low">Estoque Baixo</SelectItem>
                   <SelectItem value="ok">Estoque OK</SelectItem>
                   <SelectItem value="zero">Sem Estoque</SelectItem>
