@@ -1,0 +1,269 @@
+
+import { useState, useEffect } from "react";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
+import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
+import { Brain, ShoppingCart, TrendingUp, AlertTriangle } from "lucide-react";
+import { useToast } from "@/hooks/use-toast";
+
+interface Product {
+  id: string;
+  name: string;
+  category: string;
+  stock: number;
+  minStock: number;
+  supplier: string;
+  price: number;
+}
+
+interface RestockSuggestion {
+  product: Product;
+  suggestedQuantity: number;
+  priority: "high" | "medium" | "low";
+  reason: string;
+  trend: "increasing" | "stable" | "decreasing";
+  lastMovements: number[];
+  averageConsumption: number;
+  daysUntilStockout: number;
+}
+
+interface RestockSuggestionsProps {
+  products: Product[];
+}
+
+const RestockSuggestions = ({ products }: RestockSuggestionsProps) => {
+  const { toast } = useToast();
+  const [suggestions, setSuggestions] = useState<RestockSuggestion[]>([]);
+  const [isAnalyzing, setIsAnalyzing] = useState(false);
+
+  // Simular análise de IA para sugestões de reabastecimento
+  const analyzeRestockNeeds = () => {
+    setIsAnalyzing(true);
+    
+    setTimeout(() => {
+      const newSuggestions: RestockSuggestion[] = products
+        .filter(product => product.stock <= product.minStock * 1.5) // Produtos próximos do estoque mínimo
+        .map(product => {
+          // Simular dados históricos e tendências
+          const lastMovements = Array.from({ length: 7 }, () => Math.floor(Math.random() * 20) + 5);
+          const averageConsumption = lastMovements.reduce((sum, val) => sum + val, 0) / lastMovements.length;
+          const daysUntilStockout = Math.floor(product.stock / averageConsumption);
+          
+          let priority: "high" | "medium" | "low" = "low";
+          let reason = "";
+          
+          if (product.stock <= product.minStock) {
+            priority = "high";
+            reason = "Estoque crítico - abaixo do mínimo estabelecido";
+          } else if (daysUntilStockout <= 7) {
+            priority = "high";
+            reason = "Previsão de ruptura em menos de 7 dias";
+          } else if (daysUntilStockout <= 14) {
+            priority = "medium";
+            reason = "Previsão de ruptura em menos de 14 dias";
+          } else {
+            priority = "low";
+            reason = "Reposição preventiva baseada no histórico";
+          }
+
+          const trend = Math.random() > 0.6 ? "increasing" : Math.random() > 0.3 ? "stable" : "decreasing";
+          const suggestedQuantity = Math.max(
+            product.minStock * 2 - product.stock,
+            Math.ceil(averageConsumption * 30) // 30 dias de consumo
+          );
+
+          return {
+            product,
+            suggestedQuantity,
+            priority,
+            reason,
+            trend,
+            lastMovements,
+            averageConsumption,
+            daysUntilStockout
+          };
+        })
+        .sort((a, b) => {
+          const priorityOrder = { high: 3, medium: 2, low: 1 };
+          return priorityOrder[b.priority] - priorityOrder[a.priority];
+        });
+
+      setSuggestions(newSuggestions);
+      setIsAnalyzing(false);
+      
+      toast({
+        title: "Análise Concluída",
+        description: `${newSuggestions.length} sugestões de reabastecimento identificadas`
+      });
+    }, 2000);
+  };
+
+  useEffect(() => {
+    if (products.length > 0) {
+      analyzeRestockNeeds();
+    }
+  }, [products]);
+
+  const getPriorityBadge = (priority: string) => {
+    switch (priority) {
+      case "high":
+        return <Badge variant="destructive">Alta</Badge>;
+      case "medium":
+        return <Badge className="bg-yellow-500 text-white">Média</Badge>;
+      case "low":
+        return <Badge variant="secondary">Baixa</Badge>;
+      default:
+        return <Badge variant="outline">-</Badge>;
+    }
+  };
+
+  const getTrendIcon = (trend: string) => {
+    switch (trend) {
+      case "increasing":
+        return <TrendingUp className="h-4 w-4 text-green-500" />;
+      case "decreasing":
+        return <TrendingUp className="h-4 w-4 text-red-500 rotate-180" />;
+      default:
+        return <div className="h-4 w-4 bg-gray-400 rounded-full" />;
+    }
+  };
+
+  const generatePurchaseOrder = (suggestion: RestockSuggestion) => {
+    toast({
+      title: "Pedido de Compra Gerado",
+      description: `Pedido para ${suggestion.suggestedQuantity} unidades de ${suggestion.product.name} enviado para ${suggestion.product.supplier}`
+    });
+  };
+
+  return (
+    <Card className="bg-white/10 dark:bg-gray-900/60 backdrop-blur-[3px] border-0 shadow-xl ring-1 ring-blue-300/10 dark:ring-blue-400/10">
+      <CardHeader>
+        <div className="flex justify-between items-center">
+          <div className="flex items-center gap-2">
+            <Brain className="h-6 w-6 text-purple-500" />
+            <CardTitle className="text-xl font-bold bg-gradient-to-r from-purple-600 to-pink-500 bg-clip-text text-transparent">
+              Sugestões Inteligentes de Reabastecimento
+            </CardTitle>
+          </div>
+          <Button
+            onClick={analyzeRestockNeeds}
+            disabled={isAnalyzing}
+            className="bg-gradient-to-r from-purple-600 to-pink-500 hover:from-purple-700 hover:to-pink-600"
+          >
+            {isAnalyzing ? (
+              <>
+                <Brain className="mr-2 h-4 w-4 animate-pulse" />
+                Analisando...
+              </>
+            ) : (
+              <>
+                <Brain className="mr-2 h-4 w-4" />
+                Analisar IA
+              </>
+            )}
+          </Button>
+        </div>
+      </CardHeader>
+
+      <CardContent>
+        {suggestions.length === 0 ? (
+          <div className="text-center py-8 text-slate-500 dark:text-slate-400">
+            {isAnalyzing ? "Analisando padrões de consumo..." : "Nenhuma sugestão de reabastecimento no momento"}
+          </div>
+        ) : (
+          <div className="overflow-x-auto">
+            <Table>
+              <TableHeader>
+                <TableRow className="bg-purple-900/60">
+                  <TableHead className="text-slate-50">Produto</TableHead>
+                  <TableHead className="text-slate-50">Estoque Atual</TableHead>
+                  <TableHead className="text-slate-50">Sugestão</TableHead>
+                  <TableHead className="text-slate-50">Prioridade</TableHead>
+                  <TableHead className="text-slate-50">Tendência</TableHead>
+                  <TableHead className="text-slate-50">Dias p/ Ruptura</TableHead>
+                  <TableHead className="text-slate-50">Ações</TableHead>
+                </TableRow>
+              </TableHeader>
+              <TableBody>
+                {suggestions.map((suggestion) => (
+                  <TableRow key={suggestion.product.id} className="hover:bg-purple-100/10 dark:hover:bg-purple-900/20 transition-colors">
+                    <TableCell>
+                      <div>
+                        <p className="font-medium text-slate-100 dark:text-slate-200">{suggestion.product.name}</p>
+                        <p className="text-sm text-slate-400">{suggestion.product.supplier}</p>
+                      </div>
+                    </TableCell>
+                    <TableCell className="text-slate-100">{suggestion.product.stock}</TableCell>
+                    <TableCell className="text-emerald-400 font-semibold">{suggestion.suggestedQuantity}</TableCell>
+                    <TableCell>{getPriorityBadge(suggestion.priority)}</TableCell>
+                    <TableCell>{getTrendIcon(suggestion.trend)}</TableCell>
+                    <TableCell>
+                      <span className={`font-medium ${
+                        suggestion.daysUntilStockout <= 7 ? 'text-red-400' : 
+                        suggestion.daysUntilStockout <= 14 ? 'text-yellow-400' : 
+                        'text-green-400'
+                      }`}>
+                        {suggestion.daysUntilStockout} dias
+                      </span>
+                    </TableCell>
+                    <TableCell>
+                      <div className="flex gap-2">
+                        <Button
+                          size="sm"
+                          onClick={() => generatePurchaseOrder(suggestion)}
+                          className="bg-green-600 hover:bg-green-700 text-white"
+                        >
+                          <ShoppingCart className="h-4 w-4 mr-1" />
+                          Pedir
+                        </Button>
+                        <Dialog>
+                          <DialogTrigger asChild>
+                            <Button size="sm" variant="outline">
+                              Detalhes
+                            </Button>
+                          </DialogTrigger>
+                          <DialogContent className="bg-white/95 dark:bg-gray-900/95">
+                            <DialogHeader>
+                              <DialogTitle>Análise Detalhada - {suggestion.product.name}</DialogTitle>
+                              <DialogDescription>
+                                Informações detalhadas sobre a sugestão de reabastecimento
+                              </DialogDescription>
+                            </DialogHeader>
+                            <div className="space-y-4">
+                              <div className="grid grid-cols-2 gap-4">
+                                <div>
+                                  <p className="font-semibold text-slate-700 dark:text-slate-300">Motivo:</p>
+                                  <p className="text-slate-600 dark:text-slate-400">{suggestion.reason}</p>
+                                </div>
+                                <div>
+                                  <p className="font-semibold text-slate-700 dark:text-slate-300">Consumo Médio:</p>
+                                  <p className="text-slate-600 dark:text-slate-400">{suggestion.averageConsumption.toFixed(1)} un/dia</p>
+                                </div>
+                              </div>
+                              <div>
+                                <p className="font-semibold text-slate-700 dark:text-slate-300 mb-2">Movimentações Recentes (7 dias):</p>
+                                <div className="flex gap-2">
+                                  {suggestion.lastMovements.map((movement, index) => (
+                                    <Badge key={index} variant="outline">{movement}</Badge>
+                                  ))}
+                                </div>
+                              </div>
+                            </div>
+                          </DialogContent>
+                        </Dialog>
+                      </div>
+                    </TableCell>
+                  </TableRow>
+                ))}
+      </tbody>
+    </table>
+          </div>
+        )}
+      </cardcontent>
+    </card>
+  );
+};
+
+export default RestockSuggestions;

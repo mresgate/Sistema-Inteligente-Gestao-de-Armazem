@@ -1,4 +1,3 @@
-
 import { useState } from "react";
 import SupplierFormDialog from "./supplier/SupplierFormDialog";
 import SupplierSummaryCards from "./supplier/SupplierSummaryCards";
@@ -50,6 +49,9 @@ const SupplierManagement = () => {
   ]);
   const [newSupplier, setNewSupplier] = useState<Partial<Supplier>>({});
   const [searchTerm, setSearchTerm] = useState("");
+  const [selectedSupplier, setSelectedSupplier] = useState<Supplier | null>(null);
+  const [supplierDetailsOpen, setSupplierDetailsOpen] = useState(false);
+  
   const categories = ["Ferragens", "Ferramentas", "Materiais", "Eletrônicos", "Segurança", "Limpeza"];
   const filteredSuppliers = suppliers.filter(supplier =>
     supplier.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
@@ -98,6 +100,11 @@ const SupplierManagement = () => {
     });
   };
 
+  const handleSupplierClick = (supplier: Supplier) => {
+    setSelectedSupplier(supplier);
+    setSupplierDetailsOpen(true);
+  };
+
   const summaryStats = {
     total: suppliers.length,
     active: suppliers.filter(s => s.status === "active").length,
@@ -142,9 +149,17 @@ const SupplierManagement = () => {
           <SupplierTable
             filteredSuppliers={filteredSuppliers}
             toggleSupplierStatus={toggleSupplierStatus}
+            onSupplierClick={handleSupplierClick}
           />
         </CardContent>
       </Card>
+
+      {/* Modal de Detalhes do Fornecedor */}
+      <SupplierDetailsModal
+        supplier={selectedSupplier}
+        open={supplierDetailsOpen}
+        onOpenChange={setSupplierDetailsOpen}
+      />
     </div>
   );
 };

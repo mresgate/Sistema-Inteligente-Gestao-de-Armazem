@@ -22,6 +22,7 @@ interface PaginatedProductTableProps {
   setSearchTerm: (t: string) => void;
   filteredProducts: Product[];
   itemsPerPage?: number;
+  onProductClick?: (product: Product) => void;
 }
 
 const PaginatedProductTable: React.FC<PaginatedProductTableProps> = ({
@@ -29,7 +30,8 @@ const PaginatedProductTable: React.FC<PaginatedProductTableProps> = ({
   searchTerm,
   setSearchTerm,
   filteredProducts,
-  itemsPerPage = 10
+  itemsPerPage = 10,
+  onProductClick
 }) => {
   const [currentPage, setCurrentPage] = useState(1);
 
@@ -90,7 +92,12 @@ const PaginatedProductTable: React.FC<PaginatedProductTableProps> = ({
             </TableHeader>
             <TableBody>
               {currentProducts.map((product) => (
-                <TableRow key={product.id} className="hover:bg-blue-100/10 dark:hover:bg-blue-900/20 transition-colors">
+                <TableRow 
+                  key={product.id} 
+                  className="hover:bg-blue-100/10 dark:hover:bg-blue-900/20 transition-colors cursor-pointer"
+                  onDoubleClick={() => onProductClick?.(product)}
+                  title="Clique duplo para ver detalhes"
+                >
                   <TableCell className="font-medium text-slate-100 dark:text-slate-200">{product.name}</TableCell>
                   <TableCell className="text-slate-100/80 dark:text-slate-300">{product.category}</TableCell>
                   <TableCell className="font-mono text-blue-300/90 text-sm dark:text-blue-200">{product.barcode}</TableCell>

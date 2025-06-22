@@ -13,6 +13,9 @@ import { useToast } from "@/hooks/use-toast";
 import ProductFormDialog from "./product/ProductFormDialog";
 import ProductMovementDialog from "./product/ProductMovementDialog";
 import PaginatedProductTable from "./product/PaginatedProductTable";
+import ProductFilters from "./product/ProductFilters";
+import RestockSuggestions from "./product/RestockSuggestions";
+import ProductDetailsModal from "./product/ProductDetailsModal";
 
 interface Product {
   id: string;
@@ -24,6 +27,16 @@ interface Product {
   price: number;
   supplier: string;
   location: string;
+}
+
+interface FilterState {
+  category: string;
+  supplier: string;
+  stockStatus: string;
+  movementDateFrom: Date | undefined;
+  movementDateTo: Date | undefined;
+  priceMin: string;
+  priceMax: string;
 }
 
 const ProductManagement = () => {
@@ -58,13 +71,47 @@ const ProductManagement = () => {
   const [searchTerm, setSearchTerm] = useState("");
   const [formDialogOpen, setFormDialogOpen] = useState(false);
   const [movementDialogOpen, setMovementDialogOpen] = useState(false);
+  const [selectedProduct, setSelectedProduct] = useState<Product | null>(null);
+  const [productDetailsOpen, setProductDetailsOpen] = useState(false);
+
+  // Estados dos filtros
+  const [filters, setFilters] = useState<FilterState>({
+    category: "",
+    supplier: "",
+    stockStatus: "",
+    movementDateFrom: undefined,
+    movementDateTo: undefined,
+    priceMin: "",
+    priceMax: ""
+  });
 
   const categories = ["Ferragens", "Ferramentas", "Materiais", "Eletrônicos", "Segurança"];
+  const suppliers = Array.from(new Set(products.map(p => p.supplier)));
 
-  const filteredProducts = products.filter(product =>
-    product.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
-    product.barcode.includes(searchTerm)
-  );
+  // Aplicar filtros
+  const filteredProducts = products.filter(product => {
+    // Filtro de busca
+    const matchesSearch = product.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
+                         product.barcode.includes(searchTerm);
+    
+    // Filtro de categoria
+    const matchesCategory = !filters.category || product.category === filters.category;
+    
+    // Filtro de fornecedor
+    const matchesSupplier = !filters.supplier || product.supplier === filters.supplier;
+    
+    // Filtro de status de estoque
+    const matchesStockStatus = !filters.stockStatus || 
+      (filters.stockStatus === "low" && product.stock <= product.minStock) ||
+      (filters.stockStatus === "ok" && product.stock > product.minStock) ||
+      (filters.stockStatus === "zero" && product.stock === 0);
+    
+    // Filtro de preço
+    const matchesPriceMin = !filters.priceMin || product.price >= parseFloat(filters.priceMin);
+    const matchesPriceMax = !filters.priceMax || product.price <= parseFloat(filters.priceMax);
+
+    return matchesSearch && matchesCategory && matchesSupplier && matchesStockStatus && matchesPriceMin && matchesPriceMax;
+  });
 
   const addProduct = () => {
     if (!newProduct.name || !newProduct.category || !newProduct.barcode) {
@@ -135,6 +182,23 @@ const ProductManagement = () => {
     });
   };
 
+  const clearFilters = () => {
+    setFilters({
+      category: "",
+      supplier: "",
+      stockStatus: "",
+      movementDateFrom: undefined,
+      movementDateTo: undefined,
+      priceMin: "",
+      priceMax: ""
+    });
+  };
+
+  const handleProductClick = (product: Product) => {
+    setSelectedProduct(product);
+    setProductDetailsOpen(true);
+  };
+
   return (
     <div className="space-y-8">
       <div className="flex flex-col md:flex-row md:justify-between md:items-center gap-5 mb-2">
@@ -174,12 +238,32 @@ const ProductManagement = () => {
         handleMovement={handleMovement}
       />
 
+      {/* Filtros Avançados */}
+      <ProductFilters
+        categories={categories}
+        suppliers={suppliers}
+        filters={filters}
+        onFiltersChange={setFilters}
+        onClearFilters={clearFilters}
+      />
+
+      {/* Sugestões de Reabastecimento */}
+      <RestockSuggestions products={products} />
+
       <PaginatedProductTable 
         products={products}
         searchTerm={searchTerm}
         setSearchTerm={setSearchTerm}
         filteredProducts={filteredProducts}
         itemsPerPage={10}
+        onProductClick={handleProductClick}
+      />
+
+      {/* Modal de Detalhes do Produto */}
+      <ProductDetailsModal
+        product={selectedProduct}
+        open={productDetailsOpen}
+        onOpenChange={setProductDetailsOpen}
       />
     </div>
   );

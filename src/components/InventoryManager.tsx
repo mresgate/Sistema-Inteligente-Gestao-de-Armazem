@@ -12,6 +12,7 @@ import { useToast } from "@/hooks/use-toast";
 import InventorySummaryCards from "./inventory/InventorySummaryCards";
 import InventoryReportTable, { InventoryItem as InventoryItemType } from "./inventory/InventoryReportTable";
 import InventoryCountDialog from "./inventory/InventoryCountDialog";
+import InventoryDetailsModal from "./inventory/InventoryDetailsModal";
 
 interface InventoryItem {
   id: string;
@@ -55,6 +56,8 @@ const InventoryManager = () => {
   const [newCount, setNewCount] = useState({ productId: "", countedStock: 0 });
   const [filterStatus, setFilterStatus] = useState<string>("all");
   const [countDialogOpen, setCountDialogOpen] = useState(false);
+  const [selectedItem, setSelectedItem] = useState<InventoryItem | null>(null);
+  const [inventoryDetailsOpen, setInventoryDetailsOpen] = useState(false);
 
   const filteredItems = inventoryItems.filter(item => 
     filterStatus === "all" || item.status === filterStatus
@@ -114,6 +117,11 @@ const InventoryManager = () => {
     pending: inventoryItems.filter(item => item.status === "pending").length
   };
 
+  const handleItemClick = (item: InventoryItem) => {
+    setSelectedItem(item);
+    setInventoryDetailsOpen(true);
+  };
+
   return (
     <div className="space-y-8">
       {/* Header */}
@@ -169,9 +177,17 @@ const InventoryManager = () => {
           <InventoryReportTable
             items={filteredItems as InventoryItemType[]}
             getStatusBadge={getStatusBadge}
+            onItemClick={handleItemClick}
           />
         </CardContent>
       </Card>
+
+      {/* Modal de Detalhes do Inventário */}
+      <InventoryDetailsModal
+        item={selectedItem}
+        open={inventoryDetailsOpen}
+        onOpenChange={setInventoryDetailsOpen}
+      />
     </div>
   );
 };

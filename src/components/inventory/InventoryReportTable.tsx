@@ -19,9 +19,10 @@ export interface InventoryItem {
 export interface InventoryReportTableProps {
   items: InventoryItem[];
   getStatusBadge: (status: string) => React.ReactNode;
+  onItemClick?: (item: InventoryItem) => void;
 }
 
-const InventoryReportTable: React.FC<InventoryReportTableProps> = ({ items, getStatusBadge }) => (
+const InventoryReportTable: React.FC<InventoryReportTableProps> = ({ items, getStatusBadge, onItemClick }) => (
   <Table>
     <TableHeader>
       <TableRow className="bg-blue-900/60">
@@ -37,7 +38,12 @@ const InventoryReportTable: React.FC<InventoryReportTableProps> = ({ items, getS
     </TableHeader>
     <TableBody>
       {items.map((item) => (
-        <TableRow key={item.id} className="hover:bg-blue-100/10 dark:hover:bg-blue-900/20 transition-colors">
+        <TableRow 
+          key={item.id} 
+          className="hover:bg-blue-100/10 dark:hover:bg-blue-900/20 transition-colors cursor-pointer"
+          onDoubleClick={() => onItemClick?.(item)}
+          title="Clique duplo para ver detalhes"
+        >
           <TableCell className="font-medium text-slate-100 dark:text-slate-200">{item.productName}</TableCell>
           <TableCell className="text-slate-100/80 dark:text-slate-300">{item.category}</TableCell>
           <TableCell className="font-mono text-blue-300/90 text-sm dark:text-blue-200">{item.location}</TableCell>
