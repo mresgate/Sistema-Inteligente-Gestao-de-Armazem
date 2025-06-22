@@ -257,12 +257,12 @@ const RestockSuggestions = ({ products }: RestockSuggestionsProps) => {
                     </TableCell>
                   </TableRow>
                 ))}
-      </tbody>
-    </table>
+              </TableBody>
+            </Table>
           </div>
         )}
-      </cardcontent>
-    </card>
+      </CardContent>
+    </Card>
   );
 };
 
