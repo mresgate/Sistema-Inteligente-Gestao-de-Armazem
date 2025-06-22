@@ -2,8 +2,9 @@
 import React from "react";
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from "@/components/ui/card";
 import { Table, TableHeader, TableRow, TableHead, TableBody, TableCell } from "@/components/ui/table";
-import { History, LogIn, LogOut } from "lucide-react"; // Corrigido o import
+import { History, LogIn, LogOut } from "lucide-react";
 import { useAuth } from "@/contexts/AuthContext";
+import { useLanguage } from "@/contexts/LanguageContext";
 
 // Mock de histórico de logins
 const mockLoginHistory = [
@@ -30,18 +31,19 @@ const mockLoginHistory = [
   },
 ];
 
-const statusIcons = {
-  success: <LogIn className="text-green-600 h-5 w-5" />,
-  failed: <LogOut className="text-red-500 h-5 w-5" />,
-};
-
-const statusLabels = {
-  success: "Sucesso",
-  failed: "Falha",
-};
-
 export default function LoginHistorySection() {
   const { user } = useAuth();
+  const { t } = useLanguage();
+
+  const statusIcons = {
+    success: <LogIn className="text-green-600 h-5 w-5" />,
+    failed: <LogOut className="text-red-500 h-5 w-5" />,
+  };
+
+  const statusLabels = {
+    success: t('success'),
+    failed: t('failed'),
+  };
 
   // Por enquanto filtrando apenas pelo email do usuário, se necessário ajustar
   const userHistory = mockLoginHistory.filter(
@@ -55,9 +57,9 @@ export default function LoginHistorySection() {
           <History className="text-white w-6 h-6" />
         </span>
         <div>
-          <CardTitle className="text-lg">Histórico de Logins</CardTitle>
+          <CardTitle className="text-lg">{t('login_history')}</CardTitle>
           <CardDescription>
-            Veja os registros recentes de login na sua conta.
+            {t('recent_login_records')}
           </CardDescription>
         </div>
       </CardHeader>
@@ -66,10 +68,10 @@ export default function LoginHistorySection() {
           <Table>
             <TableHeader>
               <TableRow>
-                <TableHead>Data/Hora</TableHead>
-                <TableHead>Status</TableHead>
-                <TableHead>IP</TableHead>
-                <TableHead>Dispositivo</TableHead>
+                <TableHead>{t('date_time')}</TableHead>
+                <TableHead>{t('status')}</TableHead>
+                <TableHead>{t('ip')}</TableHead>
+                <TableHead>{t('device')}</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>

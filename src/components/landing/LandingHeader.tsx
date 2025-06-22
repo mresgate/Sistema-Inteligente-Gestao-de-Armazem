@@ -3,9 +3,12 @@ import React from 'react';
 import { Button } from "@/components/ui/button";
 import { Box } from "lucide-react";
 import { useNavigate } from "react-router-dom";
+import { useLanguage } from "@/contexts/LanguageContext";
+import LanguageSelector from "./LanguageSelector";
 
 const LandingHeader = () => {
   const navigate = useNavigate();
+  const { t } = useLanguage();
 
   return (
     <header className="bg-white/80 backdrop-blur-sm border-b border-gray-200 sticky top-0 z-50">
@@ -16,15 +19,19 @@ const LandingHeader = () => {
               <Box className="h-6 w-6 text-white" />
             </div>
             <span className="text-xl font-bold bg-gradient-to-r from-blue-600 to-green-600 bg-clip-text text-transparent">
-              Stock Savvy
+              {t('stock_savvy')}
             </span>
           </div>
-          <Button 
-            onClick={() => navigate('/auth')}
-            className="bg-gradient-to-r from-blue-600 to-green-600 hover:from-blue-700 hover:to-green-700"
-          >
-            Entrar
-          </Button>
+          
+          <div className="flex items-center gap-4">
+            <LanguageSelector />
+            <Button 
+              onClick={() => navigate('/auth')}
+              className="bg-gradient-to-r from-blue-600 to-green-600 hover:from-blue-700 hover:to-green-700"
+            >
+              {t('enter')}
+            </Button>
+          </div>
         </div>
       </div>
     </header>

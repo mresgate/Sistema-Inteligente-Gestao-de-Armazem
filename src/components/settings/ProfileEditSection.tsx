@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 import { CardTitle, CardDescription } from "@/components/ui/card";
 import { toast } from "@/components/ui/use-toast";
+import { useLanguage } from "@/contexts/LanguageContext";
 
 type User = {
   name?: string;
@@ -18,24 +19,25 @@ interface ProfileEditSectionProps {
 const ProfileEditSection: React.FC<ProfileEditSectionProps> = ({ user }) => {
   const [name, setName] = useState(user?.name ?? "");
   const [editing, setEditing] = useState(false);
+  const { t } = useLanguage();
 
   function handleSave() {
     setEditing(false);
     toast({
-      title: "Perfil atualizado com sucesso!",
-      description: `Seu nome foi alterado para "${name}".`,
+      title: t('profile_updated'),
+      description: `${t('name_changed_to')} "${name}".`,
     });
   }
 
   return (
     <section>
       <div className="flex items-center mb-2 gap-2">
-        <CardTitle className="text-lg">Informações do Perfil</CardTitle>
-        <CardDescription>Visualize e edite seu nome.</CardDescription>
+        <CardTitle className="text-lg">{t('profile_info')}</CardTitle>
+        <CardDescription>{t('view_edit_name')}</CardDescription>
       </div>
       <div className="flex flex-col sm:flex-row gap-4 items-center">
         <div className="flex-1">
-          <Label htmlFor="user-name">Nome</Label>
+          <Label htmlFor="user-name">{t('name')}</Label>
           <Input
             id="user-name"
             disabled={!editing}
@@ -45,7 +47,7 @@ const ProfileEditSection: React.FC<ProfileEditSectionProps> = ({ user }) => {
           />
         </div>
         <div className="flex-1">
-          <Label htmlFor="user-email">E-mail</Label>
+          <Label htmlFor="user-email">{t('email')}</Label>
           <Input id="user-email" disabled value={user?.email ?? ""} />
         </div>
       </div>
@@ -56,7 +58,7 @@ const ProfileEditSection: React.FC<ProfileEditSectionProps> = ({ user }) => {
             className="font-bold px-5 bg-gradient-to-r from-blue-600 to-green-500 text-white border-0 shadow hover:from-blue-700 hover:to-green-600"
             onClick={() => setEditing(true)}
           >
-            Editar
+            {t('edit')}
           </Button>
         ) : (
           <>
@@ -65,13 +67,13 @@ const ProfileEditSection: React.FC<ProfileEditSectionProps> = ({ user }) => {
               className="font-bold px-5 bg-gradient-to-r from-blue-600 to-green-500 text-white border-0 shadow hover:from-blue-700 hover:to-green-600"
               onClick={handleSave}
             >
-              Salvar
+              {t('save')}
             </Button>
             <Button
               variant="ghost"
               onClick={() => { setName(user?.name ?? ""); setEditing(false); }}
             >
-              Cancelar
+              {t('cancel')}
             </Button>
           </>
         )}

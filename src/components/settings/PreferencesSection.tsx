@@ -26,7 +26,7 @@ const PreferencesSection = () => {
     setTimeout(() => {
       toast({
         title: t('preferences_saved'),
-        description: `${t('dark_theme')}: ${theme}, ${t('notifications')}: ${notifications ? "ativadas" : "desativadas"}, ${t('language')}: ${LANGUAGES.find(l => l.code === language)?.label}`,
+        description: `${t('dark_theme')}: ${theme}, ${t('notifications')}: ${notifications ? t('notifications') : "desativadas"}, ${t('language')}: ${LANGUAGES.find(l => l.code === language)?.label}`,
       });
       setSaving(false);
     }, 1000);

@@ -8,19 +8,21 @@ import PreferencesSection from "@/components/settings/PreferencesSection";
 import LoginHistorySection from "@/components/settings/LoginHistorySection";
 import { Button } from "@/components/ui/button";
 import { useNavigate } from "react-router-dom";
+import { useLanguage } from "@/contexts/LanguageContext";
 
 const SettingsPage = () => {
   const { user } = useAuth();
   const navigate = useNavigate();
+  const { t } = useLanguage();
 
   return (
     <div className="min-h-screen w-full bg-gradient-to-br from-[#181f2c] to-[#16232f] flex flex-col items-center pt-10 px-2">
       {/* Título principal */}
       <h1 className="text-3xl md:text-4xl font-black mb-2 bg-gradient-to-r from-blue-600 to-green-500 bg-clip-text text-transparent text-left w-full max-w-2xl">
-        Configurações da Conta
+        {t('account_settings')}
       </h1>
       <p className="text-base text-slate-400 mb-8 text-left font-medium w-full max-w-2xl">
-        Gerencie suas informações pessoais, preferências e segurança.
+        {t('manage_personal_info')}
       </p>
 
       <Card className="w-full max-w-2xl border border-[#24344d]/80 shadow-2xl bg-white/10 backdrop-blur-md dark:bg-slate-900/80 dark:border-slate-700/80 animate-fade-in">
@@ -30,10 +32,10 @@ const SettingsPage = () => {
           </div>
           <div>
             <CardTitle className="text-2xl font-bold text-blue-100">
-              Perfil do Usuário
+              {t('user_profile')}
             </CardTitle>
             <CardDescription className="text-slate-400 text-base mt-1">
-              Ajuste ou visualize seus dados e configurações abaixo.
+              {t('adjust_view_data')}
             </CardDescription>
           </div>
         </CardHeader>
@@ -49,9 +51,9 @@ const SettingsPage = () => {
             onClick={() => navigate('/dashboard')}
             className="font-bold px-5 bg-gradient-to-r from-blue-600 to-green-500 text-white border-0 shadow hover:from-blue-700 hover:to-green-600"
           >
-            Voltar para o Dashboard
+            {t('back_to_dashboard')}
           </Button>
-          <span className="text-xs text-slate-500">© {new Date().getFullYear()} Sistema de Inventário</span>
+          <span className="text-xs text-slate-500">© {new Date().getFullYear()} {t('warehouse_management')}</span>
         </CardFooter>
       </Card>
     </div>
@@ -59,4 +61,3 @@ const SettingsPage = () => {
 };
 
 export default SettingsPage;
-
