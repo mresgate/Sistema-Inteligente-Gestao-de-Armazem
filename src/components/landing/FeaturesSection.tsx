@@ -1,4 +1,3 @@
-
 import React from 'react';
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -11,7 +10,7 @@ const FeaturesSection = () => {
   const navigate = useNavigate();
 
   return (
-    <section className="py-24 px-6 bg-white/70 backdrop-blur-sm">
+    <section id="features" className="py-24 px-6 bg-white/70 backdrop-blur-sm">
       <div className="container mx-auto">
         <div className="text-center mb-20">
           <Badge className="mb-6 bg-gradient-to-r from-blue-100 to-green-100 text-blue-800 border-0 text-sm px-4 py-2">
@@ -47,7 +46,6 @@ const FeaturesSection = () => {
                   </CardDescription>
                 </CardContent>
                 
-                {/* Decorative elements */}
                 <div className="absolute top-4 right-4 w-16 h-16 bg-gradient-to-br from-blue-100/50 to-green-100/50 rounded-full -z-10 group-hover:scale-150 transition-transform duration-700"></div>
                 <div className="absolute bottom-4 left-4 w-12 h-12 bg-gradient-to-br from-purple-100/30 to-pink-100/30 rounded-full -z-10 group-hover:scale-125 transition-transform duration-500"></div>
               </Card>
@@ -55,7 +53,6 @@ const FeaturesSection = () => {
           ))}
         </div>
         
-        {/* Additional CTA in features section */}
         <div className="text-center mt-16">
           <Button 
             size="lg"

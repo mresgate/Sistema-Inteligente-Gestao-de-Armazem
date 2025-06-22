@@ -9,9 +9,11 @@ import FiscalReports from "@/components/FiscalReports";
 import NotificationPanel from "@/components/notifications/NotificationPanel";
 import EnhancedDashboard from "@/components/dashboard/EnhancedDashboard";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { Button } from "@/components/ui/button";
 import DashboardHeader from "@/components/dashboard/DashboardHeader";
 import DashboardStats from "@/components/dashboard/DashboardStats";
 import RecentMovements from "@/components/dashboard/RecentMovements";
+import { Filter } from "lucide-react";
 
 // Tipagem para o array de movimentos recentes, combinado com o componente
 import type { RecentMovement } from "@/components/dashboard/RecentMovements";
@@ -79,6 +81,16 @@ const Index = () => {
           </TabsList>
 
           <TabsContent value="dashboard" className="space-y-6">
+            {/* Botão de filtro para acessar dashboard avançado */}
+            <div className="flex justify-end mb-4">
+              <Button 
+                onClick={() => setActiveTab("enhanced-dashboard")}
+                className="bg-gradient-to-r from-blue-500 to-green-500 hover:from-blue-600 hover:to-green-600 text-white"
+              >
+                <Filter className="h-4 w-4 mr-2" />
+                Filtros Avançados
+              </Button>
+            </div>
             <DashboardStats stats={stats} />
             <RecentMovements recentMovements={recentMovements} />
           </TabsContent>

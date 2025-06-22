@@ -8,6 +8,18 @@ import { useNavigate } from "react-router-dom";
 const HeroSection = () => {
   const navigate = useNavigate();
 
+  const handleDemo = () => {
+    // Scroll para a seção de features ou navegar para uma página de demo
+    const featuresSection = document.querySelector('#features');
+    if (featuresSection) {
+      featuresSection.scrollIntoView({ behavior: 'smooth' });
+    }
+  };
+
+  const handleScrollDown = () => {
+    window.scrollBy({ top: window.innerHeight, behavior: 'smooth' });
+  };
+
   return (
     <section className="relative min-h-screen flex items-center justify-center overflow-hidden bg-gradient-to-br from-slate-900 via-purple-900 to-slate-800">
       {/* Animated particles background */}
@@ -44,7 +56,6 @@ const HeroSection = () => {
             </span>
           </h1>
           
-          {/* Decorative Line */}
           <div className="mx-auto w-32 h-1 bg-gradient-to-r from-blue-500 to-purple-500 rounded-full mt-8"></div>
         </div>
         
@@ -54,7 +65,6 @@ const HeroSection = () => {
             Transforme sua operação de armazém com nossa plataforma de próxima geração.
           </p>
           
-          {/* Feature Highlights */}
           <div className="flex flex-wrap justify-center gap-8 text-lg">
             <div className="flex items-center gap-3 text-blue-200">
               <Zap className="w-6 h-6 text-yellow-400" />
@@ -71,7 +81,7 @@ const HeroSection = () => {
           </div>
         </div>
         
-        {/* CTA Buttons */}
+        {/* CTA Buttons - Corrigindo funcionalidade */}
         <div className="flex flex-col sm:flex-row gap-6 justify-center items-center mb-20">
           <Button 
             size="lg"
@@ -85,6 +95,7 @@ const HeroSection = () => {
           <Button 
             size="lg" 
             variant="outline"
+            onClick={handleDemo}
             className="text-lg px-16 py-8 h-auto border-2 border-white/20 text-blue-100 hover:bg-white/10 hover:border-white/30 hover:text-white transition-all duration-500 transform hover:scale-105 hover:-translate-y-1 backdrop-blur-xl bg-white/5 rounded-xl"
           >
             Ver Demonstração
@@ -120,9 +131,9 @@ const HeroSection = () => {
           </div>
         </div>
 
-        {/* Scroll Indicator */}
+        {/* Scroll Indicator - Corrigindo funcionalidade */}
         <div className="absolute bottom-8 left-1/2 transform -translate-x-1/2 animate-bounce">
-          <div className="flex flex-col items-center text-blue-300">
+          <div className="flex flex-col items-center text-blue-300 cursor-pointer" onClick={handleScrollDown}>
             <span className="text-sm mb-3 opacity-80">Descubra mais</span>
             <div className="p-3 rounded-full border border-white/20 bg-white/10 backdrop-blur-xl">
               <ChevronDown className="w-5 h-5" />

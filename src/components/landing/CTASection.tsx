@@ -7,6 +7,16 @@ import { useNavigate } from "react-router-dom";
 const CTASection = () => {
   const navigate = useNavigate();
 
+  const handleContactSpecialist = () => {
+    // Abrir o chat do Tawk.to se estiver disponível
+    if (window.Tawk_API) {
+      window.Tawk_API.maximize();
+    } else {
+      // Fallback: abrir um modal ou redirecionar para uma página de contato
+      window.open('mailto:contato@seudominio.com?subject=Falar com Especialista', '_blank');
+    }
+  };
+
   return (
     <section className="py-20 px-6 bg-gradient-to-r from-blue-600 to-green-600">
       <div className="container mx-auto text-center">
@@ -29,6 +39,7 @@ const CTASection = () => {
           <Button 
             size="lg" 
             variant="outline"
+            onClick={handleContactSpecialist}
             className="border-2 border-white text-white hover:bg-white hover:text-blue-600 text-lg px-8 py-6 h-auto"
           >
             Falar com Especialista
