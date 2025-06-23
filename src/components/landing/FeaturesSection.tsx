@@ -1,13 +1,16 @@
+
 import React from 'react';
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { ArrowRight, Zap } from "lucide-react";
 import { useNavigate } from "react-router-dom";
+import { useLanguage } from "@/contexts/LanguageContext";
 import { features } from "@/utils/landingData";
 
 const FeaturesSection = () => {
   const navigate = useNavigate();
+  const { t } = useLanguage();
 
   return (
     <section id="features" className="py-24 px-6 bg-white/70 backdrop-blur-sm">
@@ -15,13 +18,13 @@ const FeaturesSection = () => {
         <div className="text-center mb-20">
           <Badge className="mb-6 bg-gradient-to-r from-blue-100 to-green-100 text-blue-800 border-0 text-sm px-4 py-2">
             <Zap className="w-4 h-4 mr-2" />
-            Tecnologia Avançada
+            {t('advanced_filters')}
           </Badge>
           <h2 className="text-5xl font-bold mb-6 bg-gradient-to-r from-blue-700 via-purple-600 to-green-600 bg-clip-text text-transparent">
-            Funcionalidades Poderosas
+            {t('intelligent_warehouse_management')}
           </h2>
           <p className="text-xl text-gray-600 max-w-3xl mx-auto leading-relaxed">
-            Tudo que você precisa para uma gestão eficiente do seu armazém
+            {t('complete_warehouse_control')}
           </p>
         </div>
         
@@ -59,7 +62,7 @@ const FeaturesSection = () => {
             onClick={() => navigate('/auth')}
             className="bg-gradient-to-r from-blue-600 to-green-600 hover:from-blue-700 hover:to-green-700 text-lg px-10 py-6 h-auto shadow-lg hover:shadow-xl transition-all duration-300"
           >
-            Experimentar Agora
+            {t('get_started')}
             <ArrowRight className="ml-2 h-5 w-5" />
           </Button>
         </div>

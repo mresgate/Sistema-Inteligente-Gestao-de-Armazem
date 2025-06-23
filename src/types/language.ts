@@ -1,5 +1,5 @@
 
-export type Language = 'pt-BR' | 'en' | 'es' | 'fr';
+export type Language = 'pt-PT' | 'en' | 'es' | 'fr';
 
 export interface LanguageContextType {
   language: Language;

@@ -11,7 +11,7 @@ import { Globe } from "lucide-react";
 import { useLanguage } from "@/contexts/LanguageContext";
 
 const LANGUAGES = [
-  { code: "pt-BR", label: "Português (Brasil)", flag: "🇧🇷" },
+  { code: "pt-PT", label: "Português (Portugal)", flag: "🇵🇹" },
   { code: "en", label: "English", flag: "🇺🇸" },
   { code: "es", label: "Español", flag: "🇪🇸" },
   { code: "fr", label: "Français", flag: "🇫🇷" },

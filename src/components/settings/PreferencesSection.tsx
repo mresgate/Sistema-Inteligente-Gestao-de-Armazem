@@ -9,7 +9,7 @@ import { toast } from "@/components/ui/use-toast";
 import { Button } from "@/components/ui/button";
 
 const LANGUAGES = [
-  { code: "pt-BR", label: "Português (Brasil)" },
+  { code: "pt-PT", label: "Português (Portugal)" },
   { code: "en", label: "English" },
   { code: "es", label: "Español" },
   { code: "fr", label: "Français" },
@@ -26,7 +26,7 @@ const PreferencesSection = () => {
     setTimeout(() => {
       toast({
         title: t('preferences_saved'),
-        description: `${t('dark_theme')}: ${theme}, ${t('notifications')}: ${notifications ? t('notifications') : "desativadas"}, ${t('language')}: ${LANGUAGES.find(l => l.code === language)?.label}`,
+        description: `${t('dark_theme')}: ${theme}, ${t('notifications')}: ${notifications ? t('notifications') : "desactivadas"}, ${t('language')}: ${LANGUAGES.find(l => l.code === language)?.label}`,
       });
       setSaving(false);
     }, 1000);

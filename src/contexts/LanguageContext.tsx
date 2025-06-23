@@ -6,7 +6,7 @@ import { Language, LanguageContextType } from '@/types/language';
 const LanguageContext = createContext<LanguageContextType | undefined>(undefined);
 
 export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  const [language, setLanguage] = useState<Language>('pt-BR');
+  const [language, setLanguage] = useState<Language>('pt-PT');
 
   useEffect(() => {
     const savedLanguage = localStorage.getItem('language') as Language;

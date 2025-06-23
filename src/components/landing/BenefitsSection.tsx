@@ -5,10 +5,12 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { ArrowRight, TrendingUp, Star } from "lucide-react";
 import { useNavigate } from "react-router-dom";
+import { useLanguage } from "@/contexts/LanguageContext";
 import { benefits } from "@/utils/landingData";
 
 const BenefitsSection = () => {
   const navigate = useNavigate();
+  const { t } = useLanguage();
 
   return (
     <section className="py-24 px-6 bg-gradient-to-br from-blue-50/80 via-purple-50/60 to-green-50/80 backdrop-blur-sm relative overflow-hidden">
@@ -21,13 +23,13 @@ const BenefitsSection = () => {
         <div className="text-center mb-20">
           <Badge className="mb-6 bg-gradient-to-r from-blue-100 to-green-100 text-blue-800 border-0 text-sm px-4 py-2">
             <TrendingUp className="w-4 h-4 mr-2" />
-            Resultados Comprovados
+            {t('success')}
           </Badge>
           <h2 className="text-5xl font-bold mb-6 bg-gradient-to-r from-blue-700 via-purple-600 to-green-600 bg-clip-text text-transparent">
-            Impacto Real no Seu Negócio
+            {t('complete_warehouse_control')}
           </h2>
           <p className="text-xl text-gray-600 max-w-3xl mx-auto leading-relaxed">
-            Empresas que usam nossa plataforma alcançam resultados excepcionais e transformam suas operações
+            {t('intelligent_warehouse_management')}
           </p>
         </div>
         
@@ -36,10 +38,10 @@ const BenefitsSection = () => {
           <div className="space-y-8">
             <div className="mb-12">
               <h3 className="text-3xl font-bold mb-4 text-gray-800">
-                Métricas que Importam
+                {t('warehouse_management')}
               </h3>
               <p className="text-lg text-gray-600">
-                Dados reais de empresas que transformaram suas operações
+                {t('complete_warehouse_control')}
               </p>
             </div>
             
@@ -96,8 +98,8 @@ const BenefitsSection = () => {
                   </div>
                   
                   <div className="space-y-4">
-                    <p className="text-2xl text-gray-700 font-semibold">Empresas Confiantes</p>
-                    <p className="text-gray-600 text-lg">Transformando operações diariamente</p>
+                    <p className="text-2xl text-gray-700 font-semibold">{t('suppliers')}</p>
+                    <p className="text-gray-600 text-lg">{t('complete_warehouse_control')}</p>
                   </div>
                   
                   {/* Star rating */}
@@ -107,17 +109,17 @@ const BenefitsSection = () => {
                     ))}
                   </div>
                   
-                  <p className="text-sm text-gray-500 font-medium">Avaliação média dos nossos clientes</p>
+                  <p className="text-sm text-gray-500 font-medium">{t('success')}</p>
                   
                   {/* Additional metrics */}
                   <div className="grid grid-cols-2 gap-6 pt-6 border-t border-gray-200">
                     <div className="text-center">
                       <div className="text-2xl font-bold text-blue-600">99.9%</div>
-                      <div className="text-sm text-gray-600">Uptime</div>
+                      <div className="text-sm text-gray-600">{t('success')}</div>
                     </div>
                     <div className="text-center">
                       <div className="text-2xl font-bold text-green-600">24/7</div>
-                      <div className="text-sm text-gray-600">Suporte</div>
+                      <div className="text-sm text-gray-600">{t('contact_us')}</div>
                     </div>
                   </div>
                 </CardContent>
@@ -135,7 +137,7 @@ const BenefitsSection = () => {
         <div className="text-center mt-20">
           <div className="mb-6">
             <p className="text-lg text-gray-600 mb-4">
-              Junte-se às empresas que já revolucionaram sua gestão
+              {t('intelligent_warehouse_management')}
             </p>
           </div>
           <Button 
@@ -143,7 +145,7 @@ const BenefitsSection = () => {
             onClick={() => navigate('/auth')}
             className="bg-gradient-to-r from-blue-600 to-green-600 hover:from-blue-700 hover:to-green-700 text-lg px-10 py-6 h-auto shadow-lg hover:shadow-xl transition-all duration-300 transform hover:scale-105"
           >
-            Começar Transformação
+            {t('get_started')}
             <ArrowRight className="ml-2 h-5 w-5" />
           </Button>
         </div>

@@ -1,6 +1,6 @@
 
 export const translations = {
-  'pt-BR': {
+  'pt-PT': {
     // Dashboard e navegação
     'welcome': 'Bem-vindo',
     'dashboard': 'Dashboard',
@@ -12,44 +12,44 @@ export const translations = {
     'scanner': 'Scanner',
     'fiscal_reports': 'Relatórios Fiscais',
     'advanced_filters': 'Filtros Avançados',
-    'inventory_control': 'Controle completo do seu inventário e operações',
+    'inventory_control': 'Controlo completo do seu inventário e operações',
     'warehouse_management': 'Sistema de Gestão de Armazém',
     
     // Configurações
     'settings': 'Configurações',
     'account_settings': 'Configurações da Conta',
-    'manage_personal_info': 'Gerencie suas informações pessoais, preferências e segurança.',
-    'user_profile': 'Perfil do Usuário',
-    'adjust_view_data': 'Ajuste ou visualize seus dados e configurações abaixo.',
+    'manage_personal_info': 'Faça a gestão das suas informações pessoais, preferências e segurança.',
+    'user_profile': 'Perfil do Utilizador',
+    'adjust_view_data': 'Ajuste ou visualize os seus dados e configurações abaixo.',
     'profile_info': 'Informações do Perfil',
-    'view_edit_name': 'Visualize e edite seu nome.',
+    'view_edit_name': 'Visualize e edite o seu nome.',
     'name': 'Nome',
     'email': 'E-mail',
     'edit': 'Editar',
-    'save': 'Salvar',
+    'save': 'Guardar',
     'cancel': 'Cancelar',
     'security': 'Segurança',
-    'change_password': 'Troque sua senha de acesso.',
-    'current_password': 'Senha atual',
-    'new_password': 'Nova senha',
-    'enter_current_password': 'Digite sua senha atual',
-    'enter_new_password': 'Digite a nova senha',
-    'save_new_password': 'Salvar nova senha',
-    'saving': 'Salvando...',
+    'change_password': 'Altere a sua palavra-passe de acesso.',
+    'current_password': 'Palavra-passe actual',
+    'new_password': 'Nova palavra-passe',
+    'enter_current_password': 'Digite a sua palavra-passe actual',
+    'enter_new_password': 'Digite a nova palavra-passe',
+    'save_new_password': 'Guardar nova palavra-passe',
+    'saving': 'A guardar...',
     'preferences': 'Preferências',
-    'personalize_settings': 'Personalize seu tema, idioma e notificações.',
+    'personalize_settings': 'Personalize o seu tema, idioma e notificações.',
     'dark_theme': 'Tema escuro',
     'language': 'Idioma',
-    'save_preferences': 'Salvar preferências',
-    'preferences_saved': 'Preferências salvas!',
-    'profile_updated': 'Perfil atualizado com sucesso!',
-    'name_changed_to': 'Seu nome foi alterado para',
-    'password_changed': 'Senha alterada!',
-    'password_updated_success': 'Sua senha foi atualizada com sucesso.',
-    'login_history': 'Histórico de Logins',
-    'recent_login_records': 'Veja os registros recentes de login na sua conta.',
+    'save_preferences': 'Guardar preferências',
+    'preferences_saved': 'Preferências guardadas!',
+    'profile_updated': 'Perfil actualizado com sucesso!',
+    'name_changed_to': 'O seu nome foi alterado para',
+    'password_changed': 'Palavra-passe alterada!',
+    'password_updated_success': 'A sua palavra-passe foi actualizada com sucesso.',
+    'login_history': 'Histórico de Sessões',
+    'recent_login_records': 'Veja os registos recentes de início de sessão na sua conta.',
     'date_time': 'Data/Hora',
-    'status': 'Status',
+    'status': 'Estado',
     'ip': 'IP',
     'device': 'Dispositivo',
     'success': 'Sucesso',
@@ -58,29 +58,33 @@ export const translations = {
     
     // Landing page
     'enter': 'Entrar',
-    'stock_savvy': 'Stock Savvy',
-    'select_language': 'Selecionar Idioma',
-    'portuguese_brazil': 'Português (Brasil)',
+    'stockly': 'Stockly',
+    'select_language': 'Seleccionar Idioma',
+    'portuguese_portugal': 'Português (Portugal)',
     'english': 'English',
     'spanish': 'Español',
     'french': 'Français',
     
-    // Botões e ações
+    // Botões e acções
     'view_demo': 'Ver Demonstração',
     'discover_more': 'Descubra mais',
     'talk_to_specialist': 'Falar com Especialista',
     'get_started': 'Começar Agora',
     'learn_more': 'Saiba Mais',
-    'contact_us': 'Entre em Contato',
+    'contact_us': 'Entre em Contacto',
+    
+    // Títulos e descrições
+    'intelligent_warehouse_management': 'Sistema Inteligente de Gestão de Armazém',
+    'complete_warehouse_control': 'Controlo completo do seu armazém e operações',
     
     // Mensagens do sistema
-    'loading': 'Carregando...',
+    'loading': 'A carregar...',
     'error': 'Erro',
     'success_message': 'Operação realizada com sucesso',
     'confirm': 'Confirmar',
     'close': 'Fechar',
     'open': 'Abrir',
-    'delete': 'Excluir',
+    'delete': 'Eliminar',
     'add': 'Adicionar',
     'remove': 'Remover',
     'search': 'Pesquisar',
@@ -88,7 +92,7 @@ export const translations = {
     'export': 'Exportar',
     'import': 'Importar',
     'print': 'Imprimir',
-    'refresh': 'Atualizar'
+    'refresh': 'Actualizar'
   },
   'en': {
     // Dashboard e navegação
@@ -148,9 +152,9 @@ export const translations = {
     
     // Landing page
     'enter': 'Sign In',
-    'stock_savvy': 'Stock Savvy',
+    'stockly': 'Stockly',
     'select_language': 'Select Language',
-    'portuguese_brazil': 'Português (Brasil)',
+    'portuguese_portugal': 'Português (Portugal)',
     'english': 'English',
     'spanish': 'Español',
     'french': 'Français',
@@ -162,6 +166,10 @@ export const translations = {
     'get_started': 'Get Started',
     'learn_more': 'Learn More',
     'contact_us': 'Contact Us',
+    
+    // Títulos e descrições
+    'intelligent_warehouse_management': 'Intelligent Warehouse Management System',
+    'complete_warehouse_control': 'Complete control of your warehouse and operations',
     
     // Mensagens do sistema
     'loading': 'Loading...',
@@ -238,9 +246,9 @@ export const translations = {
     
     // Landing page
     'enter': 'Ingresar',
-    'stock_savvy': 'Stock Savvy',
+    'stockly': 'Stockly',
     'select_language': 'Seleccionar Idioma',
-    'portuguese_brazil': 'Português (Brasil)',
+    'portuguese_portugal': 'Português (Portugal)',
     'english': 'English',
     'spanish': 'Español',
     'french': 'Français',
@@ -252,6 +260,10 @@ export const translations = {
     'get_started': 'Comenzar',
     'learn_more': 'Aprender Más',
     'contact_us': 'Contáctanos',
+    
+    // Títulos e descrições
+    'intelligent_warehouse_management': 'Sistema Inteligente de Gestión de Almacén',
+    'complete_warehouse_control': 'Control completo de su almacén y operaciones',
     
     // Mensagens do sistema
     'loading': 'Cargando...',
@@ -328,9 +340,9 @@ export const translations = {
     
     // Landing page
     'enter': 'Se connecter',
-    'stock_savvy': 'Stock Savvy',
+    'stockly': 'Stockly',
     'select_language': 'Sélectionner la Langue',
-    'portuguese_brazil': 'Português (Brasil)',
+    'portuguese_portugal': 'Português (Portugal)',
     'english': 'English',
     'spanish': 'Español',
     'french': 'Français',
@@ -342,6 +354,10 @@ export const translations = {
     'get_started': 'Commencer',
     'learn_more': 'En savoir plus',
     'contact_us': 'Nous contacter',
+    
+    // Títulos e descrições
+    'intelligent_warehouse_management': 'Système Intelligent de Gestion d\'Entrepôt',
+    'complete_warehouse_control': 'Contrôle complet de votre entrepôt et opérations',
     
     // Mensagens do sistema
     'loading': 'Chargement...',
