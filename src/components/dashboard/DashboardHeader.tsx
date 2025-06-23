@@ -25,7 +25,7 @@ const DashboardHeader: React.FC<DashboardHeaderProps> = () => {
             </div>
             <div>
               <h1 className="text-xl font-bold text-gray-900 dark:text-white">
-                {company?.name}
+                Stockly
               </h1>
               <p className="text-sm text-gray-600 dark:text-gray-300">
                 {t('warehouse_management')}
