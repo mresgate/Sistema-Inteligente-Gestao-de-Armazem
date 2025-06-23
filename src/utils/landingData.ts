@@ -11,55 +11,55 @@ import {
 export const features = [
   {
     icon: Package,
-    title: "Gestão Completa de Produtos",
-    description: "Controle total do seu inventário com categorização inteligente e alertas de estoque baixo."
+    titleKey: "complete_product_management",
+    descriptionKey: "total_inventory_control"
   },
   {
     icon: BarChart3,
-    title: "Relatórios em Tempo Real",
-    description: "Dashboards interativos com métricas importantes e análises de performance."
+    titleKey: "real_time_reports",
+    descriptionKey: "interactive_dashboards_metrics"
   },
   {
     icon: Truck,
-    title: "Gestão de Fornecedores",
-    description: "Mantenha relacionamentos sólidos com fornecedores e otimize suas compras."
+    titleKey: "supplier_management",
+    descriptionKey: "maintain_solid_relationships"
   },
   {
     icon: Search,
-    title: "Scanner de Código de Barras",
-    description: "Agilize processos com tecnologia de escaneamento integrada."
+    titleKey: "barcode_scanner",
+    descriptionKey: "streamline_processes_scanning"
   },
   {
     icon: Shield,
-    title: "Segurança Avançada",
-    description: "Proteção de dados com autenticação multi-nível e backups automáticos."
+    titleKey: "advanced_security",
+    descriptionKey: "data_protection_authentication"
   },
   {
     icon: Smartphone,
-    title: "Acesso Mobile",
-    description: "Gerencie seu armazém de qualquer lugar com interface responsiva."
+    titleKey: "mobile_access",
+    descriptionKey: "manage_warehouse_anywhere"
   }
 ];
 
 export const benefits = [
   {
     percentage: "45%",
-    description: "Redução no tempo de gestão de inventário",
+    descriptionKey: "reduction_inventory_time",
     icon: "📊"
   },
   {
     percentage: "30%",
-    description: "Aumento na precisão do estoque",
+    descriptionKey: "increase_stock_precision",
     icon: "🎯"
   },
   {
     percentage: "60%",
-    description: "Diminuição em perdas por vencimento",
+    descriptionKey: "decrease_expiration_losses",
     icon: "📉"
   },
   {
     percentage: "25%",
-    description: "Otimização nos custos operacionais",
+    descriptionKey: "operational_cost_optimization",
     icon: "💰"
   }
 ];

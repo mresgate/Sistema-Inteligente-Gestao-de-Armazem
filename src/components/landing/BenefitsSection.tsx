@@ -66,7 +66,7 @@ const BenefitsSection = () => {
                             <TrendingUp className="h-5 w-5 text-green-500" />
                           </div>
                           <p className="text-gray-700 font-medium leading-relaxed">
-                            {benefit.description}
+                            {t(benefit.descriptionKey)}
                           </p>
                         </div>
                       </div>

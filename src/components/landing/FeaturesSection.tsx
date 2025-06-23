@@ -40,12 +40,12 @@ const FeaturesSection = () => {
                     <div className="absolute -inset-2 bg-gradient-to-br from-blue-400/20 via-purple-400/20 to-green-400/20 rounded-3xl -z-10 group-hover:scale-110 transition-transform duration-500"></div>
                   </div>
                   <CardTitle className="text-2xl mb-3 text-gray-800 group-hover:text-blue-700 transition-colors duration-300">
-                    {feature.title}
+                    {t(feature.titleKey)}
                   </CardTitle>
                 </CardHeader>
                 <CardContent className="px-6 pb-8">
                   <CardDescription className="text-center text-gray-600 leading-relaxed text-lg">
-                    {feature.description}
+                    {t(feature.descriptionKey)}
                   </CardDescription>
                 </CardContent>
                 
