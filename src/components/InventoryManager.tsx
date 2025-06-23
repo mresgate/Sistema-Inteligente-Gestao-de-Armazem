@@ -13,6 +13,7 @@ import InventorySummaryCards from "./inventory/InventorySummaryCards";
 import InventoryReportTable, { InventoryItem as InventoryItemType } from "./inventory/InventoryReportTable";
 import InventoryCountDialog from "./inventory/InventoryCountDialog";
 import InventoryDetailsModal from "./inventory/InventoryDetailsModal";
+import { useLanguage } from "@/contexts/LanguageContext";
 
 interface InventoryItem {
   id: string;
@@ -28,6 +29,8 @@ interface InventoryItem {
 
 const InventoryManager = () => {
   const { toast } = useToast();
+  const { t } = useLanguage();
+  
   const [inventoryItems, setInventoryItems] = useState<InventoryItem[]>([
     {
       id: "1",
@@ -100,11 +103,11 @@ const InventoryManager = () => {
   const getStatusBadge = (status: string) => {
     switch (status) {
       case "completed":
-        return <Badge className="bg-green-500">Completo</Badge>;
+        return <Badge className="bg-green-500">{t('complete_badge')}</Badge>;
       case "discrepancy":
-        return <Badge variant="destructive">Divergência</Badge>;
+        return <Badge variant="destructive">{t('discrepancy_badge')}</Badge>;
       case "pending":
-        return <Badge variant="secondary">Pendente</Badge>;
+        return <Badge variant="secondary">{t('pending_badge')}</Badge>;
       default:
         return <Badge variant="outline">-</Badge>;
     }
@@ -128,10 +131,10 @@ const InventoryManager = () => {
       <div className="flex flex-col md:flex-row md:justify-between md:items-center gap-5 mb-2">
         <div>
           <h2 className="text-2xl md:text-3xl font-bold bg-gradient-to-r from-blue-600 to-green-500 bg-clip-text text-transparent mb-1">
-            Controle de Inventário
+            {t('inventory_management')}
           </h2>
           <p className="text-slate-600 dark:text-slate-300 text-base">
-            Realize contagens físicas, monitore discrepâncias e mantenha seu estoque alinhado.
+            {t('perform_physical_counts')}
           </p>
         </div>
         {/* Diálogo Nova Contagem refatorado */}
@@ -139,7 +142,7 @@ const InventoryManager = () => {
           onClick={() => setCountDialogOpen(true)}
         >
           <Package className="mr-2 h-4 w-4" />
-          Nova Contagem
+          {t('new_count')}
         </Button>
         <InventoryCountDialog
           open={countDialogOpen}
@@ -158,17 +161,17 @@ const InventoryManager = () => {
         <CardHeader>
           <div className="flex justify-between items-center gap-3">
             <CardTitle className="text-xl md:text-2xl font-bold bg-gradient-to-r from-blue-600 to-green-500 bg-clip-text text-transparent">
-              Relatório de Inventário
+              {t('inventory_report')}
             </CardTitle>
             <Select value={filterStatus} onValueChange={setFilterStatus}>
               <SelectTrigger className="w-48 bg-background border border-border text-foreground dark:bg-gray-900 dark:border-gray-700">
                 <SelectValue />
               </SelectTrigger>
               <SelectContent className="bg-white dark:bg-gray-900">
-                <SelectItem value="all">Todos os Status</SelectItem>
-                <SelectItem value="completed">Completos</SelectItem>
-                <SelectItem value="discrepancy">Divergências</SelectItem>
-                <SelectItem value="pending">Pendentes</SelectItem>
+                <SelectItem value="all">{t('all_status')}</SelectItem>
+                <SelectItem value="completed">{t('completed_status')}</SelectItem>
+                <SelectItem value="discrepancy">{t('discrepancy_status')}</SelectItem>
+                <SelectItem value="pending">{t('pending_status')}</SelectItem>
               </SelectContent>
             </Select>
           </div>

@@ -1,4 +1,3 @@
-
 import { useState } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -16,6 +15,7 @@ import PaginatedProductTable from "./product/PaginatedProductTable";
 import ProductFilters from "./product/ProductFilters";
 import RestockSuggestions from "./product/RestockSuggestions";
 import ProductDetailsModal from "./product/ProductDetailsModal";
+import { useLanguage } from "@/contexts/LanguageContext";
 
 interface Product {
   id: string;
@@ -41,11 +41,13 @@ interface FilterState {
 
 const ProductManagement = () => {
   const { toast } = useToast();
+  const { t } = useLanguage();
+  
   const [products, setProducts] = useState<Product[]>([
     {
       id: "1",
       name: "Parafusos M6 x 20mm",
-      category: "Ferragens",
+      category: t('ferragens'),
       barcode: "1234567890123",
       stock: 500,
       minStock: 100,
@@ -56,7 +58,7 @@ const ProductManagement = () => {
     {
       id: "2",
       name: "Chave Phillips #2",
-      category: "Ferramentas",
+      category: t('ferramentas'),
       barcode: "2345678901234",
       stock: 25,
       minStock: 10,
@@ -85,7 +87,7 @@ const ProductManagement = () => {
     priceMax: ""
   });
 
-  const categories = ["Ferragens", "Ferramentas", "Materiais", "Eletrônicos", "Segurança"];
+  const categories = [t('ferragens'), t('ferramentas'), t('materials'), t('electronics'), "Segurança"];
   const suppliers = Array.from(new Set(products.map(p => p.supplier)));
 
   // Aplicar filtros
@@ -116,7 +118,7 @@ const ProductManagement = () => {
   const addProduct = () => {
     if (!newProduct.name || !newProduct.category || !newProduct.barcode) {
       toast({
-        title: "Erro",
+        title: t('error'),
         description: "Preencha todos os campos obrigatórios",
         variant: "destructive"
       });
@@ -139,7 +141,7 @@ const ProductManagement = () => {
     setNewProduct({});
     
     toast({
-      title: "Sucesso",
+      title: t('success'),
       description: "Produto adicionado com sucesso!"
     });
   };
@@ -147,7 +149,7 @@ const ProductManagement = () => {
   const handleMovement = () => {
     if (!movement.productId || !movement.quantity) {
       toast({
-        title: "Erro",
+        title: t('error'),
         description: "Preencha todos os campos",
         variant: "destructive"
       });
@@ -162,7 +164,7 @@ const ProductManagement = () => {
         
         if (newStock < 0) {
           toast({
-            title: "Erro",
+            title: t('error'),
             description: "Estoque insuficiente para esta saída",
             variant: "destructive"
           });
@@ -177,7 +179,7 @@ const ProductManagement = () => {
     setMovement({ productId: "", type: "entrada", quantity: 0, reason: "" });
     
     toast({
-      title: "Sucesso",
+      title: t('success'),
       description: `${movement.type === "entrada" ? "Entrada" : "Saída"} registrada com sucesso!`
     });
   };
@@ -204,18 +206,18 @@ const ProductManagement = () => {
       <div className="flex flex-col md:flex-row md:justify-between md:items-center gap-5 mb-2">
         <div>
           <h2 className="text-2xl md:text-3xl font-bold bg-gradient-to-r from-blue-600 to-green-500 bg-clip-text text-transparent mb-1">
-            Gestão de Produtos
+            {t('product_management')}
           </h2>
-          <p className="text-slate-600 dark:text-slate-300 text-base">Cadastre, movimente e monitore os produtos do estoque</p>
+          <p className="text-slate-600 dark:text-slate-300 text-base">{t('register_move_monitor_products')}</p>
         </div>
         <div className="flex gap-3">
           <Button onClick={() => setFormDialogOpen(true)} className="bg-gradient-to-r from-blue-600 to-green-500 hover:from-blue-700 hover:to-green-600 shadow text-white font-semibold">
             <Package className="mr-2 h-4 w-4" />
-            Novo Produto
+            {t('new_product')}
           </Button>
           <Button onClick={() => setMovementDialogOpen(true)} variant="outline" className="border-blue-400 text-blue-700 dark:text-blue-300 hover:bg-blue-50 dark:hover:bg-blue-900/40 font-semibold">
             <ArrowUp className="mr-2 h-4 w-4" />
-            Movimentação
+            {t('movement')}
           </Button>
         </div>
       </div>
