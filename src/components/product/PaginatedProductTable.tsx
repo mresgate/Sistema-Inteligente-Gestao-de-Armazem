@@ -1,8 +1,8 @@
-
 import React, { useState } from 'react';
 import { Badge } from "@/components/ui/badge";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Pagination, PaginationContent, PaginationItem, PaginationLink, PaginationNext, PaginationPrevious } from "@/components/ui/pagination";
+import { useLanguage } from "@/contexts/LanguageContext";
 
 interface Product {
   id: string;
@@ -33,6 +33,7 @@ const PaginatedProductTable: React.FC<PaginatedProductTableProps> = ({
   itemsPerPage = 10,
   onProductClick
 }) => {
+  const { t } = useLanguage();
   const [currentPage, setCurrentPage] = useState(1);
 
   const totalPages = Math.ceil(filteredProducts.length / itemsPerPage);
@@ -66,10 +67,10 @@ const PaginatedProductTable: React.FC<PaginatedProductTableProps> = ({
     <div className="bg-white/10 dark:bg-gray-900/70 backdrop-blur-[3px] border-0 shadow-2xl ring-1 ring-blue-300/10 dark:ring-blue-400/10">
       <div className="flex flex-col md:flex-row md:justify-between md:items-center gap-3 px-6 pt-6">
         <span className="text-xl md:text-2xl font-bold bg-gradient-to-r from-blue-600 to-green-500 bg-clip-text text-transparent">
-          Lista de Produtos ({filteredProducts.length} itens)
+          {t('product_list')} ({filteredProducts.length} {t('items')})
         </span>
         <input
-          placeholder="Buscar produtos..."
+          placeholder={t('search_products')}
           value={searchTerm}
           onChange={(e) => setSearchTerm(e.target.value)}
           className="max-w-sm bg-background border border-border text-foreground placeholder:text-muted-foreground dark:bg-gray-900 dark:border-gray-700 py-2 px-3 rounded"
@@ -82,12 +83,12 @@ const PaginatedProductTable: React.FC<PaginatedProductTableProps> = ({
           <Table>
             <TableHeader>
               <TableRow className="bg-blue-900/60">
-                <TableHead className="text-slate-50">Nome</TableHead>
-                <TableHead className="text-slate-50">Categoria</TableHead>
-                <TableHead className="text-slate-50">Código</TableHead>
-                <TableHead className="text-slate-50">Estoque</TableHead>
-                <TableHead className="text-slate-50">Status</TableHead>
-                <TableHead className="text-slate-50">Preço</TableHead>
+                <TableHead className="text-slate-50">{t('name')}</TableHead>
+                <TableHead className="text-slate-50">{t('category')}</TableHead>
+                <TableHead className="text-slate-50">{t('barcode')}</TableHead>
+                <TableHead className="text-slate-50">{t('stock')}</TableHead>
+                <TableHead className="text-slate-50">{t('status')}</TableHead>
+                <TableHead className="text-slate-50">{t('price')}</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
@@ -99,7 +100,7 @@ const PaginatedProductTable: React.FC<PaginatedProductTableProps> = ({
                   title="Clique duplo para ver detalhes"
                 >
                   <TableCell className="font-medium text-slate-100 dark:text-slate-200">{product.name}</TableCell>
-                  <TableCell className="text-slate-100/80 dark:text-slate-300">{product.category}</TableCell>
+                  <TableCell className="text-slate-100/80 dark:text-slate-300">{t(product.category)}</TableCell>
                   <TableCell className="font-mono text-blue-300/90 text-sm dark:text-blue-200">{product.barcode}</TableCell>
                   <TableCell className="text-emerald-400 font-semibold">{product.stock}</TableCell>
                   <TableCell>
@@ -107,7 +108,7 @@ const PaginatedProductTable: React.FC<PaginatedProductTableProps> = ({
                       variant={product.stock <= product.minStock ? "destructive" : "default"}
                       className={product.stock <= product.minStock ? "bg-red-600 text-white" : "bg-green-600 text-white"}
                     >
-                      {product.stock <= product.minStock ? "Baixo" : "OK"}
+                      {product.stock <= product.minStock ? t('low_stock') : t('ok_stock')}
                     </Badge>
                   </TableCell>
                   <TableCell className="text-slate-100 dark:text-slate-200">R$ {product.price.toFixed(2)}</TableCell>

@@ -1,4 +1,3 @@
-
 import { useState, useEffect } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -9,6 +8,7 @@ import { CalendarIcon, TrendingUp, Package, Users, AlertTriangle } from "lucide-
 import { format, startOfDay, endOfDay, startOfWeek, endOfWeek, startOfMonth, endOfMonth } from "date-fns";
 import { ptBR } from "date-fns/locale";
 import { LineChart, Line, BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, PieChart, Pie, Cell } from "recharts";
+import { useLanguage } from "@/contexts/LanguageContext";
 
 interface DashboardFilters {
   period: 'daily' | 'weekly' | 'monthly' | 'custom';
@@ -30,7 +30,7 @@ const EnhancedDashboard = () => {
   // Dados simulados - em produção viriam da API
   const sectors = ['Setor A', 'Setor B', 'Setor C', 'Setor D'];
   const suppliers = ['Ferragens Silva', 'ToolMax Ferramentas', 'Materiais Tech'];
-  const categories = ['Ferragens', 'Ferramentas', 'Materiais', 'Eletrônicos'];
+  const categories = ['ferragens', 'ferramentas', 'materials', 'electronics'];
 
   // Dados de exemplo para os gráficos
   const movementData = [
@@ -55,6 +55,8 @@ const EnhancedDashboard = () => {
     { name: 'ToolMax', pedidos: 28, entregas: 26, prazo: 93 },
     { name: 'Materiais Tech', pedidos: 32, entregas: 30, prazo: 94 }
   ];
+
+  const { t } = useLanguage();
 
   const updateFilter = (key: keyof DashboardFilters, value: any) => {
     setFilters(prev => ({ ...prev, [key]: value }));
@@ -95,7 +97,7 @@ const EnhancedDashboard = () => {
       <Card className="bg-white/10 dark:bg-gray-900/60 backdrop-blur-[3px] border-0 shadow-xl ring-1 ring-blue-300/10 dark:ring-blue-400/10">
         <CardHeader>
           <CardTitle className="text-lg font-semibold bg-gradient-to-r from-blue-600 to-green-500 bg-clip-text text-transparent">
-            Filtros do Dashboard
+            {t('dashboard_filters')}
           </CardTitle>
         </CardHeader>
         <CardContent>
@@ -103,23 +105,23 @@ const EnhancedDashboard = () => {
             {/* Período */}
             <Select value={filters.period} onValueChange={(value: any) => updateFilter('period', value)}>
               <SelectTrigger className="bg-background border border-border">
-                <SelectValue placeholder="Período" />
+                <SelectValue placeholder={t('period')} />
               </SelectTrigger>
               <SelectContent>
-                <SelectItem value="daily">Diário</SelectItem>
-                <SelectItem value="weekly">Semanal</SelectItem>
-                <SelectItem value="monthly">Mensal</SelectItem>
-                <SelectItem value="custom">Personalizado</SelectItem>
+                <SelectItem value="daily">{t('daily')}</SelectItem>
+                <SelectItem value="weekly">{t('weekly')}</SelectItem>
+                <SelectItem value="monthly">{t('monthly')}</SelectItem>
+                <SelectItem value="custom">{t('custom')}</SelectItem>
               </SelectContent>
             </Select>
 
             {/* Setor */}
             <Select value={filters.sector} onValueChange={(value) => updateFilter('sector', value)}>
               <SelectTrigger className="bg-background border border-border">
-                <SelectValue placeholder="Setor" />
+                <SelectValue placeholder={t('sector')} />
               </SelectTrigger>
               <SelectContent>
-                <SelectItem value="all">Todos os Setores</SelectItem>
+                <SelectItem value="all">{t('all_sectors')}</SelectItem>
                 {sectors.map(sector => (
                   <SelectItem key={sector} value={sector}>{sector}</SelectItem>
                 ))}
@@ -129,10 +131,10 @@ const EnhancedDashboard = () => {
             {/* Fornecedor */}
             <Select value={filters.supplier} onValueChange={(value) => updateFilter('supplier', value)}>
               <SelectTrigger className="bg-background border border-border">
-                <SelectValue placeholder="Fornecedor" />
+                <SelectValue placeholder={t('supplier')} />
               </SelectTrigger>
               <SelectContent>
-                <SelectItem value="all">Todos os Fornecedores</SelectItem>
+                <SelectItem value="all">{t('all_suppliers')}</SelectItem>
                 {suppliers.map(supplier => (
                   <SelectItem key={supplier} value={supplier}>{supplier}</SelectItem>
                 ))}
@@ -142,12 +144,12 @@ const EnhancedDashboard = () => {
             {/* Categoria */}
             <Select value={filters.category} onValueChange={(value) => updateFilter('category', value)}>
               <SelectTrigger className="bg-background border border-border">
-                <SelectValue placeholder="Categoria" />
+                <SelectValue placeholder={t('category')} />
               </SelectTrigger>
               <SelectContent>
-                <SelectItem value="all">Todas as Categorias</SelectItem>
+                <SelectItem value="all">{t('all_categories')}</SelectItem>
                 {categories.map(category => (
-                  <SelectItem key={category} value={category}>{category}</SelectItem>
+                  <SelectItem key={category} value={category}>{t(category)}</SelectItem>
                 ))}
               </SelectContent>
             </Select>
@@ -159,7 +161,7 @@ const EnhancedDashboard = () => {
                   <PopoverTrigger asChild>
                     <Button variant="outline" className="bg-background border border-border">
                       <CalendarIcon className="mr-2 h-4 w-4" />
-                      {filters.dateFrom ? format(filters.dateFrom, "dd/MM", { locale: ptBR }) : "De"}
+                      {filters.dateFrom ? format(filters.dateFrom, "dd/MM", { locale: ptBR }) : t('from')}
                     </Button>
                   </PopoverTrigger>
                   <PopoverContent className="w-auto p-0">
@@ -175,7 +177,7 @@ const EnhancedDashboard = () => {
                   <PopoverTrigger asChild>
                     <Button variant="outline" className="bg-background border border-border">
                       <CalendarIcon className="mr-2 h-4 w-4" />
-                      {filters.dateTo ? format(filters.dateTo, "dd/MM", { locale: ptBR }) : "Até"}
+                      {filters.dateTo ? format(filters.dateTo, "dd/MM", { locale: ptBR }) : t('to')}
                     </Button>
                   </PopoverTrigger>
                   <PopoverContent className="w-auto p-0">
@@ -199,7 +201,7 @@ const EnhancedDashboard = () => {
           <CardContent className="p-6">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-blue-100">Movimentações</p>
+                <p className="text-blue-100">{t('movements')}</p>
                 <p className="text-3xl font-bold">{stats.totalMovements}</p>
               </div>
               <TrendingUp className="h-8 w-8 text-blue-200" />
@@ -211,7 +213,7 @@ const EnhancedDashboard = () => {
           <CardContent className="p-6">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-green-100">Valor em Estoque</p>
+                <p className="text-green-100">{t('stock_value')}</p>
                 <p className="text-3xl font-bold">{stats.stockValue}</p>
               </div>
               <Package className="h-8 w-8 text-green-200" />
@@ -223,7 +225,7 @@ const EnhancedDashboard = () => {
           <CardContent className="p-6">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-yellow-100">Estoque Baixo</p>
+                <p className="text-yellow-100">{t('low_stock')}</p>
                 <p className="text-3xl font-bold">{stats.lowStockItems}</p>
               </div>
               <AlertTriangle className="h-8 w-8 text-yellow-200" />
@@ -235,7 +237,7 @@ const EnhancedDashboard = () => {
           <CardContent className="p-6">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-purple-100">Fornecedores Ativos</p>
+                <p className="text-purple-100">{t('active_suppliers')}</p>
                 <p className="text-3xl font-bold">{stats.activeSuppliers}</p>
               </div>
               <Users className="h-8 w-8 text-purple-200" />
@@ -249,7 +251,7 @@ const EnhancedDashboard = () => {
         {/* Movimentações */}
         <Card className="bg-white/10 dark:bg-gray-900/60 backdrop-blur-[3px] border-0 shadow-xl">
           <CardHeader>
-            <CardTitle>Movimentações por Dia</CardTitle>
+            <CardTitle>{t('movements_by_day')}</CardTitle>
           </CardHeader>
           <CardContent>
             <ResponsiveContainer width="100%" height={250}>
@@ -268,7 +270,7 @@ const EnhancedDashboard = () => {
         {/* Distribuição por Setor */}
         <Card className="bg-white/10 dark:bg-gray-900/60 backdrop-blur-[3px] border-0 shadow-xl">
           <CardHeader>
-            <CardTitle>Distribuição por Setor</CardTitle>
+            <CardTitle>{t('sector_distribution')}</CardTitle>
           </CardHeader>
           <CardContent>
             <ResponsiveContainer width="100%" height={250}>
@@ -295,7 +297,7 @@ const EnhancedDashboard = () => {
         {/* Performance dos Fornecedores */}
         <Card className="bg-white/10 dark:bg-gray-900/60 backdrop-blur-[3px] border-0 shadow-xl lg:col-span-2">
           <CardHeader>
-            <CardTitle>Performance dos Fornecedores</CardTitle>
+            <CardTitle>{t('supplier_performance')}</CardTitle>
           </CardHeader>
           <CardContent>
             <ResponsiveContainer width="100%" height={250}>
@@ -304,8 +306,8 @@ const EnhancedDashboard = () => {
                 <XAxis dataKey="name" />
                 <YAxis />
                 <Tooltip />
-                <Bar dataKey="pedidos" fill="#8884d8" name="Pedidos" />
-                <Bar dataKey="entregas" fill="#82ca9d" name="Entregas" />
+                <Bar dataKey="pedidos" fill="#8884d8" name={t('orders')} />
+                <Bar dataKey="entregas" fill="#82ca9d" name={t('deliveries')} />
               </BarChart>
             </ResponsiveContainer>
           </CardContent>

@@ -1,4 +1,3 @@
-
 import React, { useState } from 'react';
 import { useAuth } from "@/contexts/AuthContext";
 import LoginForm from './LoginForm';
@@ -7,6 +6,7 @@ import OnboardingWizard from './OnboardingWizard';
 import ForgotPasswordForm from './ForgotPasswordForm';
 import MasterLoginForm from './MasterLoginForm';
 import MasterAdminPanel from '../admin/MasterAdminPanel';
+import { useNavigate } from "react-router-dom";
 
 type AuthStep = 'login' | 'register' | 'onboarding' | 'forgot-password' | 'master-login';
 
@@ -15,14 +15,16 @@ const AuthFlow: React.FC = () => {
   const [showOnboarding, setShowOnboarding] = useState(false);
   
   const { isAuthenticated, isSuperAdmin } = useAuth();
+  const navigate = useNavigate();
 
   // Se o usuário é super admin, mostra o painel master
   if (isAuthenticated && isSuperAdmin) {
     return <MasterAdminPanel />;
   }
 
-  // Se o usuário está autenticado e o onboarding foi concluído, não mostra nada
+  // Se o usuário está autenticado e o onboarding foi concluído, redireciona para o dashboard
   if (isAuthenticated && !showOnboarding) {
+    navigate('/dashboard');
     return null;
   }
 

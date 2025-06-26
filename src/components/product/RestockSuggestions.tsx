@@ -1,4 +1,3 @@
-
 import { useState, useEffect } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -7,6 +6,7 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { Brain, ShoppingCart, TrendingUp, AlertTriangle } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
+import { useLanguage } from "@/contexts/LanguageContext";
 
 interface Product {
   id: string;
@@ -37,6 +37,7 @@ const RestockSuggestions = ({ products }: RestockSuggestionsProps) => {
   const { toast } = useToast();
   const [suggestions, setSuggestions] = useState<RestockSuggestion[]>([]);
   const [isAnalyzing, setIsAnalyzing] = useState(false);
+  const { t } = useLanguage();
 
   // Simular análise de IA para sugestões de reabastecimento
   const analyzeRestockNeeds = () => {
@@ -148,7 +149,7 @@ const RestockSuggestions = ({ products }: RestockSuggestionsProps) => {
           <div className="flex items-center gap-2">
             <Brain className="h-6 w-6 text-purple-500" />
             <CardTitle className="text-xl font-bold bg-gradient-to-r from-purple-600 to-pink-500 bg-clip-text text-transparent">
-              Sugestões Inteligentes de Reabastecimento
+              {t('intelligent_restock_suggestions')}
             </CardTitle>
           </div>
           <Button
@@ -159,12 +160,12 @@ const RestockSuggestions = ({ products }: RestockSuggestionsProps) => {
             {isAnalyzing ? (
               <>
                 <Brain className="mr-2 h-4 w-4 animate-pulse" />
-                Analisando...
+                {t('analyzing')}
               </>
             ) : (
               <>
                 <Brain className="mr-2 h-4 w-4" />
-                Analisar IA
+                {t('analyze_ai')}
               </>
             )}
           </Button>
@@ -174,20 +175,20 @@ const RestockSuggestions = ({ products }: RestockSuggestionsProps) => {
       <CardContent>
         {suggestions.length === 0 ? (
           <div className="text-center py-8 text-slate-500 dark:text-slate-400">
-            {isAnalyzing ? "Analisando padrões de consumo..." : "Nenhuma sugestão de reabastecimento no momento"}
+            {isAnalyzing ? t('analyzing_patterns') : t('no_restock_suggestions')}
           </div>
         ) : (
           <div className="overflow-x-auto">
             <Table>
               <TableHeader>
                 <TableRow className="bg-purple-900/60">
-                  <TableHead className="text-slate-50">Produto</TableHead>
-                  <TableHead className="text-slate-50">Estoque Atual</TableHead>
-                  <TableHead className="text-slate-50">Sugestão</TableHead>
-                  <TableHead className="text-slate-50">Prioridade</TableHead>
-                  <TableHead className="text-slate-50">Tendência</TableHead>
-                  <TableHead className="text-slate-50">Dias p/ Ruptura</TableHead>
-                  <TableHead className="text-slate-50">Ações</TableHead>
+                  <TableHead className="text-slate-50">{t('product')}</TableHead>
+                  <TableHead className="text-slate-50">{t('current_stock')}</TableHead>
+                  <TableHead className="text-slate-50">{t('suggestion')}</TableHead>
+                  <TableHead className="text-slate-50">{t('priority')}</TableHead>
+                  <TableHead className="text-slate-50">{t('trend')}</TableHead>
+                  <TableHead className="text-slate-50">{t('days_until_stockout')}</TableHead>
+                  <TableHead className="text-slate-50">{t('actions')}</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>

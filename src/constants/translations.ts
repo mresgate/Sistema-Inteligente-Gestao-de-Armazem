@@ -1,4 +1,3 @@
-
 export const translations = {
   'pt-PT': {
     // Navigation and Dashboard
@@ -218,6 +217,19 @@ export const translations = {
     'ferramentas': 'Ferramentas',
     'materials': 'Materiais',
     'electronics': 'Eletrônicos',
+    
+    // Depoimentos (Testemunhos)
+    'testimonials_title': 'O que nossos clientes dizem',
+    'testimonials_subtitle': 'Histórias reais de sucesso',
+    'testimonial_0_text': 'Revolucionou nossa gestão de estoque. Conseguimos reduzir perdas em 50% no primeiro trimestre.',
+    'testimonial_0_name': 'Carlos Silva',
+    'testimonial_0_company': 'Distribuidora ABC',
+    'testimonial_1_text': 'Interface intuitiva e relatórios precisos. Nossa equipe se adaptou rapidamente ao sistema.',
+    'testimonial_1_name': 'Ana Costa',
+    'testimonial_1_company': 'TechParts Ltda',
+    'testimonial_2_text': 'O melhor investimento que fizemos. ROI positivo em apenas 3 meses de uso.',
+    'testimonial_2_name': 'Roberto Oliveira',
+    'testimonial_2_company': 'Mega Suprimentos',
   },
   
   'en': {
@@ -438,6 +450,19 @@ export const translations = {
     'ferramentas': 'Tools',
     'materials': 'Materials',
     'electronics': 'Electronics',
+    
+    // Testimonials
+    'testimonials_title': 'What our clients say',
+    'testimonials_subtitle': 'Real success stories',
+    'testimonial_0_text': 'Revolutionized our inventory management. We managed to reduce losses by 50% in the first quarter.',
+    'testimonial_0_name': 'Carlos Silva',
+    'testimonial_0_company': 'Distribuidora ABC',
+    'testimonial_1_text': 'Intuitive interface and accurate reports. Our team quickly adapted to the system.',
+    'testimonial_1_name': 'Ana Costa',
+    'testimonial_1_company': 'TechParts Ltda',
+    'testimonial_2_text': 'The best investment we made. Positive ROI in just 3 months of use.',
+    'testimonial_2_name': 'Roberto Oliveira',
+    'testimonial_2_company': 'Mega Suprimentos',
   },
   
   'es': {
@@ -649,15 +674,28 @@ export const translations = {
     'refresh': 'Actualizar',
     
     // New translations for missing content
-    'reduction_inventory_time': '45% Reducción en tiempo de gestión de inventario',
-    'increase_stock_precision': '30% Aumento en precisión del stock',
-    'decrease_expiration_losses': '60% Disminución en pérdidas por vencimiento',
-    'operational_cost_optimization': '25% Optimización en costos operacionales',
-    'since_last_month': '+12% desde el mes pasado',
+    'reduction_inventory_time': '45% Réduction en temps de gestion d\'inventaire',
+    'increase_stock_precision': '30% Augmentation de la précision du stock',
+    'decrease_expiration_losses': '60% Diminution des pertes par expiration',
+    'operational_cost_optimization': '25% Optimisation en coûts opérationnels',
+    'since_last_month': '+12% depuis le mois dernier',
     'ferragens': 'Ferretería',
     'ferramentas': 'Herramientas',
     'materials': 'Materiales',
     'electronics': 'Electrónicos',
+    
+    // Testimonios
+    'testimonials_title': 'Lo que dicen nuestros clientes',
+    'testimonials_subtitle': 'Historias reales de éxito',
+    'testimonial_0_text': 'Revolucionó nuestra gestión de inventario. Logramos reducir las pérdidas en un 50% en el primer trimestre.',
+    'testimonial_0_name': 'Carlos Silva',
+    'testimonial_0_company': 'Distribuidora ABC',
+    'testimonial_1_text': 'Interfaz intuitiva e informes precisos. Nuestro equipo s\'adaptó rápidamente al sistema.',
+    'testimonial_1_name': 'Ana Costa',
+    'testimonial_1_company': 'TechParts Ltda',
+    'testimonial_2_text': 'La mejor inversión que hicimos. ROI positivo en solo 3 meses de uso.',
+    'testimonial_2_name': 'Roberto Oliveira',
+    'testimonial_2_company': 'Mega Suprimentos',
   },
   
   'fr': {
@@ -870,13 +908,26 @@ export const translations = {
     
     // New translations for missing content
     'reduction_inventory_time': '45% Réduction du temps de gestion d\'inventaire',
-    'increase_stock_precision': '30% Augmentation de la précision du stock',
+    'increase_stock_precision': '30% Aumentation de la précision du stock',
     'decrease_expiration_losses': '60% Diminution des pertes par expiration',
-    'operational_cost_optimization': '25% Optimisation des coûts opérationnels',
+    'operational_cost_optimization': '25% Optimisation en coûts opérationnels',
     'since_last_month': '+12% depuis le mois dernier',
     'ferragens': 'Quincaillerie',
     'ferramentas': 'Outils',
     'materials': 'Matériaux',
     'electronics': 'Électronique',
+    
+    // Témoignages
+    'testimonials_title': 'Ce que disent nos clients',
+    'testimonials_subtitle': 'Histoires de réussite réelles',
+    'testimonial_0_text': 'Notre gestion des stocks a été révolutionnée. Nous avons réussi à réduire les pertes de 50% au premier trimestre.',
+    'testimonial_0_name': 'Carlos Silva',
+    'testimonial_0_company': 'Distribuidora ABC',
+    'testimonial_1_text': 'Interfaz intuitiva e informes précis. Nuestro équipe s\'est rapidement adaptée au système.',
+    'testimonial_1_name': 'Ana Costa',
+    'testimonial_1_company': 'TechParts Ltda',
+    'testimonial_2_text': 'Le meilleur investissement que nous ayons fait. ROI positif en seulement 3 mois d\'utilisation.',
+    'testimonial_2_name': 'Roberto Oliveira',
+    'testimonial_2_company': 'Mega Suprimentos',
   }
 };

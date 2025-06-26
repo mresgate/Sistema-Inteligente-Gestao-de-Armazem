@@ -1,4 +1,3 @@
-
 import { useState } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -10,7 +9,8 @@ import { Calendar } from "@/components/ui/calendar";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { CalendarIcon, Filter, X } from "lucide-react";
 import { format } from "date-fns";
-import { ptBR } from "date-fns/locale";
+import { enUS, ptBR, es, fr } from "date-fns/locale";
+import { useLanguage } from "@/contexts/LanguageContext";
 
 interface FilterState {
   category: string;
@@ -38,6 +38,10 @@ const ProductFilters = ({
   onClearFilters
 }: ProductFiltersProps) => {
   const [isExpanded, setIsExpanded] = useState(false);
+  const { t, language } = useLanguage();
+
+  // Seleciona a localidade do calendário conforme o idioma
+  const calendarLocale = language === 'pt-PT' ? ptBR : language === 'en' ? enUS : language === 'es' ? es : fr;
 
   const updateFilter = (key: keyof FilterState, value: any) => {
     onFiltersChange({ ...filters, [key]: value });
@@ -61,7 +65,7 @@ const ProductFilters = ({
         <div className="flex justify-between items-center">
           <div className="flex items-center gap-2">
             <CardTitle className="text-lg font-semibold bg-gradient-to-r from-blue-600 to-green-500 bg-clip-text text-transparent">
-              Filtros Avançados
+              {t('advanced_filters_section')}
             </CardTitle>
             {getActiveFiltersCount() > 0 && (
               <Badge variant="secondary" className="bg-blue-100 text-blue-800 dark:bg-blue-900 dark:text-blue-200">
@@ -77,7 +81,7 @@ const ProductFilters = ({
               className="border-blue-400 text-blue-700 dark:text-blue-300"
             >
               <Filter className="mr-2 h-4 w-4" />
-              {isExpanded ? "Recolher" : "Expandir"}
+              {isExpanded ? t('collapse') : t('expand')}
             </Button>
             {getActiveFiltersCount() > 0 && (
               <Button
@@ -99,15 +103,15 @@ const ProductFilters = ({
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
             {/* Categoria */}
             <div>
-              <Label className="text-slate-700 dark:text-slate-300">Categoria</Label>
+              <Label className="text-slate-700 dark:text-slate-300">{t('category')}</Label>
               <Select value={filters.category} onValueChange={(value) => updateFilter('category', value)}>
                 <SelectTrigger className="bg-background border border-border text-foreground dark:bg-gray-900 dark:border-gray-700">
-                  <SelectValue placeholder="Todas as categorias" />
+                  <SelectValue placeholder={t('all_categories')} />
                 </SelectTrigger>
                 <SelectContent className="bg-white dark:bg-gray-900">
-                  <SelectItem value="all">Todas as categorias</SelectItem>
+                  <SelectItem value="all">{t('all_categories')}</SelectItem>
                   {categories.map(category => (
-                    <SelectItem key={category} value={category}>{category}</SelectItem>
+                    <SelectItem key={category} value={category}>{t(category)}</SelectItem>
                   ))}
                 </SelectContent>
               </Select>
@@ -115,13 +119,13 @@ const ProductFilters = ({
 
             {/* Fornecedor */}
             <div>
-              <Label className="text-slate-700 dark:text-slate-300">Fornecedor</Label>
+              <Label className="text-slate-700 dark:text-slate-300">{t('supplier')}</Label>
               <Select value={filters.supplier} onValueChange={(value) => updateFilter('supplier', value)}>
                 <SelectTrigger className="bg-background border border-border text-foreground dark:bg-gray-900 dark:border-gray-700">
-                  <SelectValue placeholder="Todos os fornecedores" />
+                  <SelectValue placeholder={t('all_suppliers')} />
                 </SelectTrigger>
                 <SelectContent className="bg-white dark:bg-gray-900">
-                  <SelectItem value="all">Todos os fornecedores</SelectItem>
+                  <SelectItem value="all">{t('all_suppliers')}</SelectItem>
                   {suppliers.map(supplier => (
                     <SelectItem key={supplier} value={supplier}>{supplier}</SelectItem>
                   ))}
@@ -131,23 +135,23 @@ const ProductFilters = ({
 
             {/* Status do Estoque */}
             <div>
-              <Label className="text-slate-700 dark:text-slate-300">Status do Estoque</Label>
+              <Label className="text-slate-700 dark:text-slate-300">{t('stock_status')}</Label>
               <Select value={filters.stockStatus} onValueChange={(value) => updateFilter('stockStatus', value)}>
                 <SelectTrigger className="bg-background border border-border text-foreground dark:bg-gray-900 dark:border-gray-700">
-                  <SelectValue placeholder="Todos os status" />
+                  <SelectValue placeholder={t('all_status_stock')} />
                 </SelectTrigger>
                 <SelectContent className="bg-white dark:bg-gray-900">
-                  <SelectItem value="all">Todos os status</SelectItem>
-                  <SelectItem value="low">Estoque Baixo</SelectItem>
-                  <SelectItem value="ok">Estoque OK</SelectItem>
-                  <SelectItem value="zero">Sem Estoque</SelectItem>
+                  <SelectItem value="all">{t('all_status_stock')}</SelectItem>
+                  <SelectItem value="low">{t('low_stock_filter')}</SelectItem>
+                  <SelectItem value="ok">{t('ok_stock')}</SelectItem>
+                  <SelectItem value="zero">{t('zero_stock')}</SelectItem>
                 </SelectContent>
               </Select>
             </div>
 
             {/* Preço Mínimo */}
             <div>
-              <Label className="text-slate-700 dark:text-slate-300">Preço Mínimo</Label>
+              <Label className="text-slate-700 dark:text-slate-300">{t('minimum_price')}</Label>
               <Input
                 type="number"
                 min="0"
@@ -161,7 +165,7 @@ const ProductFilters = ({
 
             {/* Preço Máximo */}
             <div>
-              <Label className="text-slate-700 dark:text-slate-300">Preço Máximo</Label>
+              <Label className="text-slate-700 dark:text-slate-300">{t('maximum_price')}</Label>
               <Input
                 type="number"
                 min="0"
@@ -175,7 +179,7 @@ const ProductFilters = ({
 
             {/* Data de Movimentação De */}
             <div>
-              <Label className="text-slate-700 dark:text-slate-300">Movimentação De</Label>
+              <Label className="text-slate-700 dark:text-slate-300">{t('movement_from')}</Label>
               <Popover>
                 <PopoverTrigger asChild>
                   <Button
@@ -183,7 +187,7 @@ const ProductFilters = ({
                     className="w-full justify-start text-left font-normal bg-background border border-border text-foreground dark:bg-gray-900 dark:border-gray-700"
                   >
                     <CalendarIcon className="mr-2 h-4 w-4" />
-                    {filters.movementDateFrom ? format(filters.movementDateFrom, "dd/MM/yyyy", { locale: ptBR }) : "Selecionar data"}
+                    {filters.movementDateFrom ? format(filters.movementDateFrom, "dd/MM/yyyy", { locale: calendarLocale }) : t('select_date')}
                   </Button>
                 </PopoverTrigger>
                 <PopoverContent className="w-auto p-0 bg-white dark:bg-gray-900">
@@ -191,7 +195,7 @@ const ProductFilters = ({
                     mode="single"
                     selected={filters.movementDateFrom}
                     onSelect={(date) => updateFilter('movementDateFrom', date)}
-                    locale={ptBR}
+                    locale={calendarLocale}
                   />
                 </PopoverContent>
               </Popover>
@@ -199,7 +203,7 @@ const ProductFilters = ({
 
             {/* Data de Movimentação Até */}
             <div>
-              <Label className="text-slate-700 dark:text-slate-300">Movimentação Até</Label>
+              <Label className="text-slate-700 dark:text-slate-300">{t('movement_to')}</Label>
               <Popover>
                 <PopoverTrigger asChild>
                   <Button
@@ -207,7 +211,7 @@ const ProductFilters = ({
                     className="w-full justify-start text-left font-normal bg-background border border-border text-foreground dark:bg-gray-900 dark:border-gray-700"
                   >
                     <CalendarIcon className="mr-2 h-4 w-4" />
-                    {filters.movementDateTo ? format(filters.movementDateTo, "dd/MM/yyyy", { locale: ptBR }) : "Selecionar data"}
+                    {filters.movementDateTo ? format(filters.movementDateTo, "dd/MM/yyyy", { locale: calendarLocale }) : t('select_date')}
                   </Button>
                 </PopoverTrigger>
                 <PopoverContent className="w-auto p-0 bg-white dark:bg-gray-900">
@@ -215,7 +219,7 @@ const ProductFilters = ({
                     mode="single"
                     selected={filters.movementDateTo}
                     onSelect={(date) => updateFilter('movementDateTo', date)}
-                    locale={ptBR}
+                    locale={calendarLocale}
                   />
                 </PopoverContent>
               </Popover>
