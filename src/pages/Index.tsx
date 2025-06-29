@@ -1,4 +1,3 @@
-
 import { useState } from "react";
 import ProductManagement from "@/components/ProductManagement";
 import InventoryManager from "@/components/InventoryManager";
@@ -33,10 +32,10 @@ const Index = () => {
 
   // Garantir que o tipo é RecentMovement[] para ficar compatível com o componente
   const recentMovements: RecentMovement[] = [
-    { id: 1, product: "Parafusos M6", type: "entrada", quantity: 500, date: "2024-06-14", supplier: "Ferragens Silva" },
-    { id: 2, product: "Chave Phillips", type: "saida", quantity: 12, date: "2024-06-14", location: "Setor A-2" },
-    { id: 3, product: "Furadeira Bosch", type: "entrada", quantity: 5, date: "2024-06-13", supplier: "ToolMax" },
-    { id: 4, product: "Cabos Elétricos", type: "saida", quantity: 100, date: "2024-06-13", location: "Setor B-1" }
+    { id: 1, product: t('product_screws_m6_20mm'), type: "entrada", quantity: 500, date: "2024-06-14", supplier: t('supplier_ferragens_silva') },
+    { id: 2, product: t('product_phillips_screwdriver_2'), type: "saida", quantity: 12, date: "2024-06-14", location: "Setor A-2" },
+    { id: 3, product: t('product_bosch_drill'), type: "entrada", quantity: 5, date: "2024-06-13", supplier: t('supplier_toolmax') },
+    { id: 4, product: t('product_wire_cable'), type: "saida", quantity: 100, date: "2024-06-13", location: "Setor B-1" }
   ];
 
   return (

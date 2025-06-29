@@ -1,4 +1,3 @@
-
 import { useState } from 'react';
 import { User, Company, RegisterData } from '@/types/auth';
 import { mockCompanies, SUPER_ADMIN_CREDENTIALS } from '@/data/mockAuthData';
@@ -40,15 +39,16 @@ export const useAuthActions = () => {
     try {
       await new Promise(resolve => setTimeout(resolve, 800));
       
+      const selectedCompany = mockCompanies.find(c => c.slug === companySlug) || mockCompanies[0];
+      
       const mockUser: User = {
         id: Date.now().toString(),
         name: email.includes('@') ? email.split('@')[0] : 'Usuário Demo',
         email: email,
         role: 'admin',
-        companyId: '1',
+        companyId: selectedCompany.id,
+        nif: selectedCompany.nif,
       };
-      
-      const selectedCompany = mockCompanies.find(c => c.slug === companySlug) || mockCompanies[0];
       
       setUser(mockUser);
       setCompany(selectedCompany);
@@ -68,37 +68,32 @@ export const useAuthActions = () => {
 
   const register = async (data: RegisterData) => {
     setIsLoading(true);
-    
     await new Promise(resolve => setTimeout(resolve, 1500));
-    
     const newCompany: Company = {
       id: Date.now().toString(),
       name: data.companyName,
       slug: data.companyName.toLowerCase().replace(/\s+/g, '-'),
+      nif: data.nif,
       isActive: true,
       plan: 'basic',
       createdAt: new Date().toISOString().split('T')[0],
       adminCount: 1,
       userCount: 1,
     };
-    
     const newUser: User = {
       id: Date.now().toString(),
       name: data.adminName,
       email: data.email,
       role: 'admin',
       companyId: newCompany.id,
+      nif: data.nif,
     };
-    
     setUser(newUser);
     setCompany(newCompany);
     setCompanies(prev => [...prev, newCompany]);
-    
     localStorage.setItem('user', JSON.stringify(newUser));
     localStorage.setItem('company', JSON.stringify(newCompany));
-    
     console.log('Company registered with NIF:', data.nif);
-    
     setIsLoading(false);
   };
 
@@ -130,13 +125,15 @@ export const useAuthActions = () => {
   };
 
   const logout = () => {
+    // Limpar dados do usuário e empresa
     setUser(null);
     setCompany(null);
+    
+    // Limpar localStorage
     localStorage.removeItem('user');
     localStorage.removeItem('company');
     
-    // Redirecionar para landing page
-    window.location.href = '/landing';
+    console.log('Logout realizado com sucesso');
   };
 
   return {

@@ -1,4 +1,3 @@
-
 import { Company } from '@/types/auth';
 
 export const mockCompanies: Company[] = [
@@ -6,6 +5,7 @@ export const mockCompanies: Company[] = [
     id: '1',
     name: 'TechCorp Solutions',
     slug: 'techcorp',
+    nif: '191788597',
     logo: '',
     primaryColor: '#3B82F6',
     isActive: true,
@@ -18,6 +18,7 @@ export const mockCompanies: Company[] = [
     id: '2',
     name: 'Green Industries',
     slug: 'green-industries',
+    nif: '303335394',
     logo: '',
     primaryColor: '#10B981',
     isActive: true,
@@ -30,6 +31,7 @@ export const mockCompanies: Company[] = [
     id: '3',
     name: 'StartupXYZ',
     slug: 'startupxyz',
+    nif: '112223334',
     logo: '',
     primaryColor: '#F59E0B',
     isActive: false,

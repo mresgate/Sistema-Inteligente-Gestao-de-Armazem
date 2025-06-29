@@ -1,10 +1,10 @@
-
 import { useState } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Clock, Download } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import ExportOptionsDialog, { ExportOptions } from "./ExportOptionsDialog";
+import { useLanguage } from "@/contexts/LanguageContext";
 
 interface FiscalReportType {
   id: string;
@@ -28,6 +28,7 @@ export default function FiscalReportTypeCard({
   generateFiscalReport,
 }: FiscalReportTypeCardProps) {
   const [exportDialogOpen, setExportDialogOpen] = useState(false);
+  const { t } = useLanguage();
 
   const handleExport = (options: ExportOptions) => {
     generateFiscalReport(report.id, options);
@@ -40,15 +41,15 @@ export default function FiscalReportTypeCard({
           <div className="flex justify-between items-start">
             <div className="space-y-2">
               <CardTitle className="text-lg font-semibold text-slate-800 dark:text-slate-200">
-                {report.name}
+                {t(report.name)}
               </CardTitle>
               <p className="text-sm text-slate-600 dark:text-slate-400">
-                {report.description}
+                {t(report.description)}
               </p>
             </div>
             {report.required && (
               <Badge variant="destructive" className="text-xs">
-                Obrigatório
+                {t('required')}
               </Badge>
             )}
           </div>
@@ -56,12 +57,12 @@ export default function FiscalReportTypeCard({
         <CardContent className="space-y-4">
           <div className="flex items-center space-x-2 text-sm text-slate-600 dark:text-slate-400">
             <Clock className="h-4 w-4" />
-            <span>Prazo: {report.deadline}</span>
+            <span>{t('deadline')}: {report.deadline}</span>
           </div>
 
           <div className="space-y-2">
             <p className="text-xs text-slate-500 dark:text-slate-500">
-              Ano fiscal: {selectedYear}
+              {t('fiscal_year')}: {selectedYear}
             </p>
 
             <Button
@@ -72,12 +73,12 @@ export default function FiscalReportTypeCard({
               {isGenerating ? (
                 <>
                   <Clock className="mr-2 h-4 w-4 animate-spin" />
-                  Gerando...
+                  {t('generating')}
                 </>
               ) : (
                 <>
                   <Download className="mr-2 h-4 w-4" />
-                  Exportar Relatório
+                  {t('export_report')}
                 </>
               )}
             </Button>
@@ -89,7 +90,7 @@ export default function FiscalReportTypeCard({
         open={exportDialogOpen}
         onOpenChange={setExportDialogOpen}
         onExport={handleExport}
-        reportName={report.name}
+        reportName={t(report.name)}
       />
     </>
   );

@@ -1,10 +1,10 @@
-
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Badge } from "@/components/ui/badge";
 import { Separator } from "@/components/ui/separator";
 import { Button } from "@/components/ui/button";
 import { User, Mail, Phone, MapPin, Calendar, Package, TrendingUp, Star } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
+import { useLanguage } from "@/contexts/LanguageContext";
 
 interface Supplier {
   id: string;
@@ -27,13 +27,14 @@ interface SupplierDetailsModalProps {
 
 const SupplierDetailsModal = ({ supplier, open, onOpenChange }: SupplierDetailsModalProps) => {
   const { toast } = useToast();
+  const { t } = useLanguage();
 
   if (!supplier) return null;
 
   const getStatusInfo = () => {
     return supplier.status === "active" 
-      ? { label: "Ativo", color: "bg-green-600" }
-      : { label: "Inativo", color: "bg-red-600" };
+      ? { label: t('active'), color: "bg-green-600" }
+      : { label: t('inactive'), color: "bg-red-600" };
   };
 
   const statusInfo = getStatusInfo();
@@ -90,7 +91,7 @@ const SupplierDetailsModal = ({ supplier, open, onOpenChange }: SupplierDetailsM
       <DialogContent className="sm:max-w-[700px] bg-white/95 dark:bg-gray-900/95 border-0 shadow-2xl max-h-[90vh] overflow-y-auto">
         <DialogHeader>
           <DialogTitle className="text-xl font-bold bg-gradient-to-r from-blue-600 to-green-500 bg-clip-text text-transparent">
-            Detalhes do Fornecedor
+            {t('supplier_details')}
           </DialogTitle>
         </DialogHeader>
 
@@ -105,7 +106,7 @@ const SupplierDetailsModal = ({ supplier, open, onOpenChange }: SupplierDetailsM
                     {supplier.name}
                   </h3>
                   <p className="text-sm text-slate-600 dark:text-slate-400">
-                    Categoria: {supplier.category}
+                    {t('category')}: {supplier.category}
                   </p>
                 </div>
               </div>
@@ -122,7 +123,7 @@ const SupplierDetailsModal = ({ supplier, open, onOpenChange }: SupplierDetailsM
                 <div className="flex items-center gap-3">
                   <User className="h-5 w-5 text-slate-600" />
                   <div>
-                    <p className="text-sm font-medium text-slate-700 dark:text-slate-300">Pessoa de Contato</p>
+                    <p className="text-sm font-medium text-slate-700 dark:text-slate-300">{t('contact_person')}</p>
                     <p className="text-slate-600 dark:text-slate-400">{supplier.contact}</p>
                   </div>
                 </div>
@@ -130,7 +131,7 @@ const SupplierDetailsModal = ({ supplier, open, onOpenChange }: SupplierDetailsM
                 <div className="flex items-center gap-3">
                   <Mail className="h-5 w-5 text-slate-600" />
                   <div>
-                    <p className="text-sm font-medium text-slate-700 dark:text-slate-300">E-mail</p>
+                    <p className="text-sm font-medium text-slate-700 dark:text-slate-300">{t('email')}</p>
                     <p className="text-blue-600 dark:text-blue-400">{supplier.email}</p>
                   </div>
                 </div>
@@ -140,7 +141,7 @@ const SupplierDetailsModal = ({ supplier, open, onOpenChange }: SupplierDetailsM
                 <div className="flex items-center gap-3">
                   <Phone className="h-5 w-5 text-slate-600" />
                   <div>
-                    <p className="text-sm font-medium text-slate-700 dark:text-slate-300">Telefone</p>
+                    <p className="text-sm font-medium text-slate-700 dark:text-slate-300">{t('phone')}</p>
                     <p className="text-slate-600 dark:text-slate-400">{supplier.phone}</p>
                   </div>
                 </div>
@@ -148,7 +149,7 @@ const SupplierDetailsModal = ({ supplier, open, onOpenChange }: SupplierDetailsM
                 <div className="flex items-center gap-3">
                   <MapPin className="h-5 w-5 text-slate-600" />
                   <div>
-                    <p className="text-sm font-medium text-slate-700 dark:text-slate-300">Endereço</p>
+                    <p className="text-sm font-medium text-slate-700 dark:text-slate-300">{t('address')}</p>
                     <p className="text-slate-600 dark:text-slate-400">{supplier.address}</p>
                   </div>
                 </div>
@@ -161,34 +162,34 @@ const SupplierDetailsModal = ({ supplier, open, onOpenChange }: SupplierDetailsM
             <div className="bg-slate-50 dark:bg-slate-800 p-4 rounded-lg">
               <div className="flex items-center gap-2 mb-4">
                 <TrendingUp className="h-5 w-5 text-blue-600" />
-                <h4 className="font-semibold text-slate-800 dark:text-slate-200">Métricas de Performance</h4>
+                <h4 className="font-semibold text-slate-800 dark:text-slate-200">{t('performance_metrics')}</h4>
               </div>
               
               <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
                 <div className="text-center">
                   <p className="text-2xl font-bold text-green-600">{supplierMetrics.reliability}%</p>
-                  <p className="text-xs text-slate-600 dark:text-slate-400">Confiabilidade</p>
+                  <p className="text-xs text-slate-600 dark:text-slate-400">{t('reliability')}</p>
                 </div>
                 <div className="text-center">
                   <p className="text-2xl font-bold text-blue-600">{supplierMetrics.avgDeliveryTime}</p>
-                  <p className="text-xs text-slate-600 dark:text-slate-400">Dias Médios</p>
+                  <p className="text-xs text-slate-600 dark:text-slate-400">{t('average_days')}</p>
                 </div>
                 <div className="text-center">
                   <p className="text-2xl font-bold text-purple-600">{supplierMetrics.onTimeDeliveries}%</p>
-                  <p className="text-xs text-slate-600 dark:text-slate-400">Entregas no Prazo</p>
+                  <p className="text-xs text-slate-600 dark:text-slate-400">{t('on_time_deliveries')}</p>
                 </div>
                 <div className="text-center">
                   <p className="text-2xl font-bold text-orange-600">{supplier.totalOrders}</p>
-                  <p className="text-xs text-slate-600 dark:text-slate-400">Total de Pedidos</p>
+                  <p className="text-xs text-slate-600 dark:text-slate-400">{t('total_orders')}</p>
                 </div>
                 <div className="text-center">
                   <p className="text-2xl font-bold text-cyan-600">{supplierMetrics.totalProducts}</p>
-                  <p className="text-xs text-slate-600 dark:text-slate-400">Produtos Fornecidos</p>
+                  <p className="text-xs text-slate-600 dark:text-slate-400">{t('supplied_products')}</p>
                 </div>
                 <div className="text-center flex items-center justify-center gap-1">
                   <Star className="h-4 w-4 text-yellow-500 fill-current" />
                   <p className="text-2xl font-bold text-yellow-600">{supplierMetrics.rating}</p>
-                  <p className="text-xs text-slate-600 dark:text-slate-400 ml-1">Avaliação</p>
+                  <p className="text-xs text-slate-600 dark:text-slate-400 ml-1">{t('rating')}</p>
                 </div>
               </div>
             </div>

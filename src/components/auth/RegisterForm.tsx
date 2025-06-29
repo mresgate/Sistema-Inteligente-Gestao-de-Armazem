@@ -1,4 +1,3 @@
-
 import React, { useState } from 'react';
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
@@ -11,6 +10,7 @@ import FormField from './FormField';
 import PasswordStrengthIndicator from './PasswordStrengthIndicator';
 import PasswordConfirmationField from './PasswordConfirmationField';
 import { calculatePasswordStrength, validateRegistrationForm, FormData } from '@/utils/formValidation';
+import { useLanguage } from "@/contexts/LanguageContext";
 
 interface RegisterFormProps {
   onSwitchToLogin: () => void;
@@ -30,9 +30,11 @@ const RegisterForm: React.FC<RegisterFormProps> = ({ onSwitchToLogin, onRegistra
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
   const [acceptTerms, setAcceptTerms] = useState(false);
   const [passwordStrength, setPasswordStrength] = useState(0);
+  const [errors, setErrors] = useState<{ [key: string]: string }>({});
   
   const { register, isLoading } = useAuth();
   const { toast } = useToast();
+  const { t } = useLanguage();
 
   const handleInputChange = (field: keyof FormData, value: string) => {
     setFormData(prev => ({ ...prev, [field]: value }));
@@ -44,6 +46,16 @@ const RegisterForm: React.FC<RegisterFormProps> = ({ onSwitchToLogin, onRegistra
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    
+    const newErrors: { [key: string]: string } = {};
+    if (!formData.companyName) newErrors.companyName = t('fill_required_field');
+    if (!formData.nif) newErrors.nif = t('fill_required_field');
+    if (!formData.adminName) newErrors.adminName = t('fill_required_field');
+    if (!formData.email) newErrors.email = t('fill_required_field');
+    if (!formData.password) newErrors.password = t('fill_required_field');
+    if (!formData.confirmPassword) newErrors.confirmPassword = t('fill_required_field');
+    setErrors(newErrors);
+    if (Object.keys(newErrors).length > 0) return;
     
     const validationError = validateRegistrationForm(formData, passwordStrength, acceptTerms);
     if (validationError) {
@@ -107,7 +119,9 @@ const RegisterForm: React.FC<RegisterFormProps> = ({ onSwitchToLogin, onRegistra
                 onChange={(value) => handleInputChange('companyName', value)}
                 Icon={Building2}
                 disabled={isLoading}
-              />
+              >
+                {errors.companyName && <p className="text-xs text-red-600">{errors.companyName}</p>}
+              </FormField>
 
               <FormField
                 id="nif"
@@ -117,7 +131,9 @@ const RegisterForm: React.FC<RegisterFormProps> = ({ onSwitchToLogin, onRegistra
                 onChange={(value) => handleInputChange('nif', value)}
                 Icon={FileText}
                 disabled={isLoading}
-              />
+              >
+                {errors.nif && <p className="text-xs text-red-600">{errors.nif}</p>}
+              </FormField>
 
               <FormField
                 id="adminName"
@@ -127,7 +143,9 @@ const RegisterForm: React.FC<RegisterFormProps> = ({ onSwitchToLogin, onRegistra
                 onChange={(value) => handleInputChange('adminName', value)}
                 Icon={User}
                 disabled={isLoading}
-              />
+              >
+                {errors.adminName && <p className="text-xs text-red-600">{errors.adminName}</p>}
+              </FormField>
 
               <FormField
                 id="email"
@@ -138,7 +156,9 @@ const RegisterForm: React.FC<RegisterFormProps> = ({ onSwitchToLogin, onRegistra
                 onChange={(value) => handleInputChange('email', value)}
                 Icon={Mail}
                 disabled={isLoading}
-              />
+              >
+                {errors.email && <p className="text-xs text-red-600">{errors.email}</p>}
+              </FormField>
 
               <FormField
                 id="password"
@@ -153,6 +173,7 @@ const RegisterForm: React.FC<RegisterFormProps> = ({ onSwitchToLogin, onRegistra
                 onToggle={() => setShowPassword(!showPassword)}
                 ToggleIcon={showPassword ? EyeOff : Eye}
               >
+                {errors.password && <p className="text-xs text-red-600">{errors.password}</p>}
                 <PasswordStrengthIndicator 
                   password={formData.password} 
                   strength={passwordStrength} 
@@ -167,6 +188,8 @@ const RegisterForm: React.FC<RegisterFormProps> = ({ onSwitchToLogin, onRegistra
                 onToggleShow={() => setShowConfirmPassword(!showConfirmPassword)}
                 disabled={isLoading}
               />
+
+              {errors.confirmPassword && <p className="text-xs text-red-600">{errors.confirmPassword}</p>}
 
               {/* Terms and Conditions */}
               <div className="flex items-start space-x-2">

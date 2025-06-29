@@ -1,4 +1,3 @@
-
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
@@ -6,6 +5,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Badge } from "@/components/ui/badge";
 import { ScanBarcode } from "lucide-react";
 import React from "react";
+import { useLanguage } from "@/contexts/LanguageContext";
 
 interface ScannerInputCardProps {
   scannedCode: string;
@@ -46,15 +46,17 @@ const ScannerInputCard: React.FC<ScannerInputCardProps> = ({
   handleMobileBarcodeScan,
   simulateBarcodeScan
 }) => {
+  const { t } = useLanguage();
+
   return (
     <div className="bg-white/10 dark:bg-gray-900/60 border-0 backdrop-blur-[3px] shadow-2xl ring-1 ring-blue-300/10 dark:ring-blue-400/10 rounded-lg p-4">
       <div className="mb-2 flex flex-col md:flex-row md:justify-between md:items-center gap-5">
         <div>
           <h2 className="text-lg md:text-2xl font-bold bg-gradient-to-r from-blue-600 to-green-500 bg-clip-text text-transparent mb-1">
-            Scanner de Código de Barras
+            {t('barcode_scanner')}
           </h2>
           <p className="text-slate-600 dark:text-slate-300 text-base">
-            Gerencie entradas, saídas e consultas pelo código de barras
+            {t('barcode_scanner_desc')}
           </p>
         </div>
         {(isCapacitor && BarcodeScannerPlugin) && (
@@ -63,19 +65,19 @@ const ScannerInputCard: React.FC<ScannerInputCardProps> = ({
             className="bg-gradient-to-r from-green-700 to-blue-700 text-white shadow font-semibold flex items-center gap-2"
           >
             <ScanBarcode className="h-5 w-5" />
-            Usar câmera para escanear
+            {t('use_camera_to_scan')}
           </Button>
         )}
       </div>
       <div>
-        <Label className="text-slate-700 dark:text-slate-300">Código de Barras</Label>
+        <Label className="text-slate-700 dark:text-slate-300">{t('barcode')}</Label>
         <div className="flex gap-2">
           <Input
             ref={inputRef}
             value={scannedCode}
             onChange={(e) => setScannedCode(e.target.value)}
             onKeyDown={handleInputKeyDown}
-            placeholder="Digite ou escaneie o código..."
+            placeholder={t('enter_or_scan_code')}
             className="font-mono bg-background border border-border text-foreground dark:bg-gray-900 dark:border-gray-700"
             autoFocus
           />
@@ -83,27 +85,27 @@ const ScannerInputCard: React.FC<ScannerInputCardProps> = ({
             onClick={() => scannedCode.trim() && triggerModalOrProcess(scannedCode)}
             className="bg-gradient-to-r from-blue-700 to-green-600 text-white font-semibold shadow hover:from-blue-800 hover:to-green-700"
           >
-            Processar
+            {t('process')}
           </Button>
         </div>
       </div>
       <div className="mt-3">
-        <Label className="text-slate-700 dark:text-slate-300">Ação</Label>
+        <Label className="text-slate-700 dark:text-slate-300">{t('action')}</Label>
         <Select value={selectedAction} onValueChange={(value: "entrada" | "saida" | "consulta") => setSelectedAction(value)}>
           <SelectTrigger className="bg-background border border-border text-foreground dark:bg-gray-900 dark:border-gray-700">
             <SelectValue />
           </SelectTrigger>
           <SelectContent className="bg-white dark:bg-gray-900">
-            <SelectItem value="consulta">Consultar Produto</SelectItem>
-            <SelectItem value="entrada">Entrada de Estoque</SelectItem>
-            <SelectItem value="saida">Saída de Estoque</SelectItem>
+            <SelectItem value="consulta">{t('action_consult_product')}</SelectItem>
+            <SelectItem value="entrada">{t('action_stock_entry')}</SelectItem>
+            <SelectItem value="saida">{t('action_stock_exit')}</SelectItem>
           </SelectContent>
         </Select>
       </div>
       {selectedAction !== "consulta" && (
         <>
           <div className="mt-2">
-            <Label className="text-slate-700 dark:text-slate-300">Quantidade</Label>
+            <Label className="text-slate-700 dark:text-slate-300">{t('quantity')}</Label>
             <Input
               type="number"
               min="1"
@@ -113,10 +115,10 @@ const ScannerInputCard: React.FC<ScannerInputCardProps> = ({
             />
           </div>
           <div className="mt-2">
-            <Label className="text-slate-700 dark:text-slate-300">Localização (opcional)</Label>
+            <Label className="text-slate-700 dark:text-slate-300">{t('location_optional')}</Label>
             <Select value={selectedLocation} onValueChange={setSelectedLocation}>
               <SelectTrigger className="bg-background border border-border text-foreground dark:bg-gray-900 dark:border-gray-700">
-                <SelectValue placeholder="Selecionar localização..." />
+                <SelectValue placeholder={t('select_location')} />
               </SelectTrigger>
               <SelectContent className="bg-white dark:bg-gray-900">
                 {locations.map(location => (
@@ -128,7 +130,7 @@ const ScannerInputCard: React.FC<ScannerInputCardProps> = ({
         </>
       )}
       <div className="pt-4 border-t border-border mt-4">
-        <Label className="text-sm text-slate-600 dark:text-slate-300">Códigos de Demonstração:</Label>
+        <Label className="text-sm text-slate-600 dark:text-slate-300">{t('demo_codes')}:</Label>
         <div className="flex flex-wrap gap-2 mt-2">
           {Object.keys(productDatabase).map(barcode => (
             <Button

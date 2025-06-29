@@ -1,9 +1,9 @@
-
 import React from 'react';
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Badge } from "@/components/ui/badge";
 import { MapPin, Package, TrendingUp, AlertCircle } from 'lucide-react';
 import { Location } from './types';
+import { useLanguage } from "@/contexts/LanguageContext";
 
 interface LocationDetailsDialogProps {
   open: boolean;
@@ -16,14 +16,15 @@ const LocationDetailsDialog: React.FC<LocationDetailsDialogProps> = ({
   onClose,
   location
 }) => {
+  const { t } = useLanguage();
   if (!location) return null;
 
   const getStatusColor = (status: string) => {
     switch (status) {
-      case 'Ativo': return 'bg-green-100 text-green-800';
-      case 'Disponível': return 'bg-blue-100 text-blue-800';
-      case 'Manutenção': return 'bg-yellow-100 text-yellow-800';
-      case 'Inativo': return 'bg-red-100 text-red-800';
+      case t('active'): return 'bg-green-100 text-green-800';
+      case t('available'): return 'bg-blue-100 text-blue-800';
+      case t('maintenance'): return 'bg-yellow-100 text-yellow-800';
+      case t('inactive'): return 'bg-red-100 text-red-800';
       default: return 'bg-gray-100 text-gray-800';
     }
   };
@@ -40,13 +41,25 @@ const LocationDetailsDialog: React.FC<LocationDetailsDialogProps> = ({
     return 'bg-green-500';
   };
 
+  // Função para traduzir o nome da localização
+  const getTranslatedLocationName = (name: string) => {
+    let translated = name;
+    // Traduzir 'Setor' para o idioma
+    translated = translated.replace(/^Setor /i, t('sector') + ' ');
+    // Traduzir tipos
+    translated = translated.replace(/Prateleira/i, t('shelf'));
+    translated = translated.replace(/Pallet/i, t('pallet'));
+    translated = translated.replace(/Zona de Carga/i, t('loading_zone'));
+    return translated;
+  };
+
   return (
     <Dialog open={open} onOpenChange={onClose}>
       <DialogContent className="sm:max-w-[500px]">
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2">
             <MapPin className="h-5 w-5 text-blue-600" />
-            {location.name}
+            {t('edit_location')}: {getTranslatedLocationName(location.name)}
           </DialogTitle>
         </DialogHeader>
 
@@ -54,27 +67,27 @@ const LocationDetailsDialog: React.FC<LocationDetailsDialogProps> = ({
           {/* Informações básicas */}
           <div className="grid grid-cols-2 gap-4">
             <div>
-              <p className="text-sm font-medium text-muted-foreground">ID</p>
-              <p className="text-lg font-semibold">{location.id}</p>
+              <p className="text-sm font-medium text-muted-foreground">{t('name')}</p>
+              <p className="text-lg font-semibold">{getTranslatedLocationName(location.name)}</p>
             </div>
             <div>
-              <p className="text-sm font-medium text-muted-foreground">Zona</p>
-              <p className="text-lg font-semibold">Zona {location.zone}</p>
+              <p className="text-sm font-medium text-muted-foreground">{t('zone')}</p>
+              <p className="text-lg font-semibold">{t('zone')} {location.zone}</p>
             </div>
           </div>
 
           {/* Tipo e Status */}
           <div className="grid grid-cols-2 gap-4">
             <div>
-              <p className="text-sm font-medium text-muted-foreground">Tipo</p>
+              <p className="text-sm font-medium text-muted-foreground">{t('type')}</p>
               <Badge variant="outline" className="mt-1">
-                {location.type}
+                {t(location.type.toLowerCase().replace(/ /g, '_'))}
               </Badge>
             </div>
             <div>
-              <p className="text-sm font-medium text-muted-foreground">Status</p>
-              <Badge className={`mt-1 ${getStatusColor(location.status)}`}>
-                {location.status}
+              <p className="text-sm font-medium text-muted-foreground">{t('status')}</p>
+              <Badge className={`mt-1 ${getStatusColor(t(location.status.toLowerCase()))}`}>
+                {t(location.status.toLowerCase())}
               </Badge>
             </div>
           </div>
@@ -85,7 +98,7 @@ const LocationDetailsDialog: React.FC<LocationDetailsDialogProps> = ({
               <div className="flex items-center justify-between">
                 <p className="text-sm font-medium text-muted-foreground flex items-center gap-2">
                   <Package className="h-4 w-4" />
-                  Ocupação
+                  {t('occupancy')}
                 </p>
                 <span className="text-sm font-semibold">
                   {location.occupied}/{location.capacity} ({getOccupancyPercentage()}%)
@@ -104,7 +117,7 @@ const LocationDetailsDialog: React.FC<LocationDetailsDialogProps> = ({
                   <div className="flex items-center justify-center gap-1 text-green-600 mb-1">
                     <TrendingUp className="h-4 w-4" />
                   </div>
-                  <p className="text-sm text-muted-foreground">Disponível</p>
+                  <p className="text-sm text-muted-foreground">{t('available')}</p>
                   <p className="text-lg font-semibold text-green-600">
                     {location.capacity - location.occupied}
                   </p>
@@ -114,7 +127,7 @@ const LocationDetailsDialog: React.FC<LocationDetailsDialogProps> = ({
                   <div className="flex items-center justify-center gap-1 text-blue-600 mb-1">
                     <Package className="h-4 w-4" />
                   </div>
-                  <p className="text-sm text-muted-foreground">Ocupado</p>
+                  <p className="text-sm text-muted-foreground">{t('occupied')}</p>
                   <p className="text-lg font-semibold text-blue-600">
                     {location.occupied}
                   </p>
@@ -124,7 +137,7 @@ const LocationDetailsDialog: React.FC<LocationDetailsDialogProps> = ({
                   <div className="flex items-center justify-center gap-1 text-gray-600 mb-1">
                     <AlertCircle className="h-4 w-4" />
                   </div>
-                  <p className="text-sm text-muted-foreground">Total</p>
+                  <p className="text-sm text-muted-foreground">{t('total')}</p>
                   <p className="text-lg font-semibold text-gray-600">
                     {location.capacity}
                   </p>
@@ -134,10 +147,10 @@ const LocationDetailsDialog: React.FC<LocationDetailsDialogProps> = ({
           )}
 
           {/* Informação para zonas de carga */}
-          {location.type === 'Zona de Carga' && (
+          {location.type === t('loading_zone') && (
             <div className="p-4 bg-blue-50 rounded-lg">
               <p className="text-sm text-blue-800">
-                <strong>Zona de Carga:</strong> Área destinada ao carregamento e descarregamento de mercadorias.
+                <strong>{t('loading_zone')}:</strong> {t('loading_zone_desc')}
               </p>
             </div>
           )}

@@ -34,8 +34,8 @@ const InventoryManager = () => {
   const [inventoryItems, setInventoryItems] = useState<InventoryItem[]>([
     {
       id: "1",
-      productName: "Parafusos M6 x 20mm",
-      category: "Ferragens",
+      productName: t('product_screws_m6_20mm'),
+      category: t('ferragens'),
       location: "A-1-01",
       currentStock: 500,
       countedStock: 485,
@@ -45,8 +45,8 @@ const InventoryManager = () => {
     },
     {
       id: "2",
-      productName: "Chave Phillips #2",
-      category: "Ferramentas",
+      productName: t('product_phillips_screwdriver_2'),
+      category: t('ferramentas'),
       location: "B-2-03",
       currentStock: 25,
       countedStock: 25,

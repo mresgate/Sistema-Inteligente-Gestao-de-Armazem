@@ -1,7 +1,7 @@
-
 import React from 'react';
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle } from "@/components/ui/alert-dialog";
 import { Location } from './types';
+import { useLanguage } from "@/contexts/LanguageContext";
 
 interface LocationDeleteDialogProps {
   open: boolean;
@@ -16,24 +16,25 @@ const LocationDeleteDialog: React.FC<LocationDeleteDialogProps> = ({
   onConfirm,
   location
 }) => {
+  const { t } = useLanguage();
   if (!location) return null;
 
   return (
     <AlertDialog open={open} onOpenChange={onClose}>
       <AlertDialogContent>
         <AlertDialogHeader>
-          <AlertDialogTitle>Confirmar Remoção</AlertDialogTitle>
+          <AlertDialogTitle>{t('confirm_removal')}</AlertDialogTitle>
           <AlertDialogDescription>
-            Tem certeza que deseja remover a localização <strong>{location.name}</strong> ({location.id})?
+            {t('confirm_remove_location', { name: location.name, id: location.id })}
             <br />
             <br />
-            Esta ação não pode ser desfeita.
+            {t('action_cannot_be_undone')}
           </AlertDialogDescription>
         </AlertDialogHeader>
         <AlertDialogFooter>
-          <AlertDialogCancel onClick={onClose}>Cancelar</AlertDialogCancel>
+          <AlertDialogCancel onClick={onClose}>{t('cancel')}</AlertDialogCancel>
           <AlertDialogAction onClick={onConfirm} className="bg-red-600 hover:bg-red-700">
-            Remover
+            {t('remove')}
           </AlertDialogAction>
         </AlertDialogFooter>
       </AlertDialogContent>

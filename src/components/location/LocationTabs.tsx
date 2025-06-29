@@ -1,4 +1,3 @@
-
 import React from 'react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -6,6 +5,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Plus } from 'lucide-react';
 import { Location } from './types';
 import LocationList from './LocationList';
+import { useLanguage } from "@/contexts/LanguageContext";
 
 interface LocationTabsProps {
   allLocations: Location[];
@@ -28,20 +28,21 @@ const LocationTabs: React.FC<LocationTabsProps> = ({
   onCreateLocation,
   onDoubleClick
 }) => {
+  const { t } = useLanguage();
   return (
     <Tabs defaultValue="all" className="space-y-4">
       <TabsList>
         <TabsTrigger value="all">
-          Todas ({allLocations.length})
+          {t('all_locations')} ({allLocations.length})
         </TabsTrigger>
         <TabsTrigger value="prateleiras">
-          Prateleiras ({prateleiras.length})
+          {t('shelves')} ({prateleiras.length})
         </TabsTrigger>
         <TabsTrigger value="pallets">
-          Pallets ({pallets.length})
+          {t('pallets')} ({pallets.length})
         </TabsTrigger>
         <TabsTrigger value="zonas">
-          Zonas de Carga ({zonas.length})
+          {t('loading_zones')} ({zonas.length})
         </TabsTrigger>
       </TabsList>
 
@@ -50,9 +51,9 @@ const LocationTabs: React.FC<LocationTabsProps> = ({
           <CardHeader>
             <div className="flex justify-between items-center">
               <div>
-                <CardTitle>Todas as Localizações</CardTitle>
+                <CardTitle>{t('all_locations')}</CardTitle>
                 <CardDescription>
-                  {allLocations.length} localizações encontradas
+                  {allLocations.length} {t('locations_found')}
                 </CardDescription>
               </div>
               <Button 
@@ -60,7 +61,7 @@ const LocationTabs: React.FC<LocationTabsProps> = ({
                 onClick={() => onCreateLocation()}
               >
                 <Plus className="h-4 w-4" />
-                Nova Localização
+                {t('new_location')}
               </Button>
             </div>
           </CardHeader>
@@ -80,9 +81,9 @@ const LocationTabs: React.FC<LocationTabsProps> = ({
           <CardHeader>
             <div className="flex justify-between items-center">
               <div>
-                <CardTitle>Prateleiras</CardTitle>
+                <CardTitle>{t('shelves')}</CardTitle>
                 <CardDescription>
-                  {prateleiras.length} prateleiras encontradas
+                  {prateleiras.length} {t('shelves_found')}
                 </CardDescription>
               </div>
               <Button 
@@ -90,7 +91,7 @@ const LocationTabs: React.FC<LocationTabsProps> = ({
                 onClick={() => onCreateLocation('Prateleira')}
               >
                 <Plus className="h-4 w-4" />
-                Nova Prateleira
+                {t('new_shelf')}
               </Button>
             </div>
           </CardHeader>
@@ -110,9 +111,9 @@ const LocationTabs: React.FC<LocationTabsProps> = ({
           <CardHeader>
             <div className="flex justify-between items-center">
               <div>
-                <CardTitle>Pallets</CardTitle>
+                <CardTitle>{t('pallets')}</CardTitle>
                 <CardDescription>
-                  {pallets.length} pallets encontrados
+                  {pallets.length} {t('pallets_found')}
                 </CardDescription>
               </div>
               <Button 
@@ -120,7 +121,7 @@ const LocationTabs: React.FC<LocationTabsProps> = ({
                 onClick={() => onCreateLocation('Pallet')}
               >
                 <Plus className="h-4 w-4" />
-                Novo Pallet
+                {t('new_pallet')}
               </Button>
             </div>
           </CardHeader>
@@ -140,9 +141,9 @@ const LocationTabs: React.FC<LocationTabsProps> = ({
           <CardHeader>
             <div className="flex justify-between items-center">
               <div>
-                <CardTitle>Zonas de Carga</CardTitle>
+                <CardTitle>{t('loading_zones')}</CardTitle>
                 <CardDescription>
-                  {zonas.length} zonas de carga encontradas
+                  {zonas.length} {t('loading_zones_found')}
                 </CardDescription>
               </div>
               <Button 
@@ -150,7 +151,7 @@ const LocationTabs: React.FC<LocationTabsProps> = ({
                 onClick={() => onCreateLocation('Zona de Carga')}
               >
                 <Plus className="h-4 w-4" />
-                Nova Zona de Carga
+                {t('new_loading_zone')}
               </Button>
             </div>
           </CardHeader>

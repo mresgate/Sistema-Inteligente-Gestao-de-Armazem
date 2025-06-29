@@ -1,4 +1,3 @@
-
 import React, { useRef, useCallback, useState } from 'react';
 import { motion, PanInfo } from 'framer-motion';
 import { DndProvider } from 'react-dnd';
@@ -8,6 +7,7 @@ import WarehouseElement from './WarehouseElement';
 import WarehouseControls from './WarehouseControls';
 import ElementToolbar from './ElementToolbar';
 import { Card } from '@/components/ui/card';
+import { useLanguage } from "@/contexts/LanguageContext";
 
 const GRID_SIZE = 20;
 const MIN_SCALE = 0.1;
@@ -25,6 +25,8 @@ const WarehouseCanvas: React.FC = () => {
     updateElement,
     saveViewport
   } = useWarehouseState();
+
+  const { t } = useLanguage();
 
   const [isDraggingCanvas, setIsDraggingCanvas] = useState(false);
   const canvasRef = useRef<HTMLDivElement>(null);
@@ -204,7 +206,7 @@ const WarehouseCanvas: React.FC = () => {
             <div>Zoom: {Math.round(viewport.scale * 100)}%</div>
             <div>X: {Math.round(viewport.x)}, Y: {Math.round(viewport.y)}</div>
             <div className="text-blue-600 dark:text-blue-400">
-              Use scroll para zoom, arraste para navegar
+              {t('scroll_zoom_drag_navigate')}
             </div>
           </div>
         </Card>

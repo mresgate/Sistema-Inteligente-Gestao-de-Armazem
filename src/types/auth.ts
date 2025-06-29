@@ -1,9 +1,9 @@
-
 export interface User {
   id: string;
   name: string;
   email: string;
   role: 'superadmin' | 'admin' | 'user';
+  nif?: string;
   companyId?: string; // Optional for superadmin
 }
 
@@ -11,6 +11,7 @@ export interface Company {
   id: string;
   name: string;
   slug: string;
+  nif: string;
   logo?: string;
   primaryColor?: string;
   isActive: boolean;

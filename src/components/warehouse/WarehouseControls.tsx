@@ -1,4 +1,3 @@
-
 import React from 'react';
 import { Card } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -20,6 +19,7 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
+import { useLanguage } from "@/contexts/LanguageContext";
 
 interface WarehouseControlsProps {
   viewport: ViewportState;
@@ -32,6 +32,7 @@ const WarehouseControls: React.FC<WarehouseControlsProps> = ({
   onViewportChange,
   onAddElement
 }) => {
+  const { t } = useLanguage();
   // Função para zoom in
   const handleZoomIn = () => {
     const newScale = Math.min(viewport.scale * 1.2, 3);
@@ -110,7 +111,7 @@ const WarehouseControls: React.FC<WarehouseControlsProps> = ({
             size="icon"
             onClick={handleZoomIn}
             className="h-8 w-8"
-            title="Zoom In"
+            title={t('zoom_in')}
           >
             <ZoomIn className="h-4 w-4" />
           </Button>
@@ -120,7 +121,7 @@ const WarehouseControls: React.FC<WarehouseControlsProps> = ({
             size="icon"
             onClick={handleZoomOut}
             className="h-8 w-8"
-            title="Zoom Out"
+            title={t('zoom_out')}
           >
             <ZoomOut className="h-4 w-4" />
           </Button>
@@ -132,7 +133,7 @@ const WarehouseControls: React.FC<WarehouseControlsProps> = ({
             size="icon"
             onClick={handleCenter}
             className="h-8 w-8"
-            title="Centralizar"
+            title={t('center')}
           >
             <Move className="h-4 w-4" />
           </Button>
@@ -142,7 +143,7 @@ const WarehouseControls: React.FC<WarehouseControlsProps> = ({
             size="icon"
             onClick={handleReset}
             className="h-8 w-8"
-            title="Resetar View"
+            title={t('reset_view')}
           >
             <RotateCcw className="h-4 w-4" />
           </Button>
@@ -153,7 +154,7 @@ const WarehouseControls: React.FC<WarehouseControlsProps> = ({
       <Card className="absolute bottom-4 left-1/2 transform -translate-x-1/2 p-3 bg-white/90 dark:bg-gray-800/90 backdrop-blur-sm">
         <div className="flex items-center gap-2">
           <span className="text-sm font-medium text-gray-700 dark:text-gray-300 mr-2">
-            Adicionar:
+            {t('add')}:
           </span>
           
           <Button
@@ -163,7 +164,7 @@ const WarehouseControls: React.FC<WarehouseControlsProps> = ({
             className="flex items-center gap-2"
           >
             <Archive className="h-4 w-4" />
-            Prateleira
+            {t('shelf')}
           </Button>
           
           <Button
@@ -173,7 +174,7 @@ const WarehouseControls: React.FC<WarehouseControlsProps> = ({
             className="flex items-center gap-2"
           >
             <Package className="h-4 w-4" />
-            Pallet
+            {t('pallet')}
           </Button>
           
           <Button
@@ -183,7 +184,7 @@ const WarehouseControls: React.FC<WarehouseControlsProps> = ({
             className="flex items-center gap-2"
           >
             <Truck className="h-4 w-4" />
-            Zona de Carga
+            {t('loading_zone')}
           </Button>
         </div>
       </Card>
@@ -191,18 +192,18 @@ const WarehouseControls: React.FC<WarehouseControlsProps> = ({
       {/* Legenda de cores (inferior direita) */}
       <Card className="absolute bottom-4 right-4 p-3 bg-white/90 dark:bg-gray-800/90 backdrop-blur-sm">
         <div className="text-xs text-gray-600 dark:text-gray-400">
-          <div className="font-medium mb-2">Ocupação:</div>
+          <div className="font-medium mb-2">{t('occupancy')}:</div>
           <div className="flex items-center gap-2 mb-1">
             <div className="w-3 h-3 bg-green-500 rounded"></div>
-            <span>Disponível (&lt;50%)</span>
+            <span>{t('available')} (&lt;50%)</span>
           </div>
           <div className="flex items-center gap-2 mb-1">
             <div className="w-3 h-3 bg-yellow-500 rounded"></div>
-            <span>Moderado (50-80%)</span>
+            <span>{t('medium_occupancy')} (50-80%)</span>
           </div>
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-2 mb-1">
             <div className="w-3 h-3 bg-red-500 rounded"></div>
-            <span>Cheio (&gt;80%)</span>
+            <span>{t('high_occupancy')} (&gt;80%)</span>
           </div>
         </div>
       </Card>

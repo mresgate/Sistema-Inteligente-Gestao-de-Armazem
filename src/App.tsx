@@ -1,4 +1,3 @@
-
 import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
@@ -12,9 +11,11 @@ import Landing from "./pages/Landing";
 import NotFound from "./pages/NotFound";
 import AuthFlow from "./components/auth/AuthFlow";
 import ProtectedRoute from "./components/auth/ProtectedRoute";
+import MasterAdminRoute from "./components/auth/MasterAdminRoute";
 import SettingsPage from "./pages/Settings";
 import PoliticaCookies from "./pages/PoliticaCookies";
 import PoliticaPrivacidade from "./pages/PoliticaPrivacidade";
+import MasterAdmin from "./pages/admin/MasterAdmin";
 
 const queryClient = new QueryClient();
 
@@ -45,6 +46,14 @@ const App = () => (
                     <ProtectedRoute>
                       <SettingsPage />
                     </ProtectedRoute>
+                  }
+                />
+                <Route 
+                  path="/admin"
+                  element={
+                    <MasterAdminRoute>
+                      <MasterAdmin />
+                    </MasterAdminRoute>
                   }
                 />
                 <Route path="/auth" element={<AuthFlow />} />

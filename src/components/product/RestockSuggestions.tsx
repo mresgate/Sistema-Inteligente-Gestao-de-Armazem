@@ -57,16 +57,16 @@ const RestockSuggestions = ({ products }: RestockSuggestionsProps) => {
           
           if (product.stock <= product.minStock) {
             priority = "high";
-            reason = "Estoque crítico - abaixo do mínimo estabelecido";
+            reason = t('critical_stock_below_minimum');
           } else if (daysUntilStockout <= 7) {
             priority = "high";
-            reason = "Previsão de ruptura em menos de 7 dias";
+            reason = t('forecast_rupture_less_7_days');
           } else if (daysUntilStockout <= 14) {
             priority = "medium";
-            reason = "Previsão de ruptura em menos de 14 dias";
+            reason = t('forecast_rupture_less_14_days');
           } else {
             priority = "low";
-            reason = "Reposição preventiva baseada no histórico";
+            reason = t('preventive_restock_based_history');
           }
 
           const trendRandom = Math.random();
@@ -99,8 +99,8 @@ const RestockSuggestions = ({ products }: RestockSuggestionsProps) => {
       setIsAnalyzing(false);
       
       toast({
-        title: "Análise Concluída",
-        description: `${newSuggestions.length} sugestões de reabastecimento identificadas`
+        title: t('analysis_completed'),
+        description: `${newSuggestions.length} ${t('restock_suggestions_identified')}`
       });
     }, 2000);
   };
@@ -114,11 +114,11 @@ const RestockSuggestions = ({ products }: RestockSuggestionsProps) => {
   const getPriorityBadge = (priority: string) => {
     switch (priority) {
       case "high":
-        return <Badge variant="destructive">Alta</Badge>;
+        return <Badge variant="destructive">{t('high')}</Badge>;
       case "medium":
-        return <Badge className="bg-yellow-500 text-white">Média</Badge>;
+        return <Badge className="bg-yellow-500 text-white">{t('medium')}</Badge>;
       case "low":
-        return <Badge variant="secondary">Baixa</Badge>;
+        return <Badge variant="secondary">{t('low')}</Badge>;
       default:
         return <Badge variant="outline">-</Badge>;
     }
@@ -137,8 +137,11 @@ const RestockSuggestions = ({ products }: RestockSuggestionsProps) => {
 
   const generatePurchaseOrder = (suggestion: RestockSuggestion) => {
     toast({
-      title: "Pedido de Compra Gerado",
-      description: `Pedido para ${suggestion.suggestedQuantity} unidades de ${suggestion.product.name} enviado para ${suggestion.product.supplier}`
+      title: t('purchase_order_generated'),
+      description: t('order_for_units_sent_to_supplier')
+        .replace('{quantity}', suggestion.suggestedQuantity.toString())
+        .replace('{product}', suggestion.product.name)
+        .replace('{supplier}', suggestion.product.supplier)
     });
   };
 
@@ -210,7 +213,7 @@ const RestockSuggestions = ({ products }: RestockSuggestionsProps) => {
                         suggestion.daysUntilStockout <= 14 ? 'text-yellow-400' : 
                         'text-green-400'
                       }`}>
-                        {suggestion.daysUntilStockout} dias
+                        {suggestion.daysUntilStockout} {t('days')}
                       </span>
                     </TableCell>
                     <TableCell>
@@ -221,34 +224,34 @@ const RestockSuggestions = ({ products }: RestockSuggestionsProps) => {
                           className="bg-green-600 hover:bg-green-700 text-white"
                         >
                           <ShoppingCart className="h-4 w-4 mr-1" />
-                          Pedir
+                          {t('order')}
                         </Button>
                         <Dialog>
                           <DialogTrigger asChild>
                             <Button size="sm" variant="outline">
-                              Detalhes
+                              {t('details')}
                             </Button>
                           </DialogTrigger>
                           <DialogContent className="bg-white/95 dark:bg-gray-900/95">
                             <DialogHeader>
-                              <DialogTitle>Análise Detalhada - {suggestion.product.name}</DialogTitle>
+                              <DialogTitle>{t('detailed_analysis')} - {suggestion.product.name}</DialogTitle>
                               <DialogDescription>
-                                Informações detalhadas sobre a sugestão de reabastecimento
+                                {t('detailed_restock_suggestion_info')}
                               </DialogDescription>
                             </DialogHeader>
                             <div className="space-y-4">
                               <div className="grid grid-cols-2 gap-4">
                                 <div>
-                                  <p className="font-semibold text-slate-700 dark:text-slate-300">Motivo:</p>
+                                  <p className="font-semibold text-slate-700 dark:text-slate-300">{t('suggestion_reason')}:</p>
                                   <p className="text-slate-600 dark:text-slate-400">{suggestion.reason}</p>
                                 </div>
                                 <div>
-                                  <p className="font-semibold text-slate-700 dark:text-slate-300">Consumo Médio:</p>
-                                  <p className="text-slate-600 dark:text-slate-400">{suggestion.averageConsumption.toFixed(1)} un/dia</p>
+                                  <p className="font-semibold text-slate-700 dark:text-slate-300">{t('average_consumption')}:</p>
+                                  <p className="text-slate-600 dark:text-slate-400">{suggestion.averageConsumption.toFixed(1)} {t('units_per_day')}</p>
                                 </div>
                               </div>
                               <div>
-                                <p className="font-semibold text-slate-700 dark:text-slate-300 mb-2">Movimentações Recentes (7 dias):</p>
+                                <p className="font-semibold text-slate-700 dark:text-slate-300 mb-2">{t('recent_movements_7_days')}:</p>
                                 <div className="flex gap-2">
                                   {suggestion.lastMovements.map((movement, index) => (
                                     <Badge key={index} variant="outline">{movement}</Badge>

@@ -1,9 +1,9 @@
-
 import React, { useRef } from 'react';
 import { motion } from 'framer-motion';
 import { useDrag } from 'react-dnd';
 import { WarehouseElement as WarehouseElementType } from '@/hooks/useWarehouseState';
 import { Package, Archive, Truck } from 'lucide-react';
+import { useLanguage } from "@/contexts/LanguageContext";
 
 interface WarehouseElementProps {
   element: WarehouseElementType;
@@ -20,6 +20,7 @@ const WarehouseElement: React.FC<WarehouseElementProps> = ({
   onMove,
   scale
 }) => {
+  const { t } = useLanguage();
   const elementRef = useRef<HTMLDivElement>(null);
 
   const [{ isDragging }, drag] = useDrag({
@@ -73,6 +74,20 @@ const WarehouseElement: React.FC<WarehouseElementProps> = ({
     return '';
   };
 
+  // Função para obter label traduzido
+  const getTranslatedLabel = () => {
+    if (element.label.startsWith('Prateleira')) {
+      return element.label.replace('Prateleira', t('shelf'));
+    }
+    if (element.label.startsWith('Pallet')) {
+      return element.label.replace('Pallet', t('pallet'));
+    }
+    if (element.label.startsWith('Zona')) {
+      return element.label.replace('Zona', t('loading_zone'));
+    }
+    return element.label;
+  };
+
   return (
     <motion.div
       ref={elementRef}
@@ -114,7 +129,7 @@ const WarehouseElement: React.FC<WarehouseElementProps> = ({
 
         {/* Label */}
         <div className="text-xs text-center px-1 leading-tight">
-          {element.label}
+          {getTranslatedLabel()}
         </div>
 
         {/* Informação de ocupação */}

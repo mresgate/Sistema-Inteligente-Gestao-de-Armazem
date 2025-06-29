@@ -1,4 +1,3 @@
-
 import { Box, User, LogOut, Settings, Moon, Sun } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -14,6 +13,14 @@ const DashboardHeader: React.FC<DashboardHeaderProps> = () => {
   const { theme, toggleTheme } = useTheme();
   const { t } = useLanguage();
   const navigate = useNavigate();
+
+  const handleLogout = () => {
+    // Executar logout
+    logout();
+    
+    // Redirecionar para landing page usando React Router
+    navigate('/', { replace: true });
+  };
 
   return (
     <header className="bg-white/80 dark:bg-gray-800/80 backdrop-blur-sm border-b border-gray-200 dark:border-gray-700">
@@ -64,7 +71,7 @@ const DashboardHeader: React.FC<DashboardHeaderProps> = () => {
             <Button 
               variant="ghost" 
               size="icon"
-              onClick={logout}
+              onClick={handleLogout}
               className="text-red-600 hover:text-red-700 hover:bg-red-50 dark:text-red-400 dark:hover:bg-red-900/20"
             >
               <LogOut className="h-5 w-5" />
