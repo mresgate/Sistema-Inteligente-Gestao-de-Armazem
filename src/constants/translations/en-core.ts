@@ -300,4 +300,5 @@ export const enCoreTranslations = {
   'total_stock_value': 'Total Stock Value',
   'last_30_days_metrics': 'Last 30 Days Metrics',
   'turnover': 'Turnover',
+  'developed_by': 'Developed by',
 }; 

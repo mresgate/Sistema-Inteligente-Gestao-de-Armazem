@@ -15,6 +15,7 @@ import MasterAdminRoute from "./components/auth/MasterAdminRoute";
 import SettingsPage from "./pages/Settings";
 import PoliticaCookies from "./pages/PoliticaCookies";
 import PoliticaPrivacidade from "./pages/PoliticaPrivacidade";
+import TermosUtilizacao from "./pages/TermosUtilizacao";
 import MasterAdmin from "./pages/admin/MasterAdmin";
 
 const queryClient = new QueryClient();
@@ -60,6 +61,7 @@ const App = () => (
                 {/* Páginas de políticas */}
                 <Route path="/politica-cookies" element={<PoliticaCookies />} />
                 <Route path="/privacidade" element={<PoliticaPrivacidade />} />
+                <Route path="/termos-utilizacao" element={<TermosUtilizacao />} />
                 {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
                 <Route path="*" element={<NotFound />} />
               </Routes>

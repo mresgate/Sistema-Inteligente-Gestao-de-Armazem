@@ -2,6 +2,7 @@
 import React from 'react';
 import { Box, Globe, Shield, Users } from "lucide-react";
 import { useLanguage } from "@/contexts/LanguageContext";
+import { Link } from "react-router-dom";
 
 const LandingFooter = () => {
   const { t } = useLanguage();
@@ -35,6 +36,28 @@ const LandingFooter = () => {
         
         <div className="border-t border-gray-800 mt-8 pt-8 text-center text-gray-400">
           <p>&copy; 2024 Stockly. {t('warehouse_management')}.</p>
+          <div className="flex justify-center space-x-4 mt-2 text-xs">
+            <Link to="/politica-cookies" className="hover:text-white transition-colors">
+              {t('cookies_policy')}
+            </Link>
+            <Link to="/privacidade" className="hover:text-white transition-colors">
+              {t('privacy_policy')}
+            </Link>
+            <Link to="/termos-utilizacao" className="hover:text-white transition-colors">
+              {t('terms_of_use')}
+            </Link>
+          </div>
+          <p className="mt-4 text-sm text-gray-500">
+            {t('developed_by')}{" "}
+            <a 
+              href="https://precodexsolutions.pt" 
+              target="_blank" 
+              rel="noopener noreferrer"
+              className="font-semibold bg-clip-text text-transparent bg-gradient-to-r from-blue-400 to-blue-600 hover:from-blue-500 hover:to-blue-700 transition-all duration-300"
+            >
+              Precodex Solutions
+            </a>
+          </p>
         </div>
       </div>
     </footer>
