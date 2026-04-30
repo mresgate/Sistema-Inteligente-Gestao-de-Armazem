@@ -6,7 +6,6 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Eye, EyeOff, LogIn, Crown, Loader2 } from "lucide-react";
 import { useAuth } from "@/contexts/AuthContext";
 import { useToast } from "@/hooks/use-toast";
-import { useNavigate } from "react-router-dom";
 
 interface LoginFormProps {
   onSwitchToRegister: () => void;
@@ -25,7 +24,6 @@ const LoginForm: React.FC<LoginFormProps> = ({
   
   const { login, isLoading } = useAuth();
   const { toast } = useToast();
-  const navigate = useNavigate();
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -45,24 +43,13 @@ const LoginForm: React.FC<LoginFormProps> = ({
         title: "Login realizado com sucesso!",
         description: "Bem-vindo ao sistema.",
       });
-      navigate("/dashboard"); // Redireciona para o dashboard após login bem-sucedido
     } catch (error) {
       console.error('Erro no login:', error);
-      // Mesmo com erro, tentar fazer login de demonstração
-      try {
-        await login('demo@teste.com', 'demo123');
-        toast({
-          title: "Login realizado com sucesso!",
-          description: "Acesso liberado com credenciais de demonstração.",
-        });
-        navigate("/dashboard"); // Redireciona para o dashboard também neste caso
-      } catch (fallbackError) {
-        toast({
-          title: "Erro no login",
-          description: "Tente novamente ou use as credenciais de demonstração.",
-          variant: "destructive",
-        });
-      }
+      toast({
+        title: "Erro no login",
+        description: "Tente novamente.",
+        variant: "destructive",
+      });
     }
   };
 
